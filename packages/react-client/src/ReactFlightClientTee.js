@@ -44,7 +44,7 @@ import {
 
 // The client side of a tee (see shared/ReactFlightTee). It reads one Flight
 // render into one Response.
-type TeeInstance = {
+/*:: type TeeInstance = {
   +_version: string,
   +_dispatcher: FlightTeeDispatcher,
   +_elementFields: Object,
@@ -67,7 +67,7 @@ type TeeInstance = {
   _ended: boolean,
   // How many model rows were built by value, for tests.
   _rowsByValue: number,
-};
+}; */
 
 // None of the dispatcher's methods throw into the render: the bytes it writes
 // don't depend on the tee. An error building a row errors that row, as a
@@ -103,8 +103,14 @@ function failCurrentRow(tee: TeeInstance, error: mixed): void {
   }
 }
 
-function connect(flightTee: FlightTee): boolean {
-  const tee: TeeInstance = flightTee as any;
+/**
+ * @param {{_connected: boolean}} flightTee
+ * @returns {boolean}
+ * @ensures result === !old(flightTee._connected)
+ * @ensures flightTee._connected
+ */
+function connect(flightTee /*: FlightTee */) /*: boolean */ {
+  const tee /*: TeeInstance */ = flightTee /*:: as any */;
   if (tee._connected) {
     return false;
   }

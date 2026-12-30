@@ -24,7 +24,7 @@
  * - Everything else is a one-shot chunk or an outlined Blob, looked up by
  *   exact field name.
  */
-export opaque type BackingFormData = {
+/*:: export opaque type BackingFormData = {
   prefix: string,
   // Entries whose key is in the `prefix + '_' + ...` namespace, in insertion
   // order. The only structure the "$K" scan reads.
@@ -39,7 +39,7 @@ export opaque type BackingFormData = {
   // Field name -> outlined Blob/File. The client outlines each Blob under a
   // fresh id, so keys don't repeat.
   blobs: null | Map<string, Blob>,
-};
+}; */
 
 export function appendBackingEntry(
   backingStore: BackingFormData,
@@ -142,10 +142,17 @@ export function consumeBackingEntries(
   return data;
 }
 
+/**
+ * @param {{stringChunks: Map<string, string> | null}} backingStore
+ * @param {string} key
+ * @returns {string | undefined}
+ * @ensures implies(backingStore.stringChunks === null, result === undefined)
+ * @ensures implies(backingStore.stringChunks !== null, result === backingStore.stringChunks.get(key))
+ */
 export function getBackingString(
-  backingStore: BackingFormData,
-  key: string,
-): string | void {
+  backingStore /*: BackingFormData */,
+  key /*: string */,
+) /*: string | void */ {
   const stringChunks = backingStore.stringChunks;
   return stringChunks === null ? undefined : stringChunks.get(key);
 }

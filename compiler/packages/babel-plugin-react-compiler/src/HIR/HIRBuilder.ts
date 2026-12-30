@@ -187,6 +187,10 @@ export default class HIRBuilder {
     this.#exceptionHandlerStack.pop();
   }
 
+  /**
+   * @returns {number | null}
+   * @ensures implies(this.#exceptionHandlerStack.length === 0, result === null)
+   */
   resolveThrowHandler(): BlockId | null {
     const handler = this.#exceptionHandlerStack.at(-1);
     return handler ?? null;

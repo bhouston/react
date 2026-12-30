@@ -22,7 +22,12 @@
 // ecosystem is MurmurHash3, and almost all implementations I could find used
 // some version of the implementation by Gary Court inlined below.
 
-export function createFastHashJS(key: string): number {
+/**
+ * @param {string} key
+ * @returns {number}
+ * @ensures Number.isInteger(result) && result >= 0 && result <= 0xffffffff
+ */
+export function createFastHashJS(key /*: string */) /*: number */ {
   return murmurhash3_32_gc(key, 0);
 }
 

@@ -67,6 +67,9 @@ type Graph<T> = {
 
 // A dominator tree that stores the immediate dominator for each block in function.
 export class Dominator<T> {
+  /**
+   * @type {number}
+   */
   #entry: T;
   #nodes: Map<T, T>;
 
@@ -76,6 +79,10 @@ export class Dominator<T> {
   }
 
   // Returns the entry node
+  /**
+   * @returns {number}
+   * @ensures Object.is(result, this.#entry)
+   */
   get entry(): T {
     return this.#entry;
   }
@@ -106,6 +113,9 @@ export class Dominator<T> {
 }
 
 export class PostDominator<T> {
+  /**
+   * @type {number}
+   */
   #exit: T;
   #nodes: Map<T, T>;
 
@@ -115,6 +125,10 @@ export class PostDominator<T> {
   }
 
   // Returns the node representing normal exit from the function, ie return terminals.
+  /**
+   * @returns {number}
+   * @ensures Object.is(result, this.#exit)
+   */
   get exit(): T {
     return this.#exit;
   }

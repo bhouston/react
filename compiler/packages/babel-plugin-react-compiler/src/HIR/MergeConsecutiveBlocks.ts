@@ -123,6 +123,9 @@ export function mergeConsecutiveBlocks(fn: HIRFunction): void {
 }
 
 class MergedBlocks {
+  /**
+   * @type {Map<number, number>}
+   */
   #map: Map<BlockId, BlockId> = new Map();
 
   // Record that @param block was merged into @param into.
@@ -136,10 +139,17 @@ class MergedBlocks {
    * This is transitive, in the case that eg @param block was merged
    * into a block which later merged into another block.
    */
+  /**
+   * @param {number} block
+   * @returns {number}
+   * @ensures implies(!this.#map.has(block), Object.is(result, block))
+   */
   get(block: BlockId): BlockId {
     let current = block;
-    while (this.#map.has(current)) {
-      current = this.#map.get(current) ?? current;
+    let next = this.#map.get(current);
+    while (next !== undefined) {
+      current = next;
+      next = this.#map.get(current);
     }
     return current;
   }

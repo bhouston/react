@@ -10,6 +10,9 @@ import {GeneratedSource} from '../HIR/HIR';
 
 // Represents items which form disjoint sets.
 export default class DisjointSet<T> {
+  /**
+   * @type {Map<number, number>}
+   */
   #entries: Map<T, T> = new Map();
 
   /*
@@ -77,6 +80,11 @@ export default class DisjointSet<T> {
     return root;
   }
 
+  /**
+   * @param {number} item
+   * @returns {boolean}
+   * @ensures result === this.#entries.has(item)
+   */
   has(item: T): boolean {
     return this.#entries.has(item);
   }
@@ -127,6 +135,10 @@ export default class DisjointSet<T> {
     return [...sets.values()];
   }
 
+  /**
+   * @returns {number}
+   * @ensures result === this.#entries.size
+   */
   get size(): number {
     return this.#entries.size;
   }

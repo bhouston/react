@@ -80,6 +80,9 @@ type RefAccessRefType =
 type RefFnType = {readRefEffect: boolean; returnType: RefAccessType};
 
 class Env {
+  /**
+   * @type {boolean}
+   */
   #changed = false;
   #data: Map<IdentifierId, RefAccessType> = new Map();
   #temporaries: Map<IdentifierId, Place> = new Map();
@@ -92,10 +95,18 @@ class Env {
     this.#temporaries.set(place.identifier.id, value);
   }
 
+  /**
+   * @returns {void}
+   * @ensures !this.#changed
+   */
   resetChanged(): void {
     this.#changed = false;
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === this.#changed
+   */
   hasChanged(): boolean {
     return this.#changed;
   }

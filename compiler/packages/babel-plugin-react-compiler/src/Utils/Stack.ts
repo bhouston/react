@@ -43,6 +43,9 @@ export function empty<T>(): Stack<T> {
 }
 
 class Node<T> implements StackInterface<T> {
+  /**
+   * @type {string}
+   */
   #value: T;
   #next: Stack<T>;
 
@@ -74,6 +77,10 @@ class Node<T> implements StackInterface<T> {
     this.#next.each(fn);
   }
 
+  /**
+   * @returns {string}
+   * @ensures result === this.#value
+   */
   get value(): T {
     return this.#value;
   }
@@ -87,6 +94,10 @@ class Empty<T> implements StackInterface<T> {
   push(value: T): Stack<T> {
     return new Node(value as T, this as Stack<T>);
   }
+  /**
+   * @returns {Empty}
+   * @ensures result === this
+   */
   pop(): Stack<T> {
     return this;
   }
@@ -94,6 +105,11 @@ class Empty<T> implements StackInterface<T> {
   find(_fn: (value: T) => boolean): boolean {
     return false;
   }
+  /**
+   * @param {string} _value
+   * @returns {boolean}
+   * @ensures !result
+   */
   contains(_value: T): boolean {
     return false;
   }

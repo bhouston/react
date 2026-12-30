@@ -438,7 +438,7 @@ export class Writer {
   }
 
   write(s: string): void {
-    if (this.#line.length === 0 && this.#depth > 0) {
+    if (this.#line === '' && this.#depth > 0) {
       // indent before writing
       this.#line = '  '.repeat(this.#depth);
     }

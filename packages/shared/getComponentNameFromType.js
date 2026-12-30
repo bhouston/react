@@ -33,12 +33,21 @@ import {
 } from './ReactFeatureFlags';
 
 // Keep in sync with react-reconciler/getComponentNameFromFiber
+/**
+ * @param {{displayName?: string}} outerType
+ * @param {{displayName?: string, name?: string}} innerType
+ * @param {string} wrapperName
+ * @returns {string}
+ * @ensures implies(outerType.displayName !== undefined && outerType.displayName !== '', result === outerType.displayName)
+ * @ensures implies(!outerType.displayName && !innerType.displayName && !innerType.name, result === wrapperName)
+ * @ensures implies(!outerType.displayName && !!innerType.displayName, result === wrapperName + '(' + innerType.displayName + ')')
+ */
 function getWrappedName(
-  outerType: mixed,
-  innerType: any,
-  wrapperName: string,
-): string {
-  const displayName = (outerType as any).displayName;
+  outerType /*: mixed */,
+  innerType /*: any */,
+  wrapperName /*: string */,
+) /*: string */ {
+  const displayName = (outerType /*:: as any */).displayName;
   if (displayName) {
     return displayName;
   }

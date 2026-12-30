@@ -18,8 +18,8 @@ import {REACT_CONSUMER_TYPE} from 'shared/ReactSymbols';
 
 import ReactSharedInternals from 'shared/ReactSharedInternals';
 
-type BasicStateAction<S> = (S => S) | S;
-type Dispatch<A> = A => void;
+/*:: type BasicStateAction<S> = (S => S) | S; */
+/*:: type Dispatch<A> = A => void; */
 
 let isCallingCachedFunctionInDEV = false;
 
@@ -84,11 +84,11 @@ export function useState<S>(
   return dispatcher.useState(initialState);
 }
 
-export function useReducer<S, I, A>(
-  reducer: (S, A) => S,
-  initialArg: I,
-  init?: I => S,
-): [S, Dispatch<A>] {
+export function useReducer /*:: <S, I, A> */(
+  reducer /*: (S, A) => S */,
+  initialArg /*: I */,
+  init /*:: ?: I => S */,
+) /*: [S, Dispatch<A>] */ {
   const dispatcher = resolveDispatcher();
   return dispatcher.useReducer(reducer, initialArg, init);
 }
@@ -194,16 +194,20 @@ export function useDeferredValue<T>(value: T, initialValue?: T): T {
   return dispatcher.useDeferredValue(value, initialValue);
 }
 
-export function useId(): string {
+/**
+ * @returns {string}
+ * @ensures result.length >= 0
+ */
+export function useId() /*: string */ {
   const dispatcher = resolveDispatcher();
   return dispatcher.useId();
 }
 
-export function useSyncExternalStore<T>(
-  subscribe: (() => void) => () => void,
-  getSnapshot: () => T,
-  getServerSnapshot?: () => T,
-): T {
+export function useSyncExternalStore /*:: <T> */(
+  subscribe /*: (() => void) => () => void */,
+  getSnapshot /*: () => T */,
+  getServerSnapshot /*:: ?: () => T */,
+) /*: T */ {
   const dispatcher = resolveDispatcher();
   return dispatcher.useSyncExternalStore(
     subscribe,
@@ -223,9 +227,9 @@ export function useMemoCache(size: number): Array<mixed> {
   return dispatcher.useMemoCache(size);
 }
 
-export function useEffectEvent<Args, F: (...Array<Args>) => mixed>(
-  callback: F,
-): F {
+export function useEffectEvent /*:: <Args, F: (...Array<Args>) => mixed> */(
+  callback /*: F */,
+) /*: F */ {
   const dispatcher = resolveDispatcher();
   // $FlowFixMe[not-a-function] This is unstable, thus optional
   return dispatcher.useEffectEvent(callback);
@@ -239,11 +243,11 @@ export function useOptimistic<S, A>(
   return dispatcher.useOptimistic(passthrough, reducer);
 }
 
-export function useActionState<S, P>(
-  action: (Awaited<S>, P) => S,
-  initialState: Awaited<S>,
-  permalink?: string,
-): [Awaited<S>, (P) => void, boolean] {
+export function useActionState /*:: <S, P> */(
+  action /*: (Awaited<S>, P) => S */,
+  initialState /*: Awaited<S> */,
+  permalink /*:: ?: string */,
+) /*: [Awaited<S>, (P) => void, boolean] */ {
   const dispatcher = resolveDispatcher();
   return dispatcher.useActionState(action, initialState, permalink);
 }

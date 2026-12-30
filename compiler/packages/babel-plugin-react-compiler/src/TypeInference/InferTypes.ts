@@ -172,6 +172,12 @@ function setName(
   }
 }
 
+/**
+ * @param {ReadonlyMap<number, string>} names
+ * @param {number} id
+ * @returns {string}
+ * @ensures implies(!names.has(id), result === '')
+ */
 function getName(names: Map<IdentifierId, string>, id: IdentifierId): string {
   return names.get(id) ?? '';
 }

@@ -148,6 +148,11 @@ export function Iterable_some<T>(
   return false;
 }
 
+/**
+ * @param {string | null | undefined} value
+ * @returns {boolean}
+ * @ensures result === (value !== null && value !== undefined)
+ */
 export function nonNull<T extends NonNullable<U>, U>(
   value: T | null | undefined,
 ): value is T {

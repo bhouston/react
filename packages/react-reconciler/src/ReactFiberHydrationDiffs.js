@@ -64,33 +64,15 @@ function findNotableNode(
   return node;
 }
 
-/**
- * @param {int} indent
- * @returns {string}
- * @requires indent >= 0
- * @ensures result.length === 2 * indent + 2
- */
-function indentation(indent /*: number */) /*: string */ {
+function indentation(indent: number): string {
   return '  ' + '  '.repeat(indent);
 }
 
-/**
- * @param {int} indent
- * @returns {string}
- * @requires indent >= 0
- * @ensures result.length === 2 * indent + 2 && result.startsWith('+ ')
- */
-function added(indent /*: number */) /*: string */ {
+function added(indent: number): string {
   return '+ ' + '  '.repeat(indent);
 }
 
-/**
- * @param {int} indent
- * @returns {string}
- * @requires indent >= 0
- * @ensures result.length === 2 * indent + 2 && result.startsWith('- ')
- */
-function removed(indent /*: number */) /*: string */ {
+function removed(indent: number): string {
   return '- ' + '  '.repeat(indent);
 }
 
@@ -196,15 +178,7 @@ function objectName(object: mixed): string {
   });
 }
 
-/**
- * @param {int} maxLength
- * @param {string} propName
- * @returns {int}
- * @requires -1000000 <= maxLength && maxLength <= 1000000
- * @requires propName.length >= 2
- * @ensures neverGrows: result <= maxLength
- */
-function getLengthAfterPropName(maxLength /*: number */, propName /*: string */) /*: number */ {
+function getLengthAfterPropName(maxLength: number, propName: string): number {
   return maxLength - (propName.length - 2);
 }
 
@@ -318,10 +292,10 @@ function describeCollapsedElement(
 }
 
 function describeExpandedElement(
-  type /*: string */,
-  props /*: {+[propName: string]: mixed} */,
-  rowPrefix /*: string */,
-) /*: string */ {
+  type: string,
+  props: {+[propName: string]: mixed},
+  rowPrefix: string,
+): string {
   // This function tries to fit the props into a single line for non-essential elements.
   // We also ignore children because we're not going deeper.
 
@@ -369,10 +343,10 @@ function describeExpandedElement(
 }
 
 function describePropertiesDiff(
-  clientObject /*: {+[propName: string]: mixed} */,
-  serverObject /*: {+[propName: string]: mixed} */,
-  indent /*: number */,
-) /*: string */ {
+  clientObject: {+[propName: string]: mixed},
+  serverObject: {+[propName: string]: mixed},
+  indent: number,
+): string {
   let properties = '';
   const remainingServerProperties = assign({}, serverObject);
   for (const propName in clientObject) {
@@ -405,15 +379,15 @@ function describePropertiesDiff(
 }
 
 function describeElementDiff(
-  type /*: string */,
-  clientProps /*: {+[propName: string]: mixed} */,
-  serverProps /*: {+[propName: string]: mixed} */,
-  indent /*: number */,
-) /*: string */ {
+  type: string,
+  clientProps: {+[propName: string]: mixed},
+  serverProps: {+[propName: string]: mixed},
+  indent: number,
+): string {
   let content = '';
 
   // Maps any previously unmatched lower case server prop name to its full prop name
-  const serverPropNames /*: Map<string, string> */ = new Map();
+  const serverPropNames: Map<string, string> = new Map();
 
   for (const propName in serverProps) {
     if (!serverProps.hasOwnProperty(propName)) {

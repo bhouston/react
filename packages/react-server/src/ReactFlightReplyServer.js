@@ -52,13 +52,13 @@ interface FlightStreamController {
   error(error: Error): void;
 }
 
-export type JSONValue =
+/*:: export type JSONValue =
   | number
   | null
   | boolean
   | string
   | {+[key: string]: JSONValue}
-  | $ReadOnlyArray<JSONValue>;
+  | ReadonlyArray<JSONValue>; */
 
 const PENDING = 'pending';
 const BLOCKED = 'blocked';
@@ -71,18 +71,18 @@ const __PROTO__ = '__proto__';
 type RESPONSE_SYMBOL_TYPE = 'RESPONSE_SYMBOL'; // Fake symbol type.
 const RESPONSE_SYMBOL: RESPONSE_SYMBOL_TYPE = Symbol() as any;
 
-type PendingChunk<T> = {
+/*:: type PendingChunk<T> = {
   status: 'pending',
   value: null | Array<InitializationReference | (T => mixed)>,
   reason: null | Array<InitializationReference | (mixed => mixed)>,
   then(resolve: (T) => mixed, reject?: (mixed) => mixed): void,
-};
-type BlockedChunk<T> = {
+}; */
+/*:: type BlockedChunk<T> = {
   status: 'blocked',
   value: null | Array<InitializationReference | (T => mixed)>,
   reason: null | Array<InitializationReference | (mixed => mixed)>,
   then(resolve: (T) => mixed, reject?: (mixed) => mixed): void,
-};
+}; */
 type ResolvedModelChunk<T> = {
   status: 'resolved_model',
   value: string,
@@ -95,14 +95,14 @@ type InitializedChunk<T> = {
   reason: null | NestedArrayContext,
   then(resolve: (T) => mixed, reject?: (mixed) => mixed): void,
 };
-type InitializedStreamChunk<
+/*:: type InitializedStreamChunk<
   T: ReadableStream | $AsyncIterable<any, any, void>,
 > = {
   status: 'fulfilled',
   value: T,
   reason: FlightStreamController,
   then(resolve: (ReadableStream) => mixed, reject?: (mixed) => mixed): void,
-};
+}; */
 type ErroredChunk<T> = {
   status: 'rejected',
   value: null,
@@ -125,12 +125,12 @@ function ReactPromise(status: any, value: any, reason: any) {
 // We subclass Promise.prototype so that we get other methods like .catch
 ReactPromise.prototype = Object.create(Promise.prototype) as any;
 // TODO: This doesn't return a new Promise chain unlike the real .then
-function reactPromiseThen<T>(
-  this: SomeChunk<T>,
-  resolve: (value: T) => mixed,
-  reject: ?(reason: mixed) => mixed,
+function reactPromiseThen /*:: <T> */(
+  /*:: this: SomeChunk<T>, */
+  resolve /*: (value: T) => mixed */,
+  reject /*: ?(reason: mixed) => mixed */,
 ) {
-  const chunk: SomeChunk<T> = this;
+  const chunk /*: SomeChunk<T> */ = this;
   // If we have resolved content, we try to initialize it first which
   // might put us back into one of the other states.
   switch (chunk.status) {
@@ -146,7 +146,7 @@ function reactPromiseThen<T>(
         // Recursively check if the value is itself a ReactPromise and if so if it points
         // back to itself. This helps catch recursive thenables early error.
         let cycleProtection = 0;
-        const visited = new Set<typeof ReactPromise>();
+        const visited = new Set /*:: <typeof ReactPromise> */();
         while (inspectedValue instanceof ReactPromise) {
           cycleProtection++;
           if (
@@ -177,15 +177,15 @@ function reactPromiseThen<T>(
     case BLOCKED:
       if (typeof resolve === 'function') {
         if (chunk.value === null) {
-          chunk.value = [] as Array<InitializationReference | (T => mixed)>;
+          chunk.value = [] /*:: as Array<InitializationReference | (T => mixed)> */;
         }
         chunk.value.push(resolve);
       }
       if (typeof reject === 'function') {
         if (chunk.reason === null) {
-          chunk.reason = [] as Array<
+          chunk.reason = [] /*:: as Array<
             InitializationReference | (mixed => mixed),
-          >;
+          > */;
         }
         chunk.reason.push(reject);
       }
@@ -236,12 +236,12 @@ function createPendingChunk<T>(response: Response): PendingChunk<T> {
   return new ReactPromise(PENDING, null, null);
 }
 
-function wakeChunk<T>(
-  response: Response,
-  listeners: Array<InitializationReference | (T => mixed)>,
-  value: T,
-  chunk: InitializedChunk<T>,
-): void {
+function wakeChunk /*:: <T> */(
+  response /*: Response */,
+  listeners /*: Array<InitializationReference | (T => mixed)> */,
+  value /*: T */,
+  chunk /*: InitializedChunk<T> */,
+) /*: void */ {
   for (let i = 0; i < listeners.length; i++) {
     const listener = listeners[i];
     if (typeof listener === 'function') {
@@ -253,10 +253,10 @@ function wakeChunk<T>(
 }
 
 function rejectChunk(
-  response: Response,
-  listeners: Array<InitializationReference | (mixed => mixed)>,
-  error: mixed,
-): void {
+  response /*: Response */,
+  listeners /*: Array<InitializationReference | (mixed => mixed)> */,
+  error /*: mixed */,
+) /*: void */ {
   for (let i = 0; i < listeners.length; i++) {
     const listener = listeners[i];
     if (typeof listener === 'function') {
@@ -267,12 +267,12 @@ function rejectChunk(
   }
 }
 
-function wakeChunkIfInitialized<T>(
-  response: Response,
-  chunk: SomeChunk<T>,
-  resolveListeners: Array<InitializationReference | (T => mixed)>,
-  rejectListeners: null | Array<InitializationReference | (mixed => mixed)>,
-): void {
+function wakeChunkIfInitialized /*:: <T> */(
+  response /*: Response */,
+  chunk /*: SomeChunk<T> */,
+  resolveListeners /*: Array<InitializationReference | (T => mixed)> */,
+  rejectListeners /*: null | Array<InitializationReference | (mixed => mixed)> */,
+) /*: void */ {
   switch (chunk.status) {
     case INITIALIZED:
       wakeChunk(response, resolveListeners, chunk.value, chunk);
@@ -382,13 +382,13 @@ function resolveModelChunk<T>(
   }
 }
 
-function createInitializedStreamChunk<
+function createInitializedStreamChunk /*:: <
   T: ReadableStream | $AsyncIterable<any, any, void>,
->(
-  response: Response,
-  value: T,
-  controller: FlightStreamController,
-): InitializedChunk<T> {
+> */(
+  response /*: Response */,
+  value /*: T */,
+  controller /*: FlightStreamController */,
+) /*: InitializedChunk<T> */ {
   // We use the reason field to stash the controller since we already have that
   // field. It's a bit of a hack but efficient.
   // $FlowFixMe[invalid-constructor] Flow doesn't support functions as constructors
@@ -422,23 +422,23 @@ function resolveIteratorResultChunk<T>(
   resolveModelChunk(response, chunk, iteratorResultJSON, -1);
 }
 
-function loadServerReference<A: Iterable<any>, T>(
-  response: Response,
-  metaData: {
+function loadServerReference /*:: <A: Iterable<any>, T> */(
+  response /*: Response */,
+  metaData /*: {
     id: any,
     bound: null | Thenable<Array<any>>,
-  },
-  parentObject: Object,
-  key: string,
-): (...A) => Promise<T> {
-  const id: ServerReferenceId = metaData.id;
+  } */,
+  parentObject /*: Object */,
+  key /*: string */,
+) /*: (...A) => Promise<T> */ {
+  const id /*: ServerReferenceId */ = metaData.id;
   if (typeof id !== 'string') {
-    return null as any;
+    return null /*:: as any */;
   }
   if (key === 'then') {
     // This should never happen because we always serialize objects with then-functions
     // as "thenable" which reduces to ReactPromise with no other fields.
-    return null as any;
+    return null /*:: as any */;
   }
 
   // Check for a cached promise from a previous call with the same metadata.
@@ -446,7 +446,7 @@ function loadServerReference<A: Iterable<any>, T>(
   // times in the payload. The cache is a response-scoped map keyed by the
   // metadata object rather than a field on it, so a client-supplied metadata
   // field can't inject a resolved value and bypass the manifest lookup below.
-  const cachedPromise: SomeChunk<T> | void =
+  const cachedPromise /*: SomeChunk<T> | void */ =
     response._serverReferenceCache.get(metaData);
   if (cachedPromise !== undefined) {
     return readServerReference(
@@ -454,22 +454,22 @@ function loadServerReference<A: Iterable<any>, T>(
       cachedPromise,
       parentObject,
       key,
-    ) as any;
+    ) /*:: as any */;
   }
 
   // This is the first call for this server reference metadata. Create a cached
   // promise to be used for subsequent calls.
   // $FlowFixMe[invalid-constructor] Flow doesn't support functions as constructors
-  const blockedPromise: BlockedChunk<T> = new ReactPromise(BLOCKED, null, null);
+  const blockedPromise /*: BlockedChunk<T> */ = new ReactPromise(BLOCKED, null, null);
   response._serverReferenceCache.set(metaData, blockedPromise);
 
-  const serverReference: ServerReference<T> =
-    resolveServerReference<$FlowFixMe>(response._bundlerConfig, id);
+  const serverReference /*: ServerReference<T> */ =
+    resolveServerReference /*:: <$FlowFixMe> */(response._bundlerConfig, id);
   // We expect most servers to not really need this because you'd just have all
   // the relevant modules already loaded but it allows for lazy loading of code
   // if needed.
   const bound = metaData.bound;
-  let serverReferencePromise: null | Thenable<any> =
+  let serverReferencePromise /*: null | Thenable<any> */ =
     preloadModule(serverReference);
   if (!serverReferencePromise) {
     if (bound instanceof ReactPromise) {
@@ -477,27 +477,27 @@ function loadServerReference<A: Iterable<any>, T>(
     } else {
       // Nothing to preload and no bound arguments to wait for, so we can
       // resolve the reference synchronously.
-      const value = requireServerReference(response, serverReference) as any;
+      const value = requireServerReference(response, serverReference) /*:: as any */;
       resolveServerReferenceChunk(response, blockedPromise, value);
       return readServerReference(
         response,
         blockedPromise,
         parentObject,
         key,
-      ) as any;
+      ) /*:: as any */;
     }
   } else if (bound instanceof ReactPromise) {
     serverReferencePromise = Promise.all([serverReferencePromise, bound]);
   }
 
-  function fulfill(): void {
+  function fulfill() /*: void */ {
     let value;
     try {
-      value = requireServerReference(response, serverReference) as any;
+      value = requireServerReference(response, serverReference) /*:: as any */;
       if (metaData.bound) {
         // This promise is coming from us and should have initialized by now.
-        const promiseValue = (metaData.bound as any).value;
-        const boundArgs: Array<any> = isArray(promiseValue)
+        const promiseValue = (metaData.bound /*:: as any */).value;
+        const boundArgs /*: Array<any> */ = isArray(promiseValue)
           ? promiseValue.slice(0)
           : [];
         if (boundArgs.length > MAX_BOUND_ARGS) {
@@ -526,7 +526,7 @@ function loadServerReference<A: Iterable<any>, T>(
     blockedPromise,
     parentObject,
     key,
-  ) as any;
+  ) /*:: as any */;
 }
 
 function requireServerReference<T>(
@@ -590,12 +590,12 @@ function readServerReference<T>(
 }
 
 function loadServerObjectReference(
-  response: Response,
-  metaData: {id: any},
-  parentObject: Object,
-  key: string,
-): mixed {
-  const id: ServerReferenceId = metaData.id;
+  response /*: Response */,
+  metaData /*: {id: any} */,
+  parentObject /*: Object */,
+  key /*: string */,
+) /*: mixed */ {
+  const id /*: ServerReferenceId */ = metaData.id;
   if (typeof id !== 'string') {
     return null;
   }
@@ -604,27 +604,27 @@ function loadServerObjectReference(
   // function references. The same metadata object can be referenced both ways,
   // and each path must read only its own cache so it always applies its own
   // validation instead of the other's cached value.
-  const cachedPromise: SomeChunk<Object> | void =
+  const cachedPromise /*: SomeChunk<Object> | void */ =
     response._serverObjectReferenceCache.get(metaData);
   if (cachedPromise !== undefined) {
     return readServerReference(response, cachedPromise, parentObject, key);
   }
 
   // $FlowFixMe[invalid-constructor] Flow doesn't support functions as constructors
-  const blockedPromise: BlockedChunk<Object> = new ReactPromise(
+  const blockedPromise /*: BlockedChunk<Object> */ = new ReactPromise(
     BLOCKED,
     null,
     null,
   );
   response._serverObjectReferenceCache.set(metaData, blockedPromise);
 
-  const serverReference = resolveServerReference<$FlowFixMe>(
+  const serverReference = resolveServerReference /*:: <$FlowFixMe> */(
     response._bundlerConfig,
     id,
   );
   const serverReferencePromise = preloadModule(serverReference);
 
-  function fulfill(): void {
+  function fulfill() /*: void */ {
     let value;
     try {
       value = requireServerReference(response, serverReference);
@@ -758,11 +758,18 @@ type NestedArrayContext = {
   fork: boolean,
 };
 
+/**
+ * @param {{count: number, fork: boolean}} arrayContext
+ * @param {number} slots
+ * @param {{_arraySizeLimit: number}} response
+ * @returns {void}
+ * @ensures implies(arrayContext.fork, arrayContext.count <= response._arraySizeLimit)
+ */
 function bumpArrayCount(
-  arrayContext: NestedArrayContext,
-  slots: number,
-  response: Response,
-): void {
+  arrayContext /*: NestedArrayContext */,
+  slots /*: number */,
+  response /*: Response */,
+) /*: void */ {
   const newCount = (arrayContext.count += slots);
   if (newCount > response._arraySizeLimit && arrayContext.fork) {
     throw new Error(
@@ -1242,7 +1249,13 @@ function getOutlinedModel<T>(
   }
 }
 
-function isServerReferenceObject(response: Response, value: mixed): boolean {
+/**
+ * @param {{_serverReferenceObjects: ReadonlySet<string> | null}} response
+ * @param {string} value
+ * @returns {boolean}
+ * @ensures !result
+ */
+function isServerReferenceObject(response /*: Response */, value /*: mixed */) /*: boolean */ {
   // A Server Reference to an object is opaque: the client may only pass it
   // back to the server, never have its contents read out. The consuming
   // decoders below (Map, Set, iterator) read their initializer array directly,
@@ -1301,12 +1314,20 @@ function extractIterator(response: Response, model: Array<any>): Iterator<any> {
   return iterator;
 }
 
+/**
+ * @param {{id: number}} response
+ * @param {string} model
+ * @param {{id: number}} parentObject
+ * @param {string} key
+ * @returns {string | null}
+ * @ensures result === model
+ */
 function createModel(
-  response: Response,
-  model: any,
-  parentObject: Object,
-  key: string,
-): any {
+  response /*: Response */,
+  model /*: any */,
+  parentObject /*: Object */,
+  key /*: string */,
+) /*: any */ {
   if (key === 'then' && typeof model === 'function') {
     // This should never happen because we always serialize objects with then-functions
     // as "thenable" which reduces to ReactPromise with no other fields.
@@ -1315,15 +1336,15 @@ function createModel(
   return model;
 }
 
-function parseTypedArray<T: $ArrayBufferView | ArrayBuffer>(
-  response: Response,
-  reference: string,
-  constructor: any,
-  bytesPerElement: number,
-  parentObject: Object,
-  parentKey: string,
-  referenceArrayRoot: null | NestedArrayContext,
-): null {
+function parseTypedArray /*:: <T: $ArrayBufferView | ArrayBuffer> */(
+  response /*: Response */,
+  reference /*: string */,
+  constructor /*: any */,
+  bytesPerElement /*: number */,
+  parentObject /*: Object */,
+  parentKey /*: string */,
+  referenceArrayRoot /*: null | NestedArrayContext */,
+) /*: null */ {
   const id = parseInt(reference.slice(2), 16);
   const prefix = response._prefix;
   const key = prefix + id;
@@ -1340,14 +1361,14 @@ function parseTypedArray<T: $ArrayBufferView | ArrayBuffer>(
 
   // We should have this backingEntry in the store already because we emitted
   // it before referencing it. It should be a Blob.
-  const backingEntry: Blob = getBackingBlob(response._formData, key) as any;
+  const backingEntry /*: Blob */ = getBackingBlob(response._formData, key) /*:: as any */;
 
-  const promise: Promise<ArrayBuffer> = backingEntry.arrayBuffer();
+  const promise /*: Promise<ArrayBuffer> */ = backingEntry.arrayBuffer();
 
   // Since loading the buffer is an async operation we'll be blocking the parent
   // chunk.
 
-  let handler: InitializationHandler;
+  let handler /*: InitializationHandler */;
   if (initializingHandler) {
     handler = initializingHandler;
     handler.deps++;
@@ -1361,16 +1382,16 @@ function parseTypedArray<T: $ArrayBufferView | ArrayBuffer>(
     };
   }
 
-  function fulfill(buffer: ArrayBuffer): void {
+  function fulfill(buffer /*: ArrayBuffer */) /*: void */ {
     try {
       if (referenceArrayRoot !== null) {
         bumpArrayCount(referenceArrayRoot, buffer.byteLength, response);
       }
 
-      const resolvedValue: T =
+      const resolvedValue /*: T */ =
         constructor === ArrayBuffer
-          ? (buffer as any)
-          : (new constructor(buffer) as any);
+          ? (buffer /*:: as any */)
+          : (new constructor(buffer) /*:: as any */);
 
       if (key !== __PROTO__) {
         parentObject[parentKey] = resolvedValue;
@@ -1394,7 +1415,7 @@ function parseTypedArray<T: $ArrayBufferView | ArrayBuffer>(
         return;
       }
       const resolveListeners = chunk.value;
-      const initializedChunk: InitializedChunk<T> = chunk as any;
+      const initializedChunk /*: InitializedChunk<T> */ = chunk /*:: as any */;
       initializedChunk.status = INITIALIZED;
       initializedChunk.value = handler.value;
       // We don't keep an array count for this since it won't be referenced again.
@@ -1406,7 +1427,7 @@ function parseTypedArray<T: $ArrayBufferView | ArrayBuffer>(
     }
   }
 
-  function reject(error: mixed): void {
+  function reject(error /*: mixed */) /*: void */ {
     if (handler.errored) {
       // We've already errored. We could instead build up an AggregateError
       // but if there are multiple errors we just take the first one like
@@ -1428,12 +1449,12 @@ function parseTypedArray<T: $ArrayBufferView | ArrayBuffer>(
   return null;
 }
 
-function resolveStream<T: ReadableStream | $AsyncIterable<any, any, void>>(
-  response: Response,
-  id: number,
-  stream: T,
-  controller: FlightStreamController,
-): void {
+function resolveStream /*:: <T: ReadableStream | $AsyncIterable<any, any, void>> */(
+  response /*: Response */,
+  id /*: number */,
+  stream /*: T */,
+  controller /*: FlightStreamController */,
+) /*: void */ {
   const chunks = response._chunks;
   const chunk = createInitializedStreamChunk(response, stream, controller);
   chunks.set(id, chunk);
@@ -1554,8 +1575,8 @@ function parseReadableStream<T>(
 }
 
 function FlightIterator(
-  this: {next: (arg: void) => SomeChunk<IteratorResult<any, any>>, ...},
-  next: (arg: void) => SomeChunk<IteratorResult<any, any>>,
+  /*:: this: {next: (arg: void) => SomeChunk<IteratorResult<any, any>>, ...}, */
+  next /*: (arg: void) => SomeChunk<IteratorResult<any, any>> */,
 ) {
   this.next = next;
   // TODO: Add return/throw as options for aborting.
@@ -2062,11 +2083,11 @@ export function resolveFile(response: Response, key: string, file: File): void {
   appendBackingEntry(response._formData, file, key);
 }
 
-export opaque type FileHandle = {
+/*:: export opaque type FileHandle = {
   chunks: Array<Uint8Array>,
   filename: string,
   mime: string,
-};
+}; */
 
 export function resolveFileInfo(
   response: Response,

@@ -439,7 +439,9 @@ class Context {
   }
 
   get nextCacheIndex(): number {
-    return this.#nextCacheIndex++;
+    const index = this.#nextCacheIndex;
+    this.#nextCacheIndex = index + 1;
+    return index;
   }
 
   declare(identifier: Identifier): void {
@@ -1424,11 +1426,6 @@ function createCallExpression(
 
 type Temporaries = Map<DeclarationId, t.Expression | t.JSXText | null>;
 
-/**
- * @param {int} id
- * @returns {string}
- * @ensures result.startsWith('bb') && result.length >= 3
- */
 function codegenLabel(id: BlockId): string {
   return `bb${id}`;
 }

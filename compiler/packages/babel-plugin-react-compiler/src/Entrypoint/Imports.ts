@@ -80,6 +80,9 @@ export class ProgramContext {
    */
   alreadyCompiled: WeakSet<object> | Set<object> = new (WeakSet ?? Set)();
   // known generated or referenced identifiers in the program
+  /**
+   * @type {Set<string>}
+   */
   knownReferencedNames: Set<string> = new Set();
   // generated imports
   imports: Map<string, Map<string, NonLocalImportSpecifier>> = new Map();
@@ -189,6 +192,11 @@ export class ProgramContext {
     return binding;
   }
 
+  /**
+   * @param {string} name
+   * @returns {void}
+   * @ensures this.knownReferencedNames.has(name)
+   */
   addNewReference(name: string): void {
     this.knownReferencedNames.add(name);
   }

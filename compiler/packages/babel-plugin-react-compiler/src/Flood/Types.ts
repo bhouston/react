@@ -664,11 +664,6 @@ export interface ITypeEnv {
   resolveBinding(bindingIdentifier: t.Identifier): ResolvedType | null;
 }
 
-/**
- * @param {{start: {line: int, column: int}, end: {line: int, column: int}}} location
- * @returns {string}
- * @ensures result.includes(':') && result.includes('-')
- */
 function serializeLoc(location: t.SourceLocation): string {
   return `${location.start.line}:${location.start.column}-${location.end.line}:${location.end.column}`;
 }
@@ -769,7 +764,9 @@ export class FlowTypeEnv implements ITypeEnv {
   }
 
   nextNominalId(): NominalId {
-    return makeNominalId(this.#nextNominalId++);
+    const id = this.#nextNominalId;
+    this.#nextNominalId = id + 1;
+    return makeNominalId(id);
   }
 
   nextTypeParameterId(): TypeParameterId {

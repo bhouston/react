@@ -4585,6 +4585,11 @@ function gatherCapturedContext(
   return capturedIds;
 }
 
+/**
+ * @param {string | null} value
+ * @returns {boolean}
+ * @ensures result === (value !== null)
+ */
 function notNull<T>(value: T | null): value is T {
   return value !== null;
 }

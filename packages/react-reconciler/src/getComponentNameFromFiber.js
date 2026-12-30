@@ -49,14 +49,23 @@ import {REACT_STRICT_MODE_TYPE} from 'shared/ReactSymbols';
 import type {ReactComponentInfo} from '../../shared/ReactTypes';
 
 // Keep in sync with shared/getComponentNameFromType
+/**
+ * @param {{displayName?: string}} outerType
+ * @param {{displayName?: string, name?: string}} innerType
+ * @param {string} wrapperName
+ * @returns {string}
+ * @ensures implies(outerType.displayName !== undefined && outerType.displayName !== '', result === outerType.displayName)
+ * @ensures implies(!outerType.displayName && !innerType.displayName && !innerType.name, result === wrapperName)
+ * @ensures implies(!outerType.displayName && !!innerType.displayName, result === wrapperName + '(' + innerType.displayName + ')')
+ */
 function getWrappedName(
-  outerType: mixed,
-  innerType: any,
-  wrapperName: string,
-): string {
+  outerType /*: mixed */,
+  innerType /*: any */,
+  wrapperName /*: string */,
+) /*: string */ {
   const functionName = innerType.displayName || innerType.name || '';
   return (
-    (outerType as any).displayName ||
+    (outerType /*:: as any */).displayName ||
     (functionName !== '' ? `${wrapperName}(${functionName})` : wrapperName)
   );
 }

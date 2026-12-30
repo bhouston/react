@@ -366,6 +366,9 @@ export function inferReactivePlaces(fn: HIRFunction): void {
 }
 
 class ReactivityMap {
+  /**
+   * @type {boolean}
+   */
   hasChanges: boolean = false;
   reactive: Set<IdentifierId> = new Set();
 
@@ -405,6 +408,11 @@ class ReactivityMap {
     }
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === old(this.hasChanges)
+   * @ensures !this.hasChanges
+   */
   snapshot(): boolean {
     const hasChanges = this.hasChanges;
     this.hasChanges = false;

@@ -9,6 +9,12 @@ export default function todo(message: string): never {
   throw new Error('TODO: ' + message);
 }
 
+/**
+ * @param {boolean} condition
+ * @param {string} message
+ * @returns {void}
+ * @ensures condition
+ */
 export function todoInvariant(
   condition: unknown,
   message: string,

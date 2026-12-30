@@ -90,6 +90,9 @@ export function Ok<T>(val: T): OkImpl<T> {
 }
 
 class OkImpl<T> implements Result<T, never> {
+  /**
+   * @type {string}
+   */
   #val: T;
   constructor(val: T) {
     this.#val = val;
@@ -119,6 +122,11 @@ class OkImpl<T> implements Result<T, never> {
     return res;
   }
 
+  /**
+   * @param {OkImpl} _res
+   * @returns {OkImpl}
+   * @ensures result === this
+   */
   or(_res: Result<T, never>): Result<T, never> {
     return this;
   }
@@ -127,14 +135,27 @@ class OkImpl<T> implements Result<T, never> {
     return this;
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === true
+   */
   isOk(): this is OkImpl<T> {
     return true;
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === false
+   */
   isErr(): this is ErrImpl<never> {
     return false;
   }
 
+  /**
+   * @param {string} _msg
+   * @returns {string}
+   * @ensures result === this.#val
+   */
   expect(_msg: string): T {
     return this.#val;
   }
@@ -143,10 +164,19 @@ class OkImpl<T> implements Result<T, never> {
     throw new Error(`${msg}: ${this.#val}`);
   }
 
+  /**
+   * @returns {string}
+   * @ensures result === this.#val
+   */
   unwrap(): T {
     return this.#val;
   }
 
+  /**
+   * @param {string} _fallback
+   * @returns {string}
+   * @ensures result === this.#val
+   */
   unwrapOr(_fallback: T): T {
     return this.#val;
   }
@@ -168,6 +198,9 @@ export function Err<E>(val: E): ErrImpl<E> {
 }
 
 class ErrImpl<E> implements Result<never, E> {
+  /**
+   * @type {string}
+   */
   #val: E;
   constructor(val: E) {
     this.#val = val;
@@ -193,6 +226,11 @@ class ErrImpl<E> implements Result<never, E> {
     return this;
   }
 
+  /**
+   * @param {ErrImpl} _res
+   * @returns {ErrImpl}
+   * @ensures result === this
+   */
   and<U>(_res: Result<U, E>): Result<U, E> {
     return this;
   }
@@ -205,10 +243,18 @@ class ErrImpl<E> implements Result<never, E> {
     return fn(this.#val);
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === false
+   */
   isOk(): this is OkImpl<never> {
     return false;
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === true
+   */
   isErr(): this is ErrImpl<E> {
     return true;
   }
@@ -217,6 +263,11 @@ class ErrImpl<E> implements Result<never, E> {
     throw new Error(`${msg}: ${this.#val}`);
   }
 
+  /**
+   * @param {string} _msg
+   * @returns {string}
+   * @ensures result === this.#val
+   */
   expectErr(_msg: string): E {
     return this.#val;
   }
@@ -228,6 +279,11 @@ class ErrImpl<E> implements Result<never, E> {
     throw new Error(`Can't unwrap \`Err\` to \`Ok\`: ${this.#val}`);
   }
 
+  /**
+   * @param {string} fallback
+   * @returns {string}
+   * @ensures result === fallback
+   */
   unwrapOr<T>(fallback: T): T {
     return fallback;
   }
@@ -236,6 +292,10 @@ class ErrImpl<E> implements Result<never, E> {
     return fallback(this.#val);
   }
 
+  /**
+   * @returns {string}
+   * @ensures result === this.#val
+   */
   unwrapErr(): E {
     return this.#val;
   }

@@ -53,21 +53,41 @@ export function printDebugHIR(fn: HIRFunction): string {
 export class DebugPrinter {
   seenIdentifiers: Set<IdentifierId> = new Set();
   seenScopes: Set<ScopeId> = new Set();
+  /**
+   * @type {Array<string>}
+   */
   output: Array<string> = [];
+  /**
+   * @type {number}
+   */
   indentLevel: number = 0;
 
   line(text: string): void {
     this.output.push('  '.repeat(this.indentLevel) + text);
   }
 
+  /**
+   * @returns {void}
+   * @requires Number.isInteger(this.indentLevel) && this.indentLevel >= 0 && this.indentLevel < 1000
+   * @ensures this.indentLevel === old(this.indentLevel) + 1
+   */
   indent(): void {
     this.indentLevel++;
   }
 
+  /**
+   * @returns {void}
+   * @requires Number.isInteger(this.indentLevel) && this.indentLevel > 0 && this.indentLevel <= 1000
+   * @ensures this.indentLevel === old(this.indentLevel) - 1
+   */
   dedent(): void {
     this.indentLevel--;
   }
 
+  /**
+   * @returns {string}
+   * @ensures result === this.output.join('\n')
+   */
   toString(): string {
     return this.output.join('\n');
   }

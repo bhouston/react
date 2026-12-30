@@ -72,6 +72,9 @@ export function deadCodeElimination(fn: HIRFunction): void {
 class State {
   env: Environment;
   named: Set<string> = new Set();
+  /**
+   * @type {Set<number>}
+   */
   identifiers: Set<IdentifierId> = new Set();
 
   constructor(env: Environment) {
@@ -102,10 +105,19 @@ class State {
    * Like `used()`, but only checks for usages of this specific identifier id
    * (ssa id).
    */
+  /**
+   * @param {{id: number}} identifier
+   * @returns {boolean}
+   * @ensures result === this.identifiers.has(identifier.id)
+   */
   isIdUsed(identifier: Identifier): boolean {
     return this.identifiers.has(identifier.id);
   }
 
+  /**
+   * @returns {number}
+   * @ensures result === this.identifiers.size
+   */
   get count(): number {
     return this.identifiers.size;
   }

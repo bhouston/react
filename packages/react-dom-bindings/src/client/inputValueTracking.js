@@ -22,7 +22,8 @@ interface ElementWithValueTracker extends HTMLInputElement {
  * @param {{type: string, nodeName: string}} elem
  * @returns {string | boolean}
  * @ensures implies(result === true, elem.type === 'checkbox' || elem.type === 'radio')
- * @ensures implies(elem.nodeName === '' || elem.type === 'text', !result)
+ * @ensures implies(elem.nodeName === '' || elem.nodeName === 'TEXTAREA' || elem.type === 'text', !result)
+ * @ensures implies(elem.nodeName === 'INPUT' && elem.type === 'checkbox', result === true)
  */
 function isCheckable(elem /*: HTMLInputElement */) {
   const type = elem.type;
@@ -42,7 +43,14 @@ function detachTracker(node: ElementWithValueTracker) {
   node._valueTracker = null;
 }
 
-function getValueFromNode(node: HTMLInputElement): string {
+/**
+ * @param {{type: string, nodeName: string, checked: boolean, value: string} | null} node
+ * @returns {string}
+ * @ensures implies(node === null, result === '')
+ * @ensures implies(node !== null && node.nodeName === 'TEXTAREA', result === node.value)
+ * @ensures implies(node !== null && node.nodeName === 'INPUT' && node.type === 'checkbox', result === (node.checked ? 'true' : 'false'))
+ */
+function getValueFromNode(node /*: HTMLInputElement */) /*: string */ {
   let value = '';
   if (!node) {
     return value;

@@ -102,7 +102,12 @@ export function byteLengthOfChunk(chunk: Chunk | PrecomputedChunk): number {
   return Buffer.byteLength(chunk, 'utf8');
 }
 
-export function byteLengthOfBinaryChunk(chunk: BinaryChunk): number {
+/**
+ * @param {{byteLength: number}} chunk
+ * @returns {number}
+ * @ensures Object.is(result, chunk.byteLength)
+ */
+export function byteLengthOfBinaryChunk(chunk /*: BinaryChunk */) /*: number */ {
   return chunk.byteLength;
 }
 

@@ -60,6 +60,9 @@ type ValidationContext = {
 const MAX_FIXPOINT_ITERATIONS = 100;
 
 class DerivationCache {
+  /**
+   * @type {boolean}
+   */
   hasChanges: boolean = false;
   cache: Map<IdentifierId, DerivationMetadata> = new Map();
   private previousCache: Map<IdentifierId, DerivationMetadata> | null = null;
@@ -101,6 +104,11 @@ class DerivationCache {
     this.hasChanges = false;
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === old(this.hasChanges)
+   * @ensures !this.hasChanges
+   */
   snapshot(): boolean {
     const hasChanges = this.hasChanges;
     this.hasChanges = false;

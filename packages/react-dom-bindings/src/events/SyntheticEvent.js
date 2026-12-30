@@ -378,10 +378,13 @@ const translateToKey = {
 };
 
 /**
- * @param {object} nativeEvent Native browser event.
- * @return {string} Normalized `key` property.
+ *
+ * @param {{key?: string, type: string, keyCode: number, charCode: number}} nativeEvent
+ * @returns {string}
+ * @ensures implies(nativeEvent.key === 'Esc', result === 'Escape')
+ * @ensures implies(nativeEvent.key === undefined && nativeEvent.type === 'click', result === '')
  */
-function getEventKey(nativeEvent: {[propName: string]: mixed}) {
+function getEventKey(nativeEvent /*: {[propName: string]: mixed} */) {
   if (nativeEvent.key) {
     // Normalize inconsistent values reported by browsers due to
     // implementations of a working draft specification.

@@ -120,7 +120,12 @@ export function unmarkContainerAsRoot(node: Container): void {
   node[internalContainerInstanceKey] = null;
 }
 
-export function isContainerMarkedAsRoot(node: Container): boolean {
+/**
+ * @param {{nodeType: number}} node
+ * @returns {boolean}
+ * @ensures implies(node.nodeType === 0, !result)
+ */
+export function isContainerMarkedAsRoot(node /*: Container */) /*: boolean */ {
   // $FlowFixMe[prop-missing]
   return !!node[internalContainerInstanceKey];
 }

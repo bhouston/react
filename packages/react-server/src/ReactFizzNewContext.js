@@ -29,7 +29,7 @@ type ContextNode<T> = {
 
 // The structure of a context snapshot is an implementation of this file.
 // Currently, it's implemented as tracking the current active node.
-export opaque type ContextSnapshot = null | ContextNode<any>;
+/*:: export opaque type ContextSnapshot = null | ContextNode<any>; */
 
 export const rootContextSnapshot: ContextSnapshot = null;
 
@@ -287,7 +287,12 @@ export function getActiveContext(): ContextSnapshot {
   return currentActiveSnapshot;
 }
 
-export function readContext<T>(context: ReactContext<T>): T {
+/**
+ * @param {{_currentValue: string, _currentValue2: string}} context
+ * @returns {string}
+ * @ensures result === context._currentValue || result === context._currentValue2
+ */
+export function readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
   // $FlowFixMe[constant-condition]
   const value = isPrimaryRenderer
     ? context._currentValue

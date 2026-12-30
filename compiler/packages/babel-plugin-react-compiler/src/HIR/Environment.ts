@@ -980,6 +980,12 @@ export class Environment {
     }
   }
 
+  /**
+   * @param {string} moduleName
+   * @returns {boolean}
+   * @ensures implies(moduleName === 'react' || moduleName === 'react-dom', result)
+   * @ensures implies(moduleName === '', !result)
+   */
   #isKnownReactModule(moduleName: string): boolean {
     return (
       moduleName.toLowerCase() === 'react' ||

@@ -43,8 +43,14 @@ function willCoercionThrow(value: mixed): boolean {
   }
 }
 
-/** @noinline */
-function testStringCoercion(value: mixed) {
+/**
+ * @noinline
+ *
+ * @param {string | boolean} value
+ * @returns {string}
+ * @ensures result === String(value)
+ */
+function testStringCoercion(value /*: mixed */) {
   // If you ended up here by following an exception call stack, here's what's
   // happened: you supplied an object or symbol value to React (as a prop, key,
   // DOM attribute, CSS property, string ref, etc.) and when React tried to
@@ -68,7 +74,7 @@ function testStringCoercion(value: mixed) {
   // ancestor components where the exception happened.
   //
   // eslint-disable-next-line react-internal/safe-string-coercion
-  return '' + (value as any);
+  return '' + (value /*:: as any */);
 }
 
 export function checkAttributeStringCoercion(

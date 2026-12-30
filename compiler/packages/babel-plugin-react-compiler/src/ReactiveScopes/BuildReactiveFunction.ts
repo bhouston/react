@@ -1261,8 +1261,14 @@ class Context {
    * This allows child nodes to avoid re-emitting the same block and emit eg
    * a break instead.
    */
+  /**
+   * @type {Set<number>}
+   */
   #scheduled: Set<BlockId> = new Set();
 
+  /**
+   * @type {Set<number>}
+   */
   #catchHandlers: Set<BlockId> = new Set();
 
   /*
@@ -1282,6 +1288,11 @@ class Context {
     return this.ir.blocks.get(id)!;
   }
 
+  /**
+   * @param {number} block
+   * @returns {void}
+   * @ensures this.#catchHandlers.has(block)
+   */
   scheduleCatchHandler(block: BlockId): void {
     this.#catchHandlers.add(block);
   }
@@ -1366,6 +1377,11 @@ class Context {
   }
 
   // Check if the given @param block is scheduled or not.
+  /**
+   * @param {number} block
+   * @returns {boolean}
+   * @ensures result === (this.#scheduled.has(block) || this.#catchHandlers.has(block))
+   */
   isScheduled(block: BlockId): boolean {
     return this.#scheduled.has(block) || this.#catchHandlers.has(block);
   }

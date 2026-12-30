@@ -1260,6 +1260,9 @@ export function* eachTerminalOperand(terminal: Terminal): Iterable<Place> {
  */
 export class ScopeBlockTraversal {
   // Live stack of active scopes
+  /**
+   * @type {Array<number>}
+   */
   #activeScopes: Array<ScopeId> = [];
   blockInfos: Map<
     BlockId,
@@ -1317,8 +1320,11 @@ export class ScopeBlockTraversal {
   }
 
   /**
-   * @returns if the given scope is currently 'active', i.e. if the scope start
    * block but not the scope fallthrough has been recorded.
+   *
+   * @param {number} scopeId
+   * @returns {boolean}
+   * @ensures implies(this.#activeScopes.length === 0, !result)
    */
   isScopeActive(scopeId: ScopeId): boolean {
     return this.#activeScopes.indexOf(scopeId) !== -1;

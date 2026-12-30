@@ -1178,6 +1178,12 @@ function callsHooksOrCreatesJsx(
   return invokesHooks || createsJsx;
 }
 
+/**
+ * @param {{type: string} | null | undefined} node
+ * @returns {boolean}
+ * @ensures implies(node === null || node === undefined, result)
+ * @ensures implies(node !== null && node !== undefined, result === (node.type === 'ObjectExpression' || node.type === 'ArrowFunctionExpression' || node.type === 'FunctionExpression' || node.type === 'BigIntLiteral' || node.type === 'ClassExpression' || node.type === 'NewExpression'))
+ */
 function isNonNode(node?: t.Expression | null): boolean {
   if (!node) {
     return true;
