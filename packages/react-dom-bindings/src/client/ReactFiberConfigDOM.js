@@ -155,7 +155,7 @@ export const rendererPackageName = 'react-dom';
 export const extraDevToolsConfig = null;
 
 export type Type = string;
-export type Props = {
+/*:: export type Props = {
   autoFocus?: boolean,
   children?: mixed,
   disabled?: boolean,
@@ -192,11 +192,11 @@ export type Props = {
   loading?: 'eager' | 'lazy',
   onLoad?: (event: any) => void,
   ...
-};
+}; */
 type RawProps = {
   [string]: mixed,
 };
-export type EventTargetChildElement = {
+/*:: export type EventTargetChildElement = {
   type: string,
   props: null | {
     style?: {
@@ -211,12 +211,12 @@ export type EventTargetChildElement = {
     ...
   },
   ...
-};
+}; */
 
-export type Container =
+/*:: export type Container =
   | interface extends Element {_reactRootContainer?: FiberRoot}
   | interface extends Document {_reactRootContainer?: FiberRoot}
-  | interface extends DocumentFragment {_reactRootContainer?: FiberRoot};
+  | interface extends DocumentFragment {_reactRootContainer?: FiberRoot}; */
 export type Instance = Element;
 export type TextInstance = Text;
 
@@ -289,10 +289,10 @@ const DOCUMENT_READY_STATE_LOADING = 'loading';
 
 const STYLE = 'style';
 
-opaque type HostContextNamespace = 0 | 1 | 2;
-export const HostContextNamespaceNone: HostContextNamespace = 0;
-const HostContextNamespaceSvg: HostContextNamespace = 1;
-const HostContextNamespaceMath: HostContextNamespace = 2;
+/*:: opaque type HostContextNamespace = 0 | 1 | 2; */
+export const HostContextNamespaceNone /*: HostContextNamespace */ = 0;
+const HostContextNamespaceSvg /*: HostContextNamespace */ = 1;
+const HostContextNamespaceMath /*: HostContextNamespace */ = 2;
 
 let eventsEnabled: ?boolean = null;
 let selectionInformation: null | SelectionInformation = null;
@@ -373,10 +373,20 @@ function getOwnHostContext(namespaceURI: string): HostContextNamespace {
   }
 }
 
+/**
+ * @param {int} parentNamespace
+ * @param {string} type
+ * @returns {int}
+ * @requires 0 <= parentNamespace && parentNamespace <= 2
+ * @ensures 0 <= result && result <= 2
+ * @ensures implies(type === 'svg' && parentNamespace === 0, result === 1)
+ * @ensures implies(type === 'foreignObject' && parentNamespace !== 2, result === 0)
+ * @ensures implies(type === 'div', result === parentNamespace)
+ */
 function getChildHostContextProd(
-  parentNamespace: HostContextNamespace,
-  type: string,
-): HostContextNamespace {
+  parentNamespace /*: HostContextNamespace */,
+  type /*: string */,
+) /*: HostContextNamespace */ {
   if (parentNamespace === HostContextNamespaceNone) {
     // No (or default) parent namespace: potential entry point.
     switch (type) {
@@ -476,7 +486,14 @@ export function createHoistableInstance(
 }
 
 let didWarnScriptTags = false;
-function isScriptDataBlock(props: Props): boolean {
+/**
+ * @param {{type: string | undefined}} props
+ * @returns {boolean}
+ * @ensures implies(props.type === undefined || props.type === '' || props.type === 'module', !result)
+ * @ensures implies(props.type === 'text/javascript' || props.type === 'importmap', !result)
+ * @ensures implies(props.type === 'application/json', result)
+ */
+function isScriptDataBlock(props /*: Props */) /*: boolean */ {
   const scriptType = props.type;
   if (typeof scriptType !== 'string' || scriptType === '') {
     return false;
@@ -1169,7 +1186,12 @@ export function insertInContainerBefore(
   }
 }
 
-export function isSingletonScope(type: string): boolean {
+/**
+ * @param {string} type
+ * @returns {boolean}
+ * @ensures result === (type === 'head')
+ */
+export function isSingletonScope(type /*: string */) /*: boolean */ {
   return type === 'head';
 }
 
@@ -1494,7 +1516,13 @@ function warnForBlockInsideInline(instance: HTMLElement) {
   }
 }
 
-function countClientRects(rects: Array<ClientRect>): number {
+/**
+ * @param {readonly {width: number, height: number}[]} rects
+ * @returns {int}
+ * @ensures 0 <= result && result <= rects.length
+ * @ensures implies(rects.length === 1, result === 1)
+ */
+function countClientRects(rects /*: Array<ClientRect> */) /*: number */ {
   if (rects.length === 1) {
     return 1;
   }
@@ -2037,16 +2065,28 @@ export function measureClonedInstance(instance: Instance): InstanceMeasurement {
   return createMeasurement(rect, computedStyle, instance);
 }
 
+/**
+ * @param {{view: boolean}} measurement
+ * @returns {boolean}
+ * @ensures result === measurement.view
+ */
 export function wasInstanceInViewport(
-  measurement: InstanceMeasurement,
-): boolean {
+  measurement /*: InstanceMeasurement */,
+) /*: boolean */ {
   return measurement.view;
 }
 
+/**
+ * @param {{rect: {x: number, y: number, width: number, height: number}, clip: boolean}} oldMeasurement
+ * @param {{rect: {x: number, y: number, width: number, height: number}, clip: boolean}} newMeasurement
+ * @returns {boolean}
+ * @ensures implies(newMeasurement.clip, result)
+ * @ensures implies(!newMeasurement.clip && !result, oldMeasurement.rect.x === newMeasurement.rect.x && oldMeasurement.rect.width === newMeasurement.rect.width)
+ */
 export function hasInstanceChanged(
-  oldMeasurement: InstanceMeasurement,
-  newMeasurement: InstanceMeasurement,
-): boolean {
+  oldMeasurement /*: InstanceMeasurement */,
+  newMeasurement /*: InstanceMeasurement */,
+) /*: boolean */ {
   // Note: This is not guaranteed from the same instance in the case that the Instance of the
   // ViewTransition swaps out but it's still the same ViewTransition instance.
   if (newMeasurement.clip) {
@@ -2064,10 +2104,18 @@ export function hasInstanceChanged(
   );
 }
 
+/**
+ * @param {{rect: {x: number, y: number, width: number, height: number}, abs: boolean}} oldMeasurement
+ * @param {{rect: {x: number, y: number, width: number, height: number}, abs: boolean}} newMeasurement
+ * @returns {boolean}
+ * @ensures implies(newMeasurement.abs && oldMeasurement.abs, !result)
+ * @ensures implies(newMeasurement.abs && !oldMeasurement.abs, result)
+ * @ensures implies(!newMeasurement.abs && !result, oldMeasurement.rect.height === newMeasurement.rect.height)
+ */
 export function hasInstanceAffectedParent(
-  oldMeasurement: InstanceMeasurement,
-  newMeasurement: InstanceMeasurement,
-): boolean {
+  oldMeasurement /*: InstanceMeasurement */,
+  newMeasurement /*: InstanceMeasurement */,
+) /*: boolean */ {
   // Note: This is not guaranteed from the same instance in the case that the Instance of the
   // ViewTransition swaps out but it's still the same ViewTransition instance.
   // If the instance has resized, it might have affected the parent layout.
@@ -2183,21 +2231,21 @@ function waitForImageToLoad(this: HTMLImageElement, resolve: () => void) {
 }
 
 export function startViewTransition(
-  suspendedState: null | SuspendedState,
-  rootContainer: Container,
-  transitionTypes: null | TransitionTypes,
-  mutationCallback: () => void,
-  layoutCallback: () => void,
-  afterMutationCallback: () => void,
-  spawnedWorkCallback: () => void,
-  passiveCallback: () => mixed,
-  errorCallback: mixed => void,
-  blockedCallback: string => void, // Profiling-only
-  finishedAnimation: () => void, // Profiling-only
-): null | RunningViewTransition {
-  const ownerDocument: Document =
+  suspendedState /*: null | SuspendedState */,
+  rootContainer /*: Container */,
+  transitionTypes /*: null | TransitionTypes */,
+  mutationCallback /*: () => void */,
+  layoutCallback /*: () => void */,
+  afterMutationCallback /*: () => void */,
+  spawnedWorkCallback /*: () => void */,
+  passiveCallback /*: () => mixed */,
+  errorCallback /*: mixed => void */,
+  blockedCallback /*: string => void */, // Profiling-only
+  finishedAnimation /*: () => void */, // Profiling-only
+) /*: null | RunningViewTransition */ {
+  const ownerDocument /*: Document */ =
     rootContainer.nodeType === DOCUMENT_NODE
-      ? (rootContainer as any)
+      ? (rootContainer /*:: as any */)
       : rootContainer.ownerDocument;
   try {
     // $FlowFixMe[prop-missing]
@@ -2212,7 +2260,7 @@ export function startViewTransition(
         // $FlowFixMe[prop-missing]
         const previousFontLoadingStatus = ownerDocument.fonts.status;
         mutationCallback();
-        const blockingPromises: Array<Promise<any>> = [];
+        const blockingPromises /*: Array<Promise<any>> */ = [];
         if (previousFontLoadingStatus === 'loaded') {
           // Force layout calculation to trigger font loading.
           forceLayout(ownerDocument);
@@ -2293,19 +2341,19 @@ export function startViewTransition(
     // $FlowFixMe[prop-missing]
     ownerDocument.__reactViewTransition = transition;
 
-    const viewTransitionAnimations: Array<Animation> = [];
+    const viewTransitionAnimations /*: Array<Animation> */ = [];
 
     const readyCallback = () => {
-      const documentElement: Element = ownerDocument.documentElement as any;
+      const documentElement /*: Element */ = ownerDocument.documentElement /*:: as any */;
       // Loop through all View Transition Animations.
       // $FlowFixMe[prop-missing]
       // $FlowFixMe[incompatible-type]
       const animations = documentElement.getAnimations({subtree: true});
       for (let i = 0; i < animations.length; i++) {
         const animation = animations[i];
-        const effect: KeyframeEffect = animation.effect as any;
+        const effect /*: KeyframeEffect */ = animation.effect /*:: as any */;
         // $FlowFixMe[prop-missing]
-        const pseudoElement: ?string = effect.pseudoElement;
+        const pseudoElement /*: ?string */ = effect.pseudoElement;
         if (
           pseudoElement != null &&
           pseudoElement.startsWith('::view-transition')
@@ -2375,7 +2423,7 @@ export function startViewTransition(
       }
       spawnedWorkCallback();
     };
-    const handleError = (error: mixed) => {
+    const handleError = (error /*: mixed */) => {
       // $FlowFixMe[prop-missing]
       if (ownerDocument.__reactViewTransition === transition) {
         // $FlowFixMe[prop-missing]
@@ -2439,11 +2487,11 @@ export function startViewTransition(
   }
 }
 
-export type RunningViewTransition = {
+/*:: export type RunningViewTransition = {
   skipTransition(): void,
   finished: Promise<void>,
   ...
-};
+}; */
 
 function mergeTranslate(translateA: ?string, translateB: ?string): string {
   if (!translateA || translateA === 'none') {
@@ -2616,20 +2664,20 @@ function animateGesture(
 }
 
 export function startGestureTransition(
-  suspendedState: null | SuspendedState,
-  rootContainer: Container,
-  timeline: GestureTimeline,
-  rangeStart: number,
-  rangeEnd: number,
-  transitionTypes: null | TransitionTypes,
-  mutationCallback: () => void,
-  animateCallback: () => void,
-  errorCallback: mixed => void,
-  finishedAnimation: () => void, // Profiling-only
-): null | RunningViewTransition {
-  const ownerDocument: Document =
+  suspendedState /*: null | SuspendedState */,
+  rootContainer /*: Container */,
+  timeline /*: GestureTimeline */,
+  rangeStart /*: number */,
+  rangeEnd /*: number */,
+  transitionTypes /*: null | TransitionTypes */,
+  mutationCallback /*: () => void */,
+  animateCallback /*: () => void */,
+  errorCallback /*: mixed => void */,
+  finishedAnimation /*: () => void */, // Profiling-only
+) /*: null | RunningViewTransition */ {
+  const ownerDocument /*: Document */ =
     rootContainer.nodeType === DOCUMENT_NODE
-      ? (rootContainer as any)
+      ? (rootContainer /*:: as any */)
       : rootContainer.ownerDocument;
   try {
     // Force layout before we start the Transition. This works around a bug in Safari
@@ -2643,24 +2691,24 @@ export function startGestureTransition(
     });
     // $FlowFixMe[prop-missing]
     ownerDocument.__reactViewTransition = transition;
-    const customTimelineCleanup: Array<() => void> = []; // Cleanup Animations started in a CustomTimeline
-    const viewTransitionAnimations: Array<Animation> = [];
+    const customTimelineCleanup /*: Array<() => void> */ = []; // Cleanup Animations started in a CustomTimeline
+    const viewTransitionAnimations /*: Array<Animation> */ = [];
     const readyCallback = () => {
-      const documentElement: Element = ownerDocument.documentElement as any;
+      const documentElement /*: Element */ = ownerDocument.documentElement /*:: as any */;
       // Loop through all View Transition Animations.
       // $FlowFixMe[prop-missing]
       // $FlowFixMe[incompatible-type]
       const animations = documentElement.getAnimations({subtree: true});
       // First do a pass to collect all known group and new items so we can look
       // up if they exist later.
-      const foundGroups: Set<string> = new Set();
-      const foundNews: Set<string> = new Set();
+      const foundGroups /*: Set<string> */ = new Set();
+      const foundNews /*: Set<string> */ = new Set();
       // Collect the longest duration of any view-transition animation including delay.
       let longestDuration = 0;
       for (let i = 0; i < animations.length; i++) {
-        const effect: KeyframeEffect = animations[i].effect as any;
+        const effect /*: KeyframeEffect */ = animations[i].effect /*:: as any */;
         // $FlowFixMe[prop-missing]
-        const pseudoElement: ?string = effect.pseudoElement;
+        const pseudoElement /*: ?string */ = effect.pseudoElement;
         if (pseudoElement == null) {
         } else if (
           pseudoElement.startsWith('::view-transition') &&
@@ -2693,9 +2741,9 @@ export function startGestureTransition(
         if (anim.playState !== 'running') {
           continue;
         }
-        const effect: KeyframeEffect = anim.effect as any;
+        const effect /*: KeyframeEffect */ = anim.effect /*:: as any */;
         // $FlowFixMe[prop-missing]
-        const pseudoElement: ?string = effect.pseudoElement;
+        const pseudoElement /*: ?string */ = effect.pseudoElement;
         if (
           pseudoElement != null &&
           pseudoElement.startsWith('::view-transition') &&
@@ -2714,7 +2762,7 @@ export function startGestureTransition(
               // animation that started outside the viewport. We need to adjust this first frame
               // to be inside the viewport.
               // $FlowFixMe[prop-missing]
-              const animationName: ?string = anim.animationName;
+              const animationName /*: ?string */ = anim.animationName;
               isGeneratedGroupAnim =
                 animationName != null &&
                 // $FlowFixMe[prop-missing]
@@ -2820,7 +2868,7 @@ export function startGestureTransition(
       navigator.userAgent.indexOf('Chrome') !== -1
         ? () => requestAnimationFrame(readyCallback)
         : readyCallback;
-    const handleError = (error: mixed) => {
+    const handleError = (error /*: mixed */) => {
       // $FlowFixMe[prop-missing]
       if (ownerDocument.__reactViewTransition === transition) {
         // $FlowFixMe[prop-missing]
@@ -2936,9 +2984,9 @@ ViewTransitionPseudoElement.prototype.animate = function (
 };
 // $FlowFixMe[prop-missing]
 ViewTransitionPseudoElement.prototype.getAnimations = function (
-  this: ViewTransitionPseudoElementType,
-  options?: GetAnimationsOptions,
-): Animation[] {
+  /*:: this: ViewTransitionPseudoElementType, */
+  options /*:: ?: GetAnimationsOptions */,
+) /*: Animation[] */ {
   const scope = this._scope;
   const selector = this._selector;
   const animations = scope.getAnimations(
@@ -2948,11 +2996,11 @@ ViewTransitionPseudoElement.prototype.getAnimations = function (
   );
   const result = [];
   for (let i = 0; i < animations.length; i++) {
-    const effect: null | {
+    const effect /*: null | {
       target?: Element,
       pseudoElement?: string,
       ...
-    } = animations[i].effect as any;
+    } */ = animations[i].effect /*:: as any */;
     // TODO: Handle multiple child instances.
     if (
       effect !== null &&
@@ -3234,16 +3282,16 @@ function indexOfEventListener(
 }
 // $FlowFixMe[prop-missing]
 FragmentInstance.prototype.dispatchEvent = function (
-  this: FragmentInstanceType,
-  event: Event,
-): boolean {
+  /*:: this: FragmentInstanceType, */
+  event /*: Event */,
+) /*: boolean */ {
   const parentHostFiber = getFragmentParentInstanceOrContainerFiber(
     this._fragmentFiber,
   );
   if (parentHostFiber === null) {
     return true;
   }
-  const parentHostInstance = getInstanceFromHostFiber<Instance | Container>(
+  const parentHostInstance = getInstanceFromHostFiber /*:: <Instance | Container> */(
     parentHostFiber,
   );
   const eventListeners = this._eventListeners;
@@ -3257,7 +3305,7 @@ FragmentInstance.prototype.dispatchEvent = function (
     // documentElement, so a Text node would be an invalid child there.
     const temp =
       parentHostInstance.nodeType === DOCUMENT_NODE
-        ? (parentHostInstance as any as Document).createComment('')
+        ? (parentHostInstance /*:: as any */ /*:: as Document */).createComment('')
         : document.createTextNode('');
     if (eventListeners) {
       for (let i = 0; i < eventListeners.length; i++) {
@@ -3332,16 +3380,16 @@ function collectChildren(child: Fiber, collection: Array<Fiber>): boolean {
   return false;
 }
 // $FlowFixMe[prop-missing]
-FragmentInstance.prototype.blur = function (this: FragmentInstanceType): void {
+FragmentInstance.prototype.blur = function ( /*:: this: FragmentInstanceType */) /*: void */ {
   const parentHostFiber = getFragmentParentInstanceOrContainerFiber(
     this._fragmentFiber,
   );
   if (parentHostFiber === null) {
     return;
   }
-  const parentInstanceOrContainer = getInstanceFromHostFiber<
+  const parentInstanceOrContainer = getInstanceFromHostFiber /*:: <
     Instance | Container,
-  >(parentHostFiber);
+  > */(parentHostFiber);
   // Instance is included in the Container type for DOM.
   const ownerDocument = getOwnerDocumentFromRootContainer(
     parentInstanceOrContainer,
@@ -3571,41 +3619,41 @@ function collectClientRects(child: Fiber, rects: Array<DOMRect>): boolean {
 }
 // $FlowFixMe[prop-missing]
 FragmentInstance.prototype.getRootNode = function (
-  this: FragmentInstanceType,
-  getRootNodeOptions?: {composed: boolean},
-): Document | ShadowRoot | FragmentInstanceType {
+  /*:: this: FragmentInstanceType, */
+  getRootNodeOptions /*:: ?: {composed: boolean} */,
+) /*: Document | ShadowRoot | FragmentInstanceType */ {
   const parentHostFiber = getFragmentParentInstanceOrContainerFiber(
     this._fragmentFiber,
   );
   if (parentHostFiber === null) {
     return this;
   }
-  const parentHostInstance = getInstanceFromHostFiber<Instance | Container>(
+  const parentHostInstance = getInstanceFromHostFiber /*:: <Instance | Container> */(
     parentHostFiber,
   );
   const rootNode =
     // $FlowFixMe[incompatible-type] Flow expects Node
-    parentHostInstance.getRootNode(getRootNodeOptions) as Document | ShadowRoot;
+    parentHostInstance.getRootNode(getRootNodeOptions) /*:: as Document | ShadowRoot */;
   return rootNode;
 };
 // $FlowFixMe[prop-missing]
 FragmentInstance.prototype.compareDocumentPosition = function (
-  this: FragmentInstanceType,
-  otherNode: Instance,
-): number {
+  /*:: this: FragmentInstanceType, */
+  otherNode /*: Instance */,
+) /*: number */ {
   const parentHostFiber = getFragmentParentInstanceOrContainerFiber(
     this._fragmentFiber,
   );
   if (parentHostFiber === null) {
     return Node.DOCUMENT_POSITION_DISCONNECTED;
   }
-  const children: Array<Fiber> = [];
+  const children /*: Array<Fiber> */ = [];
   traverseFragmentInstancesAndTextInstances(
     this._fragmentFiber,
     collectChildren,
     children,
   );
-  const parentHostInstance = getInstanceFromHostFiber<Instance | Container>(
+  const parentHostInstance = getInstanceFromHostFiber /*:: <Instance | Container> */(
     parentHostFiber,
   );
 
@@ -3629,10 +3677,10 @@ FragmentInstance.prototype.compareDocumentPosition = function (
     );
   }
 
-  const firstNode = getInstanceFromHostFiber<Instance | TextInstance>(
+  const firstNode = getInstanceFromHostFiber /*:: <Instance | TextInstance> */(
     children[0],
   );
-  const lastNode = getInstanceFromHostFiber<Instance | TextInstance>(
+  const lastNode = getInstanceFromHostFiber /*:: <Instance | TextInstance> */(
     children[children.length - 1],
   );
 
@@ -3640,7 +3688,7 @@ FragmentInstance.prototype.compareDocumentPosition = function (
   // our best guess is to use the parent of the child instance, rather than
   // the fiber tree host parent.
   const parentHostInstanceFromDOM = fiberIsPortaledIntoHost(this._fragmentFiber)
-    ? (firstNode.parentElement as ?Instance)
+    ? (firstNode.parentElement /*:: as ?Instance */)
     : parentHostInstance;
 
   if (parentHostInstanceFromDOM == null) {
@@ -3856,12 +3904,12 @@ FragmentInstance.prototype.scrollIntoView = function (
 };
 
 function addFragmentHandleToFiber(
-  child: Fiber,
-  fragmentInstance: FragmentInstanceType,
-): boolean {
-  const instance = getInstanceFromHostFiber<Instance | TextInstance>(
+  child /*: Fiber */,
+  fragmentInstance /*: FragmentInstanceType */,
+) /*: boolean */ {
+  const instance = getInstanceFromHostFiber /*:: <Instance | TextInstance> */(
     child,
-  ) as any as HostNodeWithFragmentHandles;
+  ) /*:: as any */ /*:: as HostNodeWithFragmentHandles */;
   addFragmentHandleToInstance(instance, fragmentInstance);
   return false;
 }
@@ -4760,9 +4808,14 @@ export function flushHydrationEvents(): void {
   }
 }
 
+/**
+ * @param {string} parentType
+ * @returns {boolean}
+ * @ensures result === (parentType !== 'form' && parentType !== 'button')
+ */
 export function shouldDeleteUnhydratedTailInstances(
-  parentType: string,
-): boolean {
+  parentType /*: string */,
+) /*: boolean */ {
   return parentType !== 'form' && parentType !== 'button';
 }
 
@@ -4939,7 +4992,13 @@ export function requestPostPaintCallback(callback: (time: number) => void) {
 
 export const supportsSingletons: boolean = true;
 
-export function isHostSingletonType(type: string): boolean {
+/**
+ * @param {string} type
+ * @returns {boolean}
+ * @ensures implies(result, type.length === 4)
+ * @ensures implies(type === 'html' || type === 'head' || type === 'body', result)
+ */
+export function isHostSingletonType(type /*: string */) /*: boolean */ {
   return type === 'html' || type === 'head' || type === 'body';
 }
 
@@ -5100,7 +5159,7 @@ function clearSingletonPreambleContribution(instance: Instance): void {
 export const supportsResources: boolean = true;
 
 type HoistableTagType = 'link' | 'meta' | 'title';
-type TResource<
+/*:: type TResource<
   T: 'stylesheet' | 'style' | 'script' | 'void',
   S: null | {...},
 > = {
@@ -5108,7 +5167,7 @@ type TResource<
   instance: null | Instance,
   count: number,
   state: S,
-};
+}; */
 type StylesheetResource = TResource<'stylesheet', StylesheetState>;
 type StyleTagResource = TResource<'style', null>;
 type StyleResource = StyleTagResource | StylesheetResource;
@@ -5870,11 +5929,21 @@ function getStyleTagSelector(href: string) {
   return `style[data-href~="${limitedEscapedHref}"]`;
 }
 
-function getStylesheetSelectorFromKey(key: string) {
+/**
+ * @param {string} key
+ * @returns {string}
+ * @ensures result === 'link[rel="stylesheet"][' + key + ']'
+ */
+function getStylesheetSelectorFromKey(key /*: string */) {
   return `link[rel="stylesheet"][${key}]`;
 }
 
-function getPreloadStylesheetSelectorFromKey(key: string) {
+/**
+ * @param {string} key
+ * @returns {string}
+ * @ensures result.startsWith('link[rel="preload"][as="style"][') && result.endsWith(key + ']')
+ */
+function getPreloadStylesheetSelectorFromKey(key /*: string */) {
   return `link[rel="preload"][as="style"][${key}]`;
 }
 
@@ -5942,7 +6011,12 @@ function getScriptKey(src: string): string {
   return `[src="${limitedEscapedSrc}"]`;
 }
 
-function getScriptSelectorFromKey(key: string): string {
+/**
+ * @param {string} key
+ * @returns {string}
+ * @ensures result.startsWith('script[async]') && result.endsWith(key)
+ */
+function getScriptSelectorFromKey(key /*: string */) /*: string */ {
   return 'script[async]' + key;
 }
 
@@ -6545,35 +6619,60 @@ export function maySuspendCommitOnUpdate(
   );
 }
 
+/**
+ * @param {string} type
+ * @param {unknown} props
+ * @returns {boolean}
+ * @ensures result === false
+ */
 export function maySuspendCommitInSyncRender(
-  type: Type,
-  props: Props,
-): boolean {
+  type /*: Type */,
+  props /*: Props */,
+) /*: boolean */ {
   // TODO: Allow sync lanes to suspend too with an opt-in.
   return false;
 }
 
-export function mayResourceSuspendCommit(resource: Resource): boolean {
+/**
+ * @param {{type: string, state: {loading: int}}} resource
+ * @returns {boolean}
+ * @ensures implies(resource.type !== 'stylesheet', !result)
+ * @ensures implies(resource.type === 'stylesheet', result === ((resource.state.loading & 4) === 0))
+ */
+export function mayResourceSuspendCommit(resource /*: Resource */) /*: boolean */ {
   return (
     resource.type === 'stylesheet' &&
     (resource.state.loading & Inserted) === NotLoaded
   );
 }
 
+/**
+ * @param {{complete: boolean}} instance
+ * @param {string} type
+ * @param {unknown} props
+ * @returns {boolean}
+ * @ensures result === instance.complete
+ */
 export function preloadInstance(
-  instance: Instance,
-  type: Type,
-  props: Props,
-): boolean {
+  instance /*: Instance */,
+  type /*: Type */,
+  props /*: Props */,
+) /*: boolean */ {
   // We don't need to preload Suspensey images because the browser will
   // load them early once we set the src.
   // If we return true here, we'll still get a suspendInstance call in the
   // pre-commit phase to determine if we still need to decode the image or
   // if was dropped from cache. This just avoids rendering Suspense fallback.
-  return !!(instance as any).complete;
+  return !!(instance /*:: as any */).complete;
 }
 
-export function preloadResource(resource: Resource): boolean {
+/**
+ * @param {{type: string, state: {loading: int}}} resource
+ * @returns {boolean}
+ * @ensures implies(resource.type !== 'stylesheet', result)
+ * @ensures implies(resource.type === 'stylesheet', result === ((resource.state.loading & 3) !== 0))
+ */
+export function preloadResource(resource /*: Resource */) /*: boolean */ {
   if (
     resource.type === 'stylesheet' &&
     (resource.state.loading & Settled) === NotLoaded
@@ -6586,7 +6685,7 @@ export function preloadResource(resource: Resource): boolean {
   return true;
 }
 
-export opaque type SuspendedState = {
+/*:: export opaque type SuspendedState = {
   stylesheets: null | Map<StylesheetResource, HoistableRoot>,
   count: number, // suspensey css and active view transitions
   imgCount: number, // suspensey images pending to load
@@ -6595,7 +6694,7 @@ export opaque type SuspendedState = {
   waitingForImages: boolean, // false when we're no longer blocking on images
   waitingForViewTransition: boolean,
   unsuspend: null | (() => void),
-};
+}; */
 
 export function startSuspendingCommit(): SuspendedState {
   return {
@@ -6767,9 +6866,9 @@ const SUSPENSEY_IMAGE_TIME_ESTIMATE = 500;
 let estimatedBytesWithinLimit: number = 0;
 
 export function waitForCommitToBeReady(
-  state: SuspendedState,
-  timeoutOffset: number,
-): null | ((() => void) => () => void) {
+  state /*: SuspendedState */,
+  timeoutOffset /*: number */,
+) /*: null | ((() => void) => () => void) */ {
   if (state.stylesheets && state.count === 0) {
     // We are not currently blocked but we have not inserted all stylesheets.
     // If this insertion happens and loads or errors synchronously then we can
@@ -6837,10 +6936,18 @@ export function waitForCommitToBeReady(
   return null;
 }
 
+/**
+ * @param {{waitingForViewTransition: boolean, count: int, imgCount: int}} state
+ * @param {unknown} rootContainer
+ * @returns {string | null}
+ * @ensures nothingWaits: (result === null) === (!state.waitingForViewTransition && state.count <= 0 && state.imgCount <= 0)
+ * @ensures implies(state.waitingForViewTransition, result === 'Waiting for the previous Animation')
+ * @ensures implies(!state.waitingForViewTransition && state.count > 0 && state.imgCount <= 0, result === 'Suspended on CSS')
+ */
 export function getSuspendedCommitReason(
-  state: SuspendedState,
-  rootContainer: Container,
-): null | string {
+  state /*: SuspendedState */,
+  rootContainer /*: Container */,
+) /*: null | string */ {
   if (state.waitingForViewTransition) {
     return 'Waiting for the previous Animation';
   }

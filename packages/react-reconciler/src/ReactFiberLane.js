@@ -37,40 +37,40 @@ import {isDevToolsPresent} from './ReactFiberDevToolsHook';
 
 export const TotalLanes = 31;
 
-export const NoLanes: Lanes = /*                        */ 0b0000000000000000000000000000000;
-export const NoLane: Lane = /*                          */ 0b0000000000000000000000000000000;
+export const NoLanes /*: Lanes */ = /*                        */ 0b0000000000000000000000000000000;
+export const NoLane /*: Lane */ = /*                          */ 0b0000000000000000000000000000000;
 
-export const SyncHydrationLane: Lane = /*               */ 0b0000000000000000000000000000001;
-export const SyncLane: Lane = /*                        */ 0b0000000000000000000000000000010;
+export const SyncHydrationLane /*: Lane */ = /*               */ 0b0000000000000000000000000000001;
+export const SyncLane /*: Lane */ = /*                        */ 0b0000000000000000000000000000010;
 export const SyncLaneIndex: number = 1;
 
-export const InputContinuousHydrationLane: Lane = /*    */ 0b0000000000000000000000000000100;
-export const InputContinuousLane: Lane = /*             */ 0b0000000000000000000000000001000;
+export const InputContinuousHydrationLane /*: Lane */ = /*    */ 0b0000000000000000000000000000100;
+export const InputContinuousLane /*: Lane */ = /*             */ 0b0000000000000000000000000001000;
 
-export const DefaultHydrationLane: Lane = /*            */ 0b0000000000000000000000000010000;
-export const DefaultLane: Lane = /*                     */ 0b0000000000000000000000000100000;
+export const DefaultHydrationLane /*: Lane */ = /*            */ 0b0000000000000000000000000010000;
+export const DefaultLane /*: Lane */ = /*                     */ 0b0000000000000000000000000100000;
 
 // SyncLane | InputContinuousLane | DefaultLane
-export const SyncUpdateLanes: Lane = /*                 */ 0b0000000000000000000000000101010;
+export const SyncUpdateLanes /*: Lane */ = /*                 */ 0b0000000000000000000000000101010;
 
-export const GestureLane: Lane = /*                     */ 0b0000000000000000000000001000000;
+export const GestureLane /*: Lane */ = /*                     */ 0b0000000000000000000000001000000;
 
-const TransitionHydrationLane: Lane = /*                */ 0b0000000000000000000000010000000;
-const TransitionLanes: Lanes = /*                       */ 0b0000000001111111111111100000000;
-const TransitionLane1: Lane = /*                        */ 0b0000000000000000000000100000000;
-const TransitionLane2: Lane = /*                        */ 0b0000000000000000000001000000000;
-const TransitionLane3: Lane = /*                        */ 0b0000000000000000000010000000000;
-const TransitionLane4: Lane = /*                        */ 0b0000000000000000000100000000000;
-const TransitionLane5: Lane = /*                        */ 0b0000000000000000001000000000000;
-const TransitionLane6: Lane = /*                        */ 0b0000000000000000010000000000000;
-const TransitionLane7: Lane = /*                        */ 0b0000000000000000100000000000000;
-const TransitionLane8: Lane = /*                        */ 0b0000000000000001000000000000000;
-const TransitionLane9: Lane = /*                        */ 0b0000000000000010000000000000000;
-const TransitionLane10: Lane = /*                       */ 0b0000000000000100000000000000000;
-const TransitionLane11: Lane = /*                       */ 0b0000000000001000000000000000000;
-const TransitionLane12: Lane = /*                       */ 0b0000000000010000000000000000000;
-const TransitionLane13: Lane = /*                       */ 0b0000000000100000000000000000000;
-const TransitionLane14: Lane = /*                       */ 0b0000000001000000000000000000000;
+const TransitionHydrationLane /*: Lane */ = /*                */ 0b0000000000000000000000010000000;
+const TransitionLanes /*: Lanes */ = /*                       */ 0b0000000001111111111111100000000;
+const TransitionLane1 /*: Lane */ = /*                        */ 0b0000000000000000000000100000000;
+const TransitionLane2 /*: Lane */ = /*                        */ 0b0000000000000000000001000000000;
+const TransitionLane3 /*: Lane */ = /*                        */ 0b0000000000000000000010000000000;
+const TransitionLane4 /*: Lane */ = /*                        */ 0b0000000000000000000100000000000;
+const TransitionLane5 /*: Lane */ = /*                        */ 0b0000000000000000001000000000000;
+const TransitionLane6 /*: Lane */ = /*                        */ 0b0000000000000000010000000000000;
+const TransitionLane7 /*: Lane */ = /*                        */ 0b0000000000000000100000000000000;
+const TransitionLane8 /*: Lane */ = /*                        */ 0b0000000000000001000000000000000;
+const TransitionLane9 /*: Lane */ = /*                        */ 0b0000000000000010000000000000000;
+const TransitionLane10 /*: Lane */ = /*                       */ 0b0000000000000100000000000000000;
+const TransitionLane11 /*: Lane */ = /*                       */ 0b0000000000001000000000000000000;
+const TransitionLane12 /*: Lane */ = /*                       */ 0b0000000000010000000000000000000;
+const TransitionLane13 /*: Lane */ = /*                       */ 0b0000000000100000000000000000000;
+const TransitionLane14 /*: Lane */ = /*                       */ 0b0000000001000000000000000000000;
 
 export const SomeTransitionLane: Lane = TransitionLane1;
 
@@ -88,23 +88,23 @@ const TransitionUpdateLanes =
 // TransitionLane11 | TransitionLane12 | TransitionLane13 | TransitionLane14
 const TransitionDeferredLanes = /*                      */ 0b0000000001111000000000000000000;
 
-export const RetryLanes: Lanes = /*                     */ 0b0000011110000000000000000000000;
-const RetryLane1: Lane = /*                             */ 0b0000000010000000000000000000000;
-const RetryLane2: Lane = /*                             */ 0b0000000100000000000000000000000;
-const RetryLane3: Lane = /*                             */ 0b0000001000000000000000000000000;
-const RetryLane4: Lane = /*                             */ 0b0000010000000000000000000000000;
+export const RetryLanes /*: Lanes */ = /*                     */ 0b0000011110000000000000000000000;
+const RetryLane1 /*: Lane */ = /*                             */ 0b0000000010000000000000000000000;
+const RetryLane2 /*: Lane */ = /*                             */ 0b0000000100000000000000000000000;
+const RetryLane3 /*: Lane */ = /*                             */ 0b0000001000000000000000000000000;
+const RetryLane4 /*: Lane */ = /*                             */ 0b0000010000000000000000000000000;
 
 export const SomeRetryLane: Lane = RetryLane1;
 
-export const SelectiveHydrationLane: Lane = /*          */ 0b0000100000000000000000000000000;
+export const SelectiveHydrationLane /*: Lane */ = /*          */ 0b0000100000000000000000000000000;
 
-const NonIdleLanes: Lanes = /*                          */ 0b0000111111111111111111111111111;
+const NonIdleLanes /*: Lanes */ = /*                          */ 0b0000111111111111111111111111111;
 
-export const IdleHydrationLane: Lane = /*               */ 0b0001000000000000000000000000000;
-export const IdleLane: Lane = /*                        */ 0b0010000000000000000000000000000;
+export const IdleHydrationLane /*: Lane */ = /*               */ 0b0001000000000000000000000000000;
+export const IdleLane /*: Lane */ = /*                        */ 0b0010000000000000000000000000000;
 
-export const OffscreenLane: Lane = /*                   */ 0b0100000000000000000000000000000;
-export const DeferredLane: Lane = /*                    */ 0b1000000000000000000000000000000;
+export const OffscreenLane /*: Lane */ = /*                   */ 0b0100000000000000000000000000000;
+export const DeferredLane /*: Lane */ = /*                    */ 0b1000000000000000000000000000000;
 
 // Any lane that might schedule an update. This is used to detect infinite
 // update loops, so it doesn't include hydration lanes or retries.
@@ -182,7 +182,14 @@ function getHighestPriorityLanes(lanes: Lanes | Lane): Lanes {
   return pickHighestPriorityLanes(lanes);
 }
 
-function pickHighestPriorityLanes(lanes: Lanes | Lane): Lanes {
+/**
+ * @param {int} lanes
+ * @returns {int}
+ * @requires 0 <= lanes && lanes <= 2147483647
+ * @ensures (result & ~lanes) === 0
+ * @ensures implies((lanes & 42) !== 0, result === (lanes & 42))
+ */
+function pickHighestPriorityLanes(lanes /*: Lanes | Lane */) /*: Lanes */ {
   const pendingSyncLanes = lanes & SyncUpdateLanes;
   if (pendingSyncLanes !== 0) {
     return pendingSyncLanes;
@@ -243,18 +250,29 @@ function pickHighestPriorityLanes(lanes: Lanes | Lane): Lanes {
   }
 }
 
+/**
+ * @param {{pendingLanes: int, suspendedLanes: int, pingedLanes: int, warmLanes: int}} root
+ * @param {int} wipLanes
+ * @param {boolean} rootHasPendingCommit
+ * @returns {int}
+ * @requires 0 <= root.pendingLanes && root.pendingLanes <= 1073741823 && 0 <= root.pingedLanes && root.pingedLanes <= 1073741823
+ * @requires (root.pingedLanes & ~root.pendingLanes) === 0
+ * @requires 0 <= wipLanes && wipLanes <= 1073741823 && 0 <= root.suspendedLanes && root.suspendedLanes <= 1073741823 && 0 <= root.warmLanes && root.warmLanes <= 1073741823
+ * @ensures implies(root.pendingLanes === 0, result === 0)
+ * @ensures result === wipLanes || (result & ~root.pendingLanes) === 0
+ */
 export function getNextLanes(
-  root: FiberRoot,
-  wipLanes: Lanes,
-  rootHasPendingCommit: boolean,
-): Lanes {
+  root /*: FiberRoot */,
+  wipLanes /*: Lanes */,
+  rootHasPendingCommit /*: boolean */,
+) /*: Lanes */ {
   // Early bailout if there's no pending work left.
   const pendingLanes = root.pendingLanes;
   if (pendingLanes === NoLanes) {
     return NoLanes;
   }
 
-  let nextLanes: Lanes = NoLanes;
+  let nextLanes /*: Lanes */ = NoLanes;
 
   const suspendedLanes = root.suspendedLanes;
   const pingedLanes = root.pingedLanes;
@@ -357,10 +375,18 @@ export function getNextLanes(
   return nextLanes;
 }
 
+/**
+ * @param {{pendingLanes: int, suspendedLanes: int, pingedLanes: int}} root
+ * @param {int} extraLanesToForceSync
+ * @returns {int}
+ * @requires 0 <= extraLanesToForceSync && extraLanesToForceSync <= 1073741823
+ * @ensures implies(root.pendingLanes === 0, result === 0)
+ * @ensures result === 0 || (result & 1) !== 0 || (result & 2) !== 0
+ */
 export function getNextLanesToFlushSync(
-  root: FiberRoot,
-  extraLanesToForceSync: Lane | Lanes,
-): Lanes {
+  root /*: FiberRoot */,
+  extraLanesToForceSync /*: Lane | Lanes */,
+) /*: Lanes */ {
   // Similar to getNextLanes, except instead of choosing the next lanes to work
   // on based on their priority, it selects all the lanes that have equal or
   // higher priority than those are given. That way they can be synchronously
@@ -406,10 +432,18 @@ export function getNextLanesToFlushSync(
   return NoLanes;
 }
 
+/**
+ * @param {{pendingLanes: int, suspendedLanes: int, pingedLanes: int}} root
+ * @param {int} renderLanes
+ * @returns {boolean}
+ * @ensures implies(root.pendingLanes === 0, result)
+ * @ensures implies(root.suspendedLanes === 0, result === ((root.pendingLanes & renderLanes) === 0))
+ * @ensures implies((root.pingedLanes & root.pendingLanes & renderLanes) !== 0, !result)
+ */
 export function checkIfRootIsPrerendering(
-  root: FiberRoot,
-  renderLanes: Lanes,
-): boolean {
+  root /*: FiberRoot */,
+  renderLanes /*: Lanes */,
+) /*: boolean */ {
   const pendingLanes = root.pendingLanes;
   const suspendedLanes = root.suspendedLanes;
   const pingedLanes = root.pingedLanes;
@@ -590,10 +624,20 @@ export function getHighestPriorityPendingLanes(root: FiberRoot): Lanes {
   return getHighestPriorityLanes(root.pendingLanes);
 }
 
+/**
+ * @param {{errorRecoveryDisabledLanes: int, pendingLanes: int}} root
+ * @param {int} originallyAttemptedLanes
+ * @returns {int}
+ * @requires 0 <= root.pendingLanes && root.pendingLanes <= 2147483647
+ * @requires root.pendingLanes !== 536870912
+ * @ensures implies((root.errorRecoveryDisabledLanes & originallyAttemptedLanes) !== 0, result === 0)
+ * @ensures (result & ~root.pendingLanes) === 0
+ * @ensures implies((root.errorRecoveryDisabledLanes & originallyAttemptedLanes) === 0 && root.pendingLanes !== 0, result !== 0)
+ */
 export function getLanesToRetrySynchronouslyOnError(
-  root: FiberRoot,
-  originallyAttemptedLanes: Lanes,
-): Lanes {
+  root /*: FiberRoot */,
+  originallyAttemptedLanes /*: Lanes */,
+) /*: Lanes */ {
   if (root.errorRecoveryDisabledLanes & originallyAttemptedLanes) {
     // The error recovery mechanism is disabled until these lanes are cleared.
     return NoLanes;
@@ -609,36 +653,84 @@ export function getLanesToRetrySynchronouslyOnError(
   return NoLanes;
 }
 
-export function includesSyncLane(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures result === ((lanes & 1) !== 0 || (lanes & 2) !== 0)
+ */
+export function includesSyncLane(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & (SyncLane | SyncHydrationLane)) !== NoLanes;
 }
 
-export function includesNonIdleWork(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures implies((lanes & 134217727) === 0, !result)
+ * @ensures implies(!result, (lanes & 134217727) === 0)
+ */
+export function includesNonIdleWork(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & NonIdleLanes) !== NoLanes;
 }
-export function includesOnlyRetries(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @requires 0 <= lanes && lanes <= 2147483647
+ * @ensures implies(result, (lanes & 1) === 0 && (lanes & 32) === 0)
+ * @ensures implies(lanes === 4194304, result)
+ */
+export function includesOnlyRetries(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & RetryLanes) === lanes;
 }
-export function includesOnlyNonUrgentLanes(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures result === ((lanes & 2) === 0 && (lanes & 8) === 0 && (lanes & 32) === 0 && (lanes & 64) === 0)
+ */
+export function includesOnlyNonUrgentLanes(lanes /*: Lanes */) /*: boolean */ {
   // TODO: Should hydration lanes be included here? This function is only
   // used in `updateDeferredValueImpl`.
   const UrgentLanes =
     SyncLane | InputContinuousLane | DefaultLane | GestureLane;
   return (lanes & UrgentLanes) === NoLanes;
 }
-export function includesOnlyTransitions(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @requires 0 <= lanes && lanes <= 2147483647
+ * @ensures implies(result, (lanes & 32) === 0 && (lanes & 2) === 0)
+ * @ensures implies(lanes === 256, result)
+ */
+export function includesOnlyTransitions(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & TransitionLanes) === lanes;
 }
 
-export function includesTransitionLane(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures implies((lanes & 256) !== 0 || (lanes & 2097152) !== 0, result)
+ * @ensures implies((lanes & 4194048) === 0, !result)
+ */
+export function includesTransitionLane(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & TransitionLanes) !== NoLanes;
 }
 
-export function includesRetryLane(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures implies((lanes & 62914560) === 0, !result)
+ * @ensures implies((lanes & 4194304) !== 0 || (lanes & 33554432) !== 0, result)
+ */
+export function includesRetryLane(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & RetryLanes) !== NoLanes;
 }
 
-export function includesIdleGroupLanes(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures implies((lanes & 134217727) === (lanes & 67108863) && (lanes >> 27) === 0, !result)
+ * @ensures implies((lanes & 268435456) !== 0 || (lanes & 536870912) !== 0, result)
+ */
+export function includesIdleGroupLanes(lanes /*: Lanes */) /*: boolean */ {
   return (
     (lanes &
       (SelectiveHydrationLane |
@@ -650,35 +742,77 @@ export function includesIdleGroupLanes(lanes: Lanes): boolean {
   );
 }
 
-export function includesOnlyHydrationLanes(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures implies(result, (lanes & 2) === 0 && (lanes & 32) === 0)
+ * @ensures implies(lanes === 1 || lanes === 16 || lanes === 134217728, result)
+ */
+export function includesOnlyHydrationLanes(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & HydrationLanes) === lanes;
 }
 
-export function includesOnlyOffscreenLanes(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @requires 0 <= lanes && lanes <= 2147483647
+ * @ensures result === (lanes === 0 || lanes === 536870912)
+ */
+export function includesOnlyOffscreenLanes(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & OffscreenLane) === lanes;
 }
 
-export function includesOnlyHydrationOrOffscreenLanes(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures implies(result, (lanes & 2) === 0 && (lanes & 32) === 0)
+ * @ensures implies(lanes === 536870912, result)
+ */
+export function includesOnlyHydrationOrOffscreenLanes(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & (HydrationLanes | OffscreenLane)) === lanes;
 }
 
-export function includesOnlyViewTransitionEligibleLanes(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @requires 0 <= lanes && lanes <= 2147483647
+ * @ensures implies(result, (lanes & 2) === 0 && (lanes & 32) === 0)
+ * @ensures implies(lanes === 256 || lanes === 4194304 || lanes === 268435456, result)
+ */
+export function includesOnlyViewTransitionEligibleLanes(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & (TransitionLanes | RetryLanes | IdleLane)) === lanes;
 }
 
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @requires 0 <= lanes && lanes <= 2147483647
+ * @ensures implies(result, (lanes & 63) === 0)
+ * @ensures implies(lanes === 64 || lanes === 256 || lanes === 4194304, result)
+ */
 export function includesOnlySuspenseyCommitEligibleLanes(
-  lanes: Lanes,
-): boolean {
+  lanes /*: Lanes */,
+) /*: boolean */ {
   return (
     (lanes & (TransitionLanes | RetryLanes | IdleLane | GestureLane)) === lanes
   );
 }
 
-export function includesLoadingIndicatorLanes(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures result === ((lanes & 2) !== 0 || (lanes & 32) !== 0)
+ */
+export function includesLoadingIndicatorLanes(lanes /*: Lanes */) /*: boolean */ {
   return (lanes & (SyncLane | DefaultLane)) !== NoLanes;
 }
 
-export function includesBlockingLane(lanes: Lanes): boolean {
+/**
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures result === ((lanes & 127) !== 0)
+ */
+export function includesBlockingLane(lanes /*: Lanes */) /*: boolean */ {
   const SyncDefaultLanes =
     SyncHydrationLane |
     SyncLane |
@@ -690,13 +824,25 @@ export function includesBlockingLane(lanes: Lanes): boolean {
   return (lanes & SyncDefaultLanes) !== NoLanes;
 }
 
-export function includesExpiredLane(root: FiberRoot, lanes: Lanes): boolean {
+/**
+ * @param {{expiredLanes: int}} root
+ * @param {int} lanes
+ * @returns {boolean}
+ * @ensures implies(root.expiredLanes === 0 || lanes === 0, !result)
+ * @ensures implies(result, (root.expiredLanes & lanes) !== 0)
+ */
+export function includesExpiredLane(root /*: FiberRoot */, lanes /*: Lanes */) /*: boolean */ {
   // This is a separate check from includesBlockingLane because a lane can
   // expire after a render has already started.
   return (lanes & root.expiredLanes) !== NoLanes;
 }
 
-export function isBlockingLane(lane: Lane): boolean {
+/**
+ * @param {int} lane
+ * @returns {boolean}
+ * @ensures result === ((lane & 127) !== 0)
+ */
+export function isBlockingLane(lane /*: Lane */) /*: boolean */ {
   const SyncDefaultLanes =
     SyncHydrationLane |
     SyncLane |
@@ -708,7 +854,13 @@ export function isBlockingLane(lane: Lane): boolean {
   return (lane & SyncDefaultLanes) !== NoLanes;
 }
 
-export function isTransitionLane(lane: Lane): boolean {
+/**
+ * @param {int} lane
+ * @returns {boolean}
+ * @ensures implies((lane & 256) !== 0 || (lane & 2097152) !== 0, result)
+ * @ensures implies((lane & 4194048) === 0, !result)
+ */
+export function isTransitionLane(lane /*: Lane */) /*: boolean */ {
   return (lane & TransitionLanes) !== NoLanes;
 }
 
@@ -754,11 +906,27 @@ export function claimNextRetryLane(): Lane {
   return lane;
 }
 
-export function getHighestPriorityLane(lanes: Lanes): Lane {
+/**
+ * @param {int} lanes
+ * @returns {int}
+ * @ensures (result & (result - 1)) === 0
+ * @ensures (lanes & result) === result
+ * @ensures (lanes & (result - 1)) === 0
+ * @ensures (result === 0) === ((lanes | 0) === 0)
+ */
+export function getHighestPriorityLane(lanes /*: Lanes */) /*: Lane */ {
   return lanes & -lanes;
 }
 
-function getLanesOfEqualOrHigherPriority(lanes: Lane | Lanes): Lanes {
+/**
+ * @param {int} lanes
+ * @returns {int}
+ * @requires 0 <= lanes && lanes <= 1073741823
+ * @ensures (lanes & ~result) === 0
+ * @ensures ((result + 1) & result) === 0 && result >= 0
+ * @ensures implies(lanes > 0, result < 2 * lanes)
+ */
+function getLanesOfEqualOrHigherPriority(lanes /*: Lane | Lanes */) /*: Lanes */ {
   // Create a mask with all bits to the right or same as the highest bit.
   // So if lanes is 0b100, the result would be 0b111.
   // If lanes is 0b101, the result would be 0b111.
@@ -766,7 +934,14 @@ function getLanesOfEqualOrHigherPriority(lanes: Lane | Lanes): Lanes {
   return (1 << (lowestPriorityLaneIndex + 1)) - 1;
 }
 
-export function pickArbitraryLane(lanes: Lanes): Lane {
+/**
+ * @param {int} lanes
+ * @returns {int}
+ * @ensures (result & (result - 1)) === 0
+ * @ensures (lanes & result) === result
+ * @ensures (result === 0) === ((lanes | 0) === 0)
+ */
+export function pickArbitraryLane(lanes /*: Lanes */) /*: Lane */ {
   // This wrapper function gets inlined. Only exists so to communicate that it
   // doesn't matter which bit is selected; you can pick any bit without
   // affecting the algorithms where its used. Here I'm using
@@ -774,41 +949,103 @@ export function pickArbitraryLane(lanes: Lanes): Lane {
   return getHighestPriorityLane(lanes);
 }
 
-export function pickArbitraryLaneIndex(lanes: Lanes): number {
+/**
+ * @param {int} lanes
+ * @returns {int}
+ * @requires 0 < lanes && lanes <= 2147483647
+ * @ensures 0 <= result && result < 31
+ * @ensures (lanes & (1 << result)) !== 0
+ */
+export function pickArbitraryLaneIndex(lanes /*: Lanes */) /*: number */ {
   return 31 - Math.clz32(lanes);
 }
 
-function laneToIndex(lane: Lane) {
+/**
+ * @param {int} lane
+ * @returns {int}
+ * @requires 0 < lane && lane <= 2147483647
+ * @ensures 0 <= result && result < 31
+ * @ensures implies((lane & (lane - 1)) === 0, (1 << result) === lane)
+ */
+function laneToIndex(lane /*: Lane */) {
   return pickArbitraryLaneIndex(lane);
 }
 
-export function includesSomeLane(a: Lanes | Lane, b: Lanes | Lane): boolean {
+/**
+ * @param {int} a
+ * @param {int} b
+ * @returns {boolean}
+ * @ensures result === ((b & a) !== 0)
+ */
+export function includesSomeLane(a /*: Lanes | Lane */, b /*: Lanes | Lane */) /*: boolean */ {
   return (a & b) !== NoLanes;
 }
 
-export function isSubsetOfLanes(set: Lanes, subset: Lanes | Lane): boolean {
+/**
+ * @param {int} set
+ * @param {int} subset
+ * @returns {boolean}
+ * @requires (set | 0) === set && (subset | 0) === subset
+ * @ensures result === ((subset & ~set) === 0)
+ */
+export function isSubsetOfLanes(set /*: Lanes */, subset /*: Lanes | Lane */) /*: boolean */ {
   return (set & subset) === subset;
 }
 
-export function mergeLanes(a: Lanes | Lane, b: Lanes | Lane): Lanes {
+/**
+ * @param {int} a
+ * @param {int} b
+ * @returns {int}
+ * @ensures (result & a) === (a | 0) && (result & b) === (b | 0)
+ * @ensures (result & ~a & ~b) === 0
+ */
+export function mergeLanes(a /*: Lanes | Lane */, b /*: Lanes | Lane */) /*: Lanes */ {
   return a | b;
 }
 
-export function removeLanes(set: Lanes, subset: Lanes | Lane): Lanes {
+/**
+ * @param {int} set
+ * @param {int} subset
+ * @returns {int}
+ * @ensures (result & subset) === 0
+ * @ensures (result | (set & subset)) === (set | 0)
+ */
+export function removeLanes(set /*: Lanes */, subset /*: Lanes | Lane */) /*: Lanes */ {
   return set & ~subset;
 }
 
-export function intersectLanes(a: Lanes | Lane, b: Lanes | Lane): Lanes {
+/**
+ * @param {int} a
+ * @param {int} b
+ * @returns {int}
+ * @ensures (result & ~a) === 0 && (result & ~b) === 0
+ * @ensures (a & b & ~result) === 0
+ */
+export function intersectLanes(a /*: Lanes | Lane */, b /*: Lanes | Lane */) /*: Lanes */ {
   return a & b;
 }
 
 // Seems redundant, but it changes the type from a single lane (used for
 // updates) to a group of lanes (used for flushing work).
-export function laneToLanes(lane: Lane): Lanes {
+/**
+ * @param {int} lane
+ * @returns {int}
+ * @ensures result === lane
+ */
+export function laneToLanes(lane /*: Lane */) /*: Lanes */ {
   return lane;
 }
 
-export function higherPriorityLane(a: Lane, b: Lane): Lane {
+/**
+ * @param {int} a
+ * @param {int} b
+ * @returns {int}
+ * @requires a >= 0 && b > 0
+ * @ensures result === a || result === b
+ * @ensures result !== 0
+ * @ensures implies(a !== 0, result <= a && result <= b)
+ */
+export function higherPriorityLane(a /*: Lane */, b /*: Lane */) /*: Lane */ {
   // This works because the bit ranges decrease in priority as you go left.
   return a !== NoLane && a < b ? a : b;
 }
@@ -1234,10 +1471,18 @@ export function getLanesWithHiddenUpdates(
   return lanesWithHiddenUpdates;
 }
 
+/**
+ * @param {{suspendedLanes: int}} root
+ * @param {int} renderLanes
+ * @returns {int}
+ * @ensures (result & renderLanes) === 0
+ * @ensures (result & root.suspendedLanes) === 0
+ * @ensures (result & 201326741) === result || result === 0
+ */
 export function getBumpedLaneForHydration(
-  root: FiberRoot,
-  renderLanes: Lanes,
-): Lane {
+  root /*: FiberRoot */,
+  renderLanes /*: Lanes */,
+) /*: Lane */ {
   const renderLane = getHighestPriorityLane(renderLanes);
   const bumpedLane =
     (renderLane & SyncUpdateLanes) !== NoLane
@@ -1258,7 +1503,14 @@ export function getBumpedLaneForHydration(
   return bumpedLane;
 }
 
-export function getBumpedLaneForHydrationByLane(lane: Lane): Lane {
+/**
+ * @param {int} lane
+ * @returns {int}
+ * @ensures result === 0 || (result & 201326741) === result
+ * @ensures implies(lane === 2, result === 1) && implies(lane === 32, result === 16)
+ * @ensures implies(lane === 256 || lane === 2097152 || lane === 4194304, result === 128)
+ */
+export function getBumpedLaneForHydrationByLane(lane /*: Lane */) /*: Lane */ {
   switch (lane) {
     case SyncLane:
       lane = SyncHydrationLane;
@@ -1418,7 +1670,16 @@ export function clearTransitionsForLanes(root: FiberRoot, lanes: Lane | Lanes) {
 }
 
 // Used to name the Performance Track
-export function getGroupNameOfHighestPriorityLane(lanes: Lanes): string {
+/**
+ * @param {int} lanes
+ * @returns {string}
+ * @ensures implies((lanes & 2) !== 0, result === 'Blocking')
+ * @ensures implies(lanes === 64, result === 'Gesture')
+ * @ensures implies(lanes === 256, result === 'Transition')
+ * @ensures implies(lanes === 4194304, result === 'Suspense')
+ * @ensures implies(lanes === 0, result === 'Other')
+ */
+export function getGroupNameOfHighestPriorityLane(lanes /*: Lanes */) /*: string */ {
   if (
     lanes &
     (SyncHydrationLane |

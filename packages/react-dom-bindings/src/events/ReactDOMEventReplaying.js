@@ -60,11 +60,11 @@ import {enableHydrationChangeEvent} from 'shared/ReactFeatureFlags';
 
 // TODO: Upgrade this definition once we're on a newer version of Flow that
 // has this definition built-in.
-type PointerEventType = Event & {
+/*:: type PointerEventType = Event & {
   pointerId: number,
   relatedTarget: EventTarget | null,
   ...
-};
+}; */
 
 type QueuedReplayableEvent = {
   blockedOn: null | Container | ActivityInstance | SuspenseInstance,
@@ -95,7 +95,7 @@ type QueuedHydrationTarget = {
 };
 const queuedExplicitHydrationTargets: Array<QueuedHydrationTarget> = [];
 
-const discreteReplayableEvents: Array<DOMEventName> = [
+const discreteReplayableEvents /*: Array<DOMEventName> */ = [
   'mousedown',
   'mouseup',
   'touchcancel',
@@ -126,9 +126,15 @@ const discreteReplayableEvents: Array<DOMEventName> = [
   // 'submit', // stopPropagation blocks the replay mechanism
 ];
 
+/**
+ * @param {string} eventType
+ * @returns {boolean}
+ * @ensures implies(eventType === 'click' || eventType === 'keydown', result)
+ * @ensures implies(eventType === 'mousemove' || eventType === 'scroll', !result)
+ */
 export function isDiscreteEventThatRequiresHydration(
-  eventType: DOMEventName,
-): boolean {
+  eventType /*: DOMEventName */,
+) /*: boolean */ {
   return discreteReplayableEvents.includes(eventType);
 }
 
@@ -508,7 +514,7 @@ function scheduleCallbackIfUnblocked(
   }
 }
 
-type FormAction = FormData => void | Promise<void>;
+/*:: type FormAction = FormData => void | Promise<void>; */
 
 type FormReplayingQueue = Array<any>; // [form, submitter or action, formData...]
 
