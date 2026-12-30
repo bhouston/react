@@ -39,7 +39,7 @@ import {
 } from './ReactFizzConfig';
 import {createFastHash} from './ReactServerStreamConfig';
 
-import is from 'shared/objectIs';
+
 import hasOwnProperty from 'shared/hasOwnProperty';
 import {
   REACT_CONTEXT_TYPE,
@@ -224,9 +224,20 @@ function areHookInputsEqual(
     }
   }
   // $FlowFixMe[incompatible-use] found when upgrading Flow
+  return areDepsEqual(nextDeps, prevDeps);
+}
+
+function areDepsEqual(
+  nextDeps: Array<mixed>,
+  prevDeps: Array<mixed>,
+): boolean {
+  /**
+   * @invariant 0 <= i && i <= prevDeps.length && i <= nextDeps.length
+   * @invariant forall(0, i, (k) => Object.is(nextDeps[k], prevDeps[k]))
+   * @decreases prevDeps.length - i
+   */
   for (let i = 0; i < prevDeps.length && i < nextDeps.length; i++) {
-    // $FlowFixMe[incompatible-use] found when upgrading Flow
-    if (is(nextDeps[i], prevDeps[i])) {
+    if (Object.is(nextDeps[i], prevDeps[i])) {
       continue;
     }
     return false;

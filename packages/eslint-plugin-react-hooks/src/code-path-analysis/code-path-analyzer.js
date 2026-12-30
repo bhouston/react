@@ -48,8 +48,10 @@ function isPropertyDefinitionValue(node) {
 /**
  * Checks whether the given logical operator is taken into account for the code
  * path analysis.
- * @param {string} operator The operator found in the LogicalExpression node
- * @returns {boolean} `true` if the operator is "&&" or "||" or "??"
+ *
+ * @param {string} operator
+ * @returns {boolean}
+ * @ensures result === (operator === '&&' || operator === '||' || operator === '??')
  */
 function isHandledLogicalOperator(operator) {
   return operator === '&&' || operator === '||' || operator === '??';
@@ -59,8 +61,12 @@ function isHandledLogicalOperator(operator) {
  * Checks whether the given assignment operator is a logical assignment operator.
  * Logical assignments are taken into account for the code path analysis
  * because of their short-circuiting semantics.
- * @param {string} operator The operator found in the AssignmentExpression node
- * @returns {boolean} `true` if the operator is "&&=" or "||=" or "??="
+ *
+ * @param {string} operator
+ * @returns {boolean}
+ * @ensures implies(result, operator.endsWith('='))
+ * @ensures implies(operator === '=' || operator === '+=', !result)
+ * @ensures implies(operator === '&&=' || operator === '||=' || operator === '??=', result)
  */
 function isLogicalAssignmentOperator(operator) {
   return operator === '&&=' || operator === '||=' || operator === '??=';
@@ -68,8 +74,10 @@ function isLogicalAssignmentOperator(operator) {
 
 /**
  * Gets the label if the parent node of a given node is a LabeledStatement.
- * @param {ASTNode} node A node to get.
- * @returns {string|null} The label or `null`.
+ *
+ * @param {{parent: {type: string, label: {name: string}}}} node
+ * @returns {string | null}
+ * @ensures (result === null) === (node.parent.type !== 'LabeledStatement')
  */
 function getLabel(node) {
   if (node.parent.type === 'LabeledStatement') {

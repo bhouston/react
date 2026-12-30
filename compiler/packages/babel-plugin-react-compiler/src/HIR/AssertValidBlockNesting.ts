@@ -100,6 +100,15 @@ export function getScopes(fn: HIRFunction): Set<ReactiveScope> {
  * 5  ⌝
  * 6  |
  * 7  ⌟
+ *
+ * @param {{start: int, end: int}} a
+ * @param {{start: int, end: int}} b
+ * @returns {int}
+ * @requires 0 <= a.start && a.start <= 1073741823 && 0 <= a.end && a.end <= 1073741823
+ * @requires 0 <= b.start && b.start <= 1073741823 && 0 <= b.end && b.end <= 1073741823
+ * @ensures implies(a.start < b.start, result < 0) && implies(a.start > b.start, result > 0)
+ * @ensures implies(a.start === b.start && a.end > b.end, result < 0)
+ * @ensures (result === 0) === (a.start === b.start && a.end === b.end)
  */
 export function rangePreOrderComparator(
   a: MutableRange,

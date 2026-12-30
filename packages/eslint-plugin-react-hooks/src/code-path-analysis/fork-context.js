@@ -15,8 +15,10 @@ const CodePathSegment = require('./code-path-segment');
 
 /**
  * Gets whether or not a given segment is reachable.
- * @param {CodePathSegment} segment A segment to get.
- * @returns {boolean} `true` if the segment is reachable.
+ *
+ * @param {{reachable: boolean}} segment
+ * @returns {boolean}
+ * @ensures result === segment.reachable
  */
 function isReachable(segment) {
   return segment.reachable;

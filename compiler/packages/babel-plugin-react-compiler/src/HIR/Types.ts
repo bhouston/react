@@ -184,6 +184,13 @@ function typeKindCheck(tA: Type, tb: Type, type: string): boolean {
   return tA.kind === type && tb.kind === type;
 }
 
+/**
+ * @param {{kind: string}} tA
+ * @param {{kind: string}} tB
+ * @returns {boolean}
+ * @ensures implies(result, tA.kind === tB.kind)
+ * @ensures implies(tA.kind === 'ObjectMethod' && tB.kind === 'ObjectMethod', result)
+ */
 function objectMethodTypeEquals(tA: Type, tB: Type): boolean {
   return typeKindCheck(tA, tB, 'ObjectMethod');
 }
@@ -202,10 +209,24 @@ function propTypeEquals(tA: Type, tB: Type): boolean {
   return false;
 }
 
+/**
+ * @param {{kind: string}} tA
+ * @param {{kind: string}} tB
+ * @returns {boolean}
+ * @ensures implies(result, tA.kind === tB.kind)
+ * @ensures implies(tA.kind === 'Primitive' && tB.kind === 'Primitive', result)
+ */
 function primitiveTypeEquals(tA: Type, tB: Type): boolean {
   return typeKindCheck(tA, tB, 'Primitive');
 }
 
+/**
+ * @param {{kind: string}} tA
+ * @param {{kind: string}} tB
+ * @returns {boolean}
+ * @ensures implies(result, tA.kind === tB.kind)
+ * @ensures implies(tA.kind === 'Poly' && tB.kind === 'Poly', result)
+ */
 function polyTypeEquals(tA: Type, tB: Type): boolean {
   return typeKindCheck(tA, tB, 'Poly');
 }

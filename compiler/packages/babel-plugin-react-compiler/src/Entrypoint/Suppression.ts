@@ -51,29 +51,37 @@ export function filterSuppressionsThatAffectFunction(
     ) {
       continue;
     }
-    // The suppression is within the function
+    const enableEnd =
+      suppressionRange.enableComment === null
+        ? null
+        : (suppressionRange.enableComment.end ?? undefined);
     if (
-      suppressionRange.disableComment.start > fnNode.start &&
-      // If there is no matching enable, the rest of the file has potential violations
-      (suppressionRange.enableComment === null ||
-        (suppressionRange.enableComment.end != null &&
-          suppressionRange.enableComment.end < fnNode.end))
-    ) {
-      suppressionsInScope.push(suppressionRange);
-    }
-
-    // The suppression wraps the function
-    if (
-      suppressionRange.disableComment.start < fnNode.start &&
-      // If there is no matching enable, the rest of the file has potential violations
-      (suppressionRange.enableComment === null ||
-        (suppressionRange.enableComment.end != null &&
-          suppressionRange.enableComment.end > fnNode.end))
+      enableEnd !== undefined &&
+      suppressionAffectsFunction(
+        suppressionRange.disableComment.start,
+        enableEnd,
+        fnNode.start,
+        fnNode.end,
+      )
     ) {
       suppressionsInScope.push(suppressionRange);
     }
   }
   return suppressionsInScope;
+}
+
+function suppressionAffectsFunction(
+  disableStart: number,
+  // If there is no matching enable, the rest of the file has potential violations
+  enableEnd: number | null,
+  fnStart: number,
+  fnEnd: number,
+): boolean {
+  const isWithinFunction =
+    disableStart > fnStart && (enableEnd === null || enableEnd < fnEnd);
+  const wrapsFunction =
+    disableStart < fnStart && (enableEnd === null || enableEnd > fnEnd);
+  return isWithinFunction || wrapsFunction;
 }
 
 export function findProgramSuppressions(

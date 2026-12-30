@@ -172,10 +172,23 @@ function isEffectIdentifier(node: Node, additionalHooks?: RegExp): boolean {
   return false;
 }
 
+/**
+ * @param {{type: string, name: string}} node
+ * @returns {boolean}
+ * @ensures result === (node.type === 'Identifier' && node.name === 'useEffectEvent')
+ */
 function isUseEffectEventIdentifier(node: Node): boolean {
   return node.type === 'Identifier' && node.name === 'useEffectEvent';
 }
 
+/**
+ * @param {string | null} fn
+ * @param {boolean} called
+ * @returns {string}
+ * @ensures implies(fn === null, result.includes('top level of your component'))
+ * @ensures implies(fn !== null, result.includes('Effects and Effect Events'))
+ * @ensures implies(fn !== null && !called, result.endsWith('passed down.'))
+ */
 function useEffectEventError(fn: string | null, called: boolean): string {
   // no function identifier, i.e. it is not assigned to a variable
   if (fn === null) {
