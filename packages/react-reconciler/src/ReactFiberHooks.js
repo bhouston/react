@@ -163,13 +163,13 @@ export type Update<S, A> = {
   gesture: null | ScheduledGesture, // enableGestureTransition
 };
 
-export type UpdateQueue<S, A> = {
+/*:: export type UpdateQueue<S, A> = {
   pending: Update<S, A> | null,
   lanes: Lanes,
   dispatch: (A => mixed) | null,
   lastRenderedReducer: ((S, A) => S) | null,
   lastRenderedState: S | null,
-};
+}; */
 
 let didWarnAboutMismatchedHooksForComponent;
 let didWarnUncachedGetSnapshot: void | true;
@@ -177,10 +177,10 @@ let didWarnAboutUseWrappedInTryCatch;
 let didWarnAboutAsyncClientComponent;
 let didWarnAboutUseFormState;
 if (__DEV__) {
-  didWarnAboutMismatchedHooksForComponent = new Set<string | null>();
-  didWarnAboutUseWrappedInTryCatch = new Set<string | null>();
-  didWarnAboutAsyncClientComponent = new Set<string | null>();
-  didWarnAboutUseFormState = new Set<string | null>();
+  didWarnAboutMismatchedHooksForComponent = new Set /*:: <string | null> */();
+  didWarnAboutUseWrappedInTryCatch = new Set /*:: <string | null> */();
+  didWarnAboutAsyncClientComponent = new Set /*:: <string | null> */();
+  didWarnAboutUseFormState = new Set /*:: <string | null> */();
 }
 
 export type Hook = {
@@ -227,13 +227,13 @@ type StoreConsistencyCheck<T> = {
   getSnapshot: () => T,
 };
 
-type EventFunctionPayload<Args, Return, F: (...Array<Args>) => Return> = {
+/*:: type EventFunctionPayload<Args, Return, F: (...Array<Args>) => Return> = {
   ref: {
     eventFn: F,
     impl: F,
   },
   nextImpl: F,
-};
+}; */
 
 export type FunctionComponentUpdateQueue = {
   lastEffect: Effect | null,
@@ -242,9 +242,9 @@ export type FunctionComponentUpdateQueue = {
   memoCache: MemoCache | null,
 };
 
-type BasicStateAction<S> = (S => S) | S;
+/*:: type BasicStateAction<S> = (S => S) | S; */
 
-type Dispatch<A> = A => void;
+/*:: type Dispatch<A> = A => void; */
 
 // These are set right before calling the component.
 let renderLanes: Lanes = NoLanes;
@@ -487,10 +487,17 @@ function areHookInputsEqual(
   return areDepsEqual(nextDeps, prevDeps);
 }
 
+/**
+ * @param {readonly unknown[]} nextDeps
+ * @param {readonly unknown[]} prevDeps
+ * @returns {boolean}
+ * @ensures implies(result, forall(0, prevDeps.length, (k) => implies(k < nextDeps.length, Object.is(nextDeps[k], prevDeps[k]))))
+ * @ensures implies(prevDeps.length === 0, result)
+ */
 function areDepsEqual(
-  nextDeps: Array<mixed>,
-  prevDeps: Array<mixed>,
-): boolean {
+  nextDeps /*: Array<mixed> */,
+  prevDeps /*: Array<mixed> */,
+) /*: boolean */ {
   /**
    * @invariant 0 <= i && i <= prevDeps.length && i <= nextDeps.length
    * @invariant forall(0, i, (k) => Object.is(nextDeps[k], prevDeps[k]))
@@ -1300,11 +1307,11 @@ function basicStateReducer<S>(state: S, action: BasicStateAction<S>): S {
   return typeof action === 'function' ? action(state) : action;
 }
 
-function mountReducer<S, I, A>(
-  reducer: (S, A) => S,
-  initialArg: I,
-  init?: I => S,
-): [S, Dispatch<A>] {
+function mountReducer /*:: <S, I, A> */(
+  reducer /*: (S, A) => S */,
+  initialArg /*: I */,
+  init /*:: ?: I => S */,
+) /*: [S, Dispatch<A>] */ {
   const hook = mountWorkInProgressHook();
   let initialState;
   if (init !== undefined) {
@@ -1318,32 +1325,32 @@ function mountReducer<S, I, A>(
       }
     }
   } else {
-    initialState = initialArg as any as S;
+    initialState = initialArg /*:: as any */ /*:: as S */;
   }
   hook.memoizedState = hook.baseState = initialState;
-  const queue: UpdateQueue<S, A> = {
+  const queue /*: UpdateQueue<S, A> */ = {
     pending: null,
     lanes: NoLanes,
     dispatch: null,
     lastRenderedReducer: reducer,
-    lastRenderedState: initialState as any,
+    lastRenderedState: initialState /*:: as any */,
   };
   hook.queue = queue;
-  const dispatch: Dispatch<A> = (queue.dispatch = dispatchReducerAction.bind(
+  const dispatch /*: Dispatch<A> */ = (queue.dispatch = dispatchReducerAction.bind(
     null,
     currentlyRenderingFiber,
     queue,
-  ) as any);
+  ) /*:: as any */);
   return [hook.memoizedState, dispatch];
 }
 
-function updateReducer<S, I, A>(
-  reducer: (S, A) => S,
-  initialArg: I,
-  init?: I => S,
-): [S, Dispatch<A>] {
+function updateReducer /*:: <S, I, A> */(
+  reducer /*: (S, A) => S */,
+  initialArg /*: I */,
+  init /*:: ?: I => S */,
+) /*: [S, Dispatch<A>] */ {
   const hook = updateWorkInProgressHook();
-  return updateReducerImpl(hook, currentHook as any as Hook, reducer);
+  return updateReducerImpl(hook, currentHook /*:: as any */ /*:: as Hook */, reducer);
 }
 
 function updateReducerImpl<S, A>(
@@ -1672,11 +1679,11 @@ function updateReducerImpl<S, A>(
   return [hook.memoizedState, dispatch];
 }
 
-function rerenderReducer<S, I, A>(
-  reducer: (S, A) => S,
-  initialArg: I,
-  init?: I => S,
-): [S, Dispatch<A>] {
+function rerenderReducer /*:: <S, I, A> */(
+  reducer /*: (S, A) => S */,
+  initialArg /*: I */,
+  init /*:: ?: I => S */,
+) /*: [S, Dispatch<A>] */ {
   const hook = updateWorkInProgressHook();
   const queue = hook.queue;
 
@@ -1691,7 +1698,7 @@ function rerenderReducer<S, I, A>(
 
   // This is a re-render. Apply the new render phase updates to the previous
   // work-in-progress hook.
-  const dispatch: Dispatch<A> = queue.dispatch as any;
+  const dispatch /*: Dispatch<A> */ = queue.dispatch /*:: as any */;
   const lastRenderPhaseUpdate = queue.pending;
   let newState = hook.memoizedState;
   if (lastRenderPhaseUpdate !== null) {
@@ -1712,14 +1719,14 @@ function rerenderReducer<S, I, A>(
         // There are skipped updates in the base queue. This update needs to
         // be rebased on top of them when the base queue is processed, so
         // append a clone to the end. Use NoLane so it's never skipped.
-        const clone: Update<S, A> = {
+        const clone /*: Update<S, A> */ = {
           lane: NoLane,
           revertLane: NoLane,
           gesture: null,
           action,
           hasEagerState: update.hasEagerState,
           eagerState: update.eagerState,
-          next: null as any,
+          next: null /*:: as any */,
         };
         clone.next = baseQueueLast.next;
         baseQueueLast.next = clone;
@@ -1760,11 +1767,11 @@ function rerenderReducer<S, I, A>(
   return [newState, dispatch];
 }
 
-function mountSyncExternalStore<T>(
-  subscribe: (() => void) => () => void,
-  getSnapshot: () => T,
-  getServerSnapshot?: () => T,
-): T {
+function mountSyncExternalStore /*:: <T> */(
+  subscribe /*: (() => void) => () => void */,
+  getSnapshot /*: () => T */,
+  getServerSnapshot /*:: ?: () => T */,
+) /*: T */ {
   const fiber = currentlyRenderingFiber;
   const hook = mountWorkInProgressHook();
 
@@ -1808,7 +1815,7 @@ function mountSyncExternalStore<T>(
     // We won't do this if we're hydrating server-rendered content, because if
     // the content is stale, it's already visible anyway. Instead we'll patch
     // it up in a passive effect.
-    const root: FiberRoot | null = getWorkInProgressRoot();
+    const root /*: FiberRoot | null */ = getWorkInProgressRoot();
 
     if (root === null) {
       throw new Error(
@@ -1826,7 +1833,7 @@ function mountSyncExternalStore<T>(
   // normal rules of React, and only works because store updates are
   // always synchronous.
   hook.memoizedState = nextSnapshot;
-  const inst: StoreInstance<T> = {
+  const inst /*: StoreInstance<T> */ = {
     value: nextSnapshot,
     getSnapshot,
   };
@@ -1851,11 +1858,11 @@ function mountSyncExternalStore<T>(
   return nextSnapshot;
 }
 
-function updateSyncExternalStore<T>(
-  subscribe: (() => void) => () => void,
-  getSnapshot: () => T,
-  getServerSnapshot?: () => T,
-): T {
+function updateSyncExternalStore /*:: <T> */(
+  subscribe /*: (() => void) => () => void */,
+  getSnapshot /*: () => T */,
+  getServerSnapshot /*:: ?: () => T */,
+) /*: T */ {
   const fiber = currentlyRenderingFiber;
   const hook = updateWorkInProgressHook();
   // Read the current snapshot from the store on every render. This breaks the
@@ -1931,7 +1938,7 @@ function updateSyncExternalStore<T>(
     // Unless we're rendering a blocking lane, schedule a consistency check.
     // Right before committing, we will walk the tree and check if any of the
     // stores were mutated.
-    const root: FiberRoot | null = getWorkInProgressRoot();
+    const root /*: FiberRoot | null */ = getWorkInProgressRoot();
 
     if (root === null) {
       throw new Error(
@@ -1996,11 +2003,11 @@ function updateStoreInstance<T>(
   }
 }
 
-function subscribeToStore<T>(
-  fiber: Fiber,
-  inst: StoreInstance<T>,
-  subscribe: (() => void) => () => void,
-): any {
+function subscribeToStore /*:: <T> */(
+  fiber /*: Fiber */,
+  inst /*: StoreInstance<T> */,
+  subscribe /*: (() => void) => () => void */,
+) /*: any */ {
   const handleStoreChange = () => {
     // The store changed. Check if the snapshot changed since the last time we
     // read from the store.
@@ -2086,13 +2093,13 @@ function rerenderState<S>(
   return rerenderReducer(basicStateReducer, initialState);
 }
 
-function mountOptimistic<S, A>(
-  passthrough: S,
-  reducer: ?(S, A) => S,
-): [S, (A) => void] {
+function mountOptimistic /*:: <S, A> */(
+  passthrough /*: S */,
+  reducer /*: ?(S, A) => S */,
+) /*: [S, (A) => void] */ {
   const hook = mountWorkInProgressHook();
   hook.memoizedState = hook.baseState = passthrough;
-  const queue: UpdateQueue<S, A> = {
+  const queue /*: UpdateQueue<S, A> */ = {
     pending: null,
     lanes: NoLanes,
     dispatch: null,
@@ -2102,12 +2109,12 @@ function mountOptimistic<S, A>(
   };
   hook.queue = queue;
   // This is different than the normal setState function.
-  const dispatch: A => void = dispatchOptimisticSetState.bind(
+  const dispatch /*: A => void */ = dispatchOptimisticSetState.bind(
     null,
     currentlyRenderingFiber,
     true,
     queue,
-  ) as any;
+  ) /*:: as any */;
   queue.dispatch = dispatch;
   return [passthrough, dispatch];
 }
@@ -2180,7 +2187,7 @@ function rerenderOptimistic<S, A>(
 
 // useActionState actions run sequentially, because each action receives the
 // previous state as an argument. We store pending actions on a queue.
-type ActionStateQueue<S, P> = {
+/*:: type ActionStateQueue<S, P> = {
   // This is the most recent state returned from an action. It's updated as
   // soon as the action finishes running.
   state: Awaited<S>,
@@ -2194,9 +2201,9 @@ type ActionStateQueue<S, P> = {
   // This is a circular linked list of pending action payloads. It incudes the
   // action that is currently running.
   pending: ActionStateQueueNode<S, P> | null,
-};
+}; */
 
-type ActionStateQueueNode<S, P> = {
+/*:: type ActionStateQueueNode<S, P> = {
   payload: P,
   // This is the action implementation at the time it was dispatched.
   action: (Awaited<S>, P) => S,
@@ -2216,15 +2223,15 @@ type ActionStateQueueNode<S, P> = {
   value: any,
   reason: any,
   listeners: Array<() => void>,
-};
+}; */
 
-function dispatchActionState<S, P>(
-  fiber: Fiber,
-  actionQueue: ActionStateQueue<S, P>,
-  setPendingState: boolean => void,
-  setState: Dispatch<ActionStateQueueNode<S, P>>,
-  payload: P,
-): void {
+function dispatchActionState /*:: <S, P> */(
+  fiber /*: Fiber */,
+  actionQueue /*: ActionStateQueue<S, P> */,
+  setPendingState /*: boolean => void */,
+  setState /*: Dispatch<ActionStateQueueNode<S, P>> */,
+  payload /*: P */,
+) /*: void */ {
   if (isRenderPhaseUpdate(fiber)) {
     throw new Error('Cannot update action state while rendering.');
   }
@@ -2235,10 +2242,10 @@ function dispatchActionState<S, P>(
     return;
   }
 
-  const actionNode: ActionStateQueueNode<S, P> = {
+  const actionNode /*: ActionStateQueueNode<S, P> */ = {
     payload,
     action: currentAction,
-    next: null as any, // circular
+    next: null /*:: as any */, // circular
     isTransition: true,
 
     status: 'pending',
@@ -2492,14 +2499,14 @@ function actionStateReducer<S>(oldState: S, newState: S): S {
   return newState;
 }
 
-function mountActionState<S, P>(
-  action: (Awaited<S>, P) => S,
-  initialStateProp: Awaited<S>,
-  permalink?: string,
-): [Awaited<S>, (P) => void, boolean] {
-  let initialState: Awaited<S> = initialStateProp;
+function mountActionState /*:: <S, P> */(
+  action /*: (Awaited<S>, P) => S */,
+  initialStateProp /*: Awaited<S> */,
+  permalink /*:: ?: string */,
+) /*: [Awaited<S>, (P) => void, boolean] */ {
+  let initialState /*: Awaited<S> */ = initialStateProp;
   if (getIsHydrating()) {
-    const root: FiberRoot = getWorkInProgressRoot() as any;
+    const root /*: FiberRoot */ = getWorkInProgressRoot() /*:: as any */;
     const ssrFormState = root.formState;
     // If a formState option was passed to the root, there are form state
     // markers that we need to hydrate. These indicate whether the form state
@@ -2523,44 +2530,44 @@ function mountActionState<S, P>(
   const stateQueue = {
     pending: null,
     lanes: NoLanes,
-    dispatch: null as any,
+    dispatch: null /*:: as any */,
     lastRenderedReducer: actionStateReducer,
     lastRenderedState: initialState,
   };
   stateHook.queue = stateQueue;
-  const setState: Dispatch<S | Awaited<S>> = dispatchSetState.bind(
+  const setState /*: Dispatch<S | Awaited<S>> */ = dispatchSetState.bind(
     null,
     currentlyRenderingFiber,
-    stateQueue as any as UpdateQueue<S | Awaited<S>, S | Awaited<S>>,
-  ) as any;
+    stateQueue /*:: as any */ /*:: as UpdateQueue<S | Awaited<S>, S | Awaited<S>> */,
+  ) /*:: as any */;
   stateQueue.dispatch = setState;
 
   // Pending state. This is used to store the pending state of the action.
   // Tracked optimistically, like a transition pending state.
-  const pendingStateHook = mountStateImpl(false as Thenable<boolean> | boolean);
-  const setPendingState: boolean => void = dispatchOptimisticSetState.bind(
+  const pendingStateHook = mountStateImpl(false /*:: as Thenable<boolean> | boolean */);
+  const setPendingState /*: boolean => void */ = dispatchOptimisticSetState.bind(
     null,
     currentlyRenderingFiber,
     false,
-    pendingStateHook.queue as any as UpdateQueue<
+    pendingStateHook.queue /*:: as any */ /*:: as UpdateQueue<
       S | Awaited<S>,
       S | Awaited<S>,
-    >,
-  ) as any;
+    > */,
+  ) /*:: as any */;
 
   // Action queue hook. This is used to queue pending actions. The queue is
   // shared between all instances of the hook. Similar to a regular state queue,
   // but different because the actions are run sequentially, and they run in
   // an event instead of during render.
   const actionQueueHook = mountWorkInProgressHook();
-  const actionQueue: ActionStateQueue<S, P> = {
+  const actionQueue /*: ActionStateQueue<S, P> */ = {
     state: initialState,
-    dispatch: null as any, // circular
+    dispatch: null /*:: as any */, // circular
     action,
     pending: null,
   };
   actionQueueHook.queue = actionQueue;
-  const dispatch = (dispatchActionState as any).bind(
+  const dispatch = (dispatchActionState /*:: as any */).bind(
     null,
     currentlyRenderingFiber,
     actionQueue,
@@ -2577,13 +2584,13 @@ function mountActionState<S, P>(
   return [initialState, dispatch, false];
 }
 
-function updateActionState<S, P>(
-  action: (Awaited<S>, P) => S,
-  initialState: Awaited<S>,
-  permalink?: string,
-): [Awaited<S>, (P) => void, boolean] {
+function updateActionState /*:: <S, P> */(
+  action /*: (Awaited<S>, P) => S */,
+  initialState /*: Awaited<S> */,
+  permalink /*:: ?: string */,
+) /*: [Awaited<S>, (P) => void, boolean] */ {
   const stateHook = updateWorkInProgressHook();
-  const currentStateHook = currentHook as any as Hook;
+  const currentStateHook = currentHook /*:: as any */ /*:: as Hook */;
   return updateActionStateImpl(
     stateHook,
     currentStateHook,
@@ -2593,14 +2600,14 @@ function updateActionState<S, P>(
   );
 }
 
-function updateActionStateImpl<S, P>(
-  stateHook: Hook,
-  currentStateHook: Hook,
-  action: (Awaited<S>, P) => S,
-  initialState: Awaited<S>,
-  permalink?: string,
-): [Awaited<S>, (P) => void, boolean] {
-  const [actionResult] = updateReducerImpl<S | Thenable<S>, S | Thenable<S>>(
+function updateActionStateImpl /*:: <S, P> */(
+  stateHook /*: Hook */,
+  currentStateHook /*: Hook */,
+  action /*: (Awaited<S>, P) => S */,
+  initialState /*: Awaited<S> */,
+  permalink /*:: ?: string */,
+) /*: [Awaited<S>, (P) => void, boolean] */ {
+  const [actionResult] = updateReducerImpl /*:: <S | Thenable<S>, S | Thenable<S>> */(
     stateHook,
     currentStateHook,
     actionStateReducer,
@@ -2609,7 +2616,7 @@ function updateActionStateImpl<S, P>(
   const [isPending] = updateState(false);
 
   // This will suspend until the action finishes.
-  let state: Awaited<S>;
+  let state /*: Awaited<S> */;
   if (
     typeof actionResult === 'object' &&
     // $FlowFixMe[invalid-compare]
@@ -2618,7 +2625,7 @@ function updateActionStateImpl<S, P>(
     typeof actionResult.then === 'function'
   ) {
     try {
-      state = useThenable(actionResult as any as Thenable<Awaited<S>>);
+      state = useThenable(actionResult /*:: as any */ /*:: as Thenable<Awaited<S>> */);
     } catch (x) {
       if (x === SuspenseException) {
         // If we Suspend here, mark this separately so that we can track this
@@ -2629,7 +2636,7 @@ function updateActionStateImpl<S, P>(
       }
     }
   } else {
-    state = actionResult as any;
+    state = actionResult /*:: as any */;
   }
 
   const actionQueueHook = updateWorkInProgressHook();
@@ -2651,18 +2658,18 @@ function updateActionStateImpl<S, P>(
   return [state, dispatch, isPending];
 }
 
-function actionStateActionEffect<S, P>(
-  actionQueue: ActionStateQueue<S, P>,
-  action: (Awaited<S>, P) => S,
-): void {
+function actionStateActionEffect /*:: <S, P> */(
+  actionQueue /*: ActionStateQueue<S, P> */,
+  action /*: (Awaited<S>, P) => S */,
+) /*: void */ {
   actionQueue.action = action;
 }
 
-function rerenderActionState<S, P>(
-  action: (Awaited<S>, P) => S,
-  initialState: Awaited<S>,
-  permalink?: string,
-): [Awaited<S>, (P) => void, boolean] {
+function rerenderActionState /*:: <S, P> */(
+  action /*: (Awaited<S>, P) => S */,
+  initialState /*: Awaited<S> */,
+  permalink /*:: ?: string */,
+) /*: [Awaited<S>, (P) => void, boolean] */ {
   // Unlike useState, useActionState doesn't support render phase updates.
   // Also unlike useState, we need to replay all pending updates again in case
   // the passthrough value changed.
@@ -2687,7 +2694,7 @@ function rerenderActionState<S, P>(
   updateWorkInProgressHook(); // State
 
   // This is a mount. No updates to process.
-  const state: Awaited<S> = stateHook.memoizedState;
+  const state /*: Awaited<S> */ = stateHook.memoizedState;
 
   const actionQueueHook = updateWorkInProgressHook();
   const actionQueue = actionQueueHook.queue;
@@ -2840,15 +2847,15 @@ function updateEffect(
   updateEffectImpl(PassiveEffect, HookPassive, create, deps);
 }
 
-function useEffectEventImpl<Args, Return, F: (...Array<Args>) => Return>(
-  payload: EventFunctionPayload<Args, Return, F>,
+function useEffectEventImpl /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+  payload /*: EventFunctionPayload<Args, Return, F> */,
 ) {
   currentlyRenderingFiber.flags |= UpdateEffect;
-  let componentUpdateQueue: null | FunctionComponentUpdateQueue =
-    currentlyRenderingFiber.updateQueue as any;
+  let componentUpdateQueue /*: null | FunctionComponentUpdateQueue */ =
+    currentlyRenderingFiber.updateQueue /*:: as any */;
   if (componentUpdateQueue === null) {
     componentUpdateQueue = createFunctionComponentUpdateQueue();
-    currentlyRenderingFiber.updateQueue = componentUpdateQueue as any;
+    currentlyRenderingFiber.updateQueue = componentUpdateQueue /*:: as any */;
     componentUpdateQueue.events = [payload];
   } else {
     const events = componentUpdateQueue.events;
@@ -2860,9 +2867,9 @@ function useEffectEventImpl<Args, Return, F: (...Array<Args>) => Return>(
   }
 }
 
-function mountEvent<Args, Return, F: (...Array<Args>) => Return>(
-  callback: F,
-): F {
+function mountEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+  callback /*: F */,
+) /*: F */ {
   const hook = mountWorkInProgressHook();
   const ref = {impl: callback};
   hook.memoizedState = ref;
@@ -2877,9 +2884,9 @@ function mountEvent<Args, Return, F: (...Array<Args>) => Return>(
   };
 }
 
-function updateEvent<Args, Return, F: (...Array<Args>) => Return>(
-  callback: F,
-): F {
+function updateEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+  callback /*: F */,
+) /*: F */ {
   const hook = updateWorkInProgressHook();
   const ref = hook.memoizedState;
   useEffectEventImpl({ref, nextImpl: callback});
@@ -3424,12 +3431,12 @@ function startTransition<S>(
 
 const noop = () => {};
 
-export function startHostTransition<F>(
-  formFiber: Fiber,
-  pendingState: TransitionStatus,
-  action: (F => mixed) | null,
-  formData: F,
-): void {
+export function startHostTransition /*:: <F> */(
+  formFiber /*: Fiber */,
+  pendingState /*: TransitionStatus */,
+  action /*: (F => mixed) | null */,
+  formData /*: F */,
+) /*: void */ {
   if (formFiber.tag !== HostComponent) {
     throw new Error(
       'Expected the form instance to be a HostComponent. This ' +
@@ -3439,10 +3446,10 @@ export function startHostTransition<F>(
 
   const stateHook = ensureFormComponentIsStateful(formFiber);
 
-  const queue: UpdateQueue<
+  const queue /*: UpdateQueue<
     Thenable<TransitionStatus> | TransitionStatus,
     BasicStateAction<Thenable<TransitionStatus> | TransitionStatus>,
-  > = stateHook.queue;
+  > */ = stateHook.queue;
 
   startHostActionTimer(formFiber);
 
@@ -4145,59 +4152,59 @@ if (__DEV__) {
   };
 
   HooksDispatcherOnMountInDEV = {
-    readContext<T>(context: ReactContext<T>): T {
+    readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       return readContext(context);
     },
     use,
-    useCallback<T>(callback: T, deps: Array<mixed> | void | null): T {
+    useCallback /*:: <T> */(callback /*: T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useCallback';
       mountHookTypesDev();
       checkDepsAreArrayDev(deps);
       return mountCallback(callback, deps);
     },
-    useContext<T>(context: ReactContext<T>): T {
+    useContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       currentHookNameInDev = 'useContext';
       mountHookTypesDev();
       return readContext(context);
     },
     useEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useEffect';
       mountHookTypesDev();
       checkDepsAreArrayDev(deps);
       return mountEffect(create, deps);
     },
-    useImperativeHandle<T>(
-      ref: {current: T | null} | ((inst: T | null) => mixed) | null | void,
-      create: () => T,
-      deps: Array<mixed> | void | null,
-    ): void {
+    useImperativeHandle /*:: <T> */(
+      ref /*: {current: T | null} | ((inst: T | null) => mixed) | null | void */,
+      create /*: () => T */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useImperativeHandle';
       mountHookTypesDev();
       checkDepsAreArrayDev(deps);
       return mountImperativeHandle(ref, create, deps);
     },
     useInsertionEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useInsertionEffect';
       mountHookTypesDev();
       checkDepsAreArrayDev(deps);
       return mountInsertionEffect(create, deps);
     },
     useLayoutEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useLayoutEffect';
       mountHookTypesDev();
       checkDepsAreArrayDev(deps);
       return mountLayoutEffect(create, deps);
     },
-    useMemo<T>(create: () => T, deps: Array<mixed> | void | null): T {
+    useMemo /*:: <T> */(create /*: () => T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useMemo';
       mountHookTypesDev();
       checkDepsAreArrayDev(deps);
@@ -4209,11 +4216,11 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useReducer<S, I, A>(
-      reducer: (S, A) => S,
-      initialArg: I,
-      init?: I => S,
-    ): [S, Dispatch<A>] {
+    useReducer /*:: <S, I, A> */(
+      reducer /*: (S, A) => S */,
+      initialArg /*: I */,
+      init /*:: ?: I => S */,
+    ) /*: [S, Dispatch<A>] */ {
       currentHookNameInDev = 'useReducer';
       mountHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4224,14 +4231,14 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useRef<T>(initialValue: T): {current: T} {
+    useRef /*:: <T> */(initialValue /*: T */) /*: {current: T} */ {
       currentHookNameInDev = 'useRef';
       mountHookTypesDev();
       return mountRef(initialValue);
     },
-    useState<S>(
-      initialState: (() => S) | S,
-    ): [S, Dispatch<BasicStateAction<S>>] {
+    useState /*:: <S> */(
+      initialState /*: (() => S) | S */,
+    ) /*: [S, Dispatch<BasicStateAction<S>>] */ {
       currentHookNameInDev = 'useState';
       mountHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4242,67 +4249,67 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useDebugValue<T>(value: T, formatterFn: ?(value: T) => mixed): void {
+    useDebugValue /*:: <T> */(value /*: T */, formatterFn /*: ?(value: T) => mixed */) /*: void */ {
       currentHookNameInDev = 'useDebugValue';
       mountHookTypesDev();
       return mountDebugValue(value, formatterFn);
     },
-    useDeferredValue<T>(value: T, initialValue?: T): T {
+    useDeferredValue /*:: <T> */(value /*: T */, initialValue /*:: ?: T */) /*: T */ {
       currentHookNameInDev = 'useDeferredValue';
       mountHookTypesDev();
       return mountDeferredValue(value, initialValue);
     },
-    useTransition(): [boolean, (() => void) => void] {
+    useTransition() /*: [boolean, (() => void) => void] */ {
       currentHookNameInDev = 'useTransition';
       mountHookTypesDev();
       return mountTransition();
     },
-    useSyncExternalStore<T>(
-      subscribe: (() => void) => () => void,
-      getSnapshot: () => T,
-      getServerSnapshot?: () => T,
-    ): T {
+    useSyncExternalStore /*:: <T> */(
+      subscribe /*: (() => void) => () => void */,
+      getSnapshot /*: () => T */,
+      getServerSnapshot /*:: ?: () => T */,
+    ) /*: T */ {
       currentHookNameInDev = 'useSyncExternalStore';
       mountHookTypesDev();
       return mountSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     },
-    useId(): string {
+    useId() /*: string */ {
       currentHookNameInDev = 'useId';
       mountHookTypesDev();
       return mountId();
     },
-    useFormState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useFormState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useFormState';
       mountHookTypesDev();
       warnOnUseFormStateInDev();
       return mountActionState(action, initialState, permalink);
     },
-    useActionState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useActionState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useActionState';
       mountHookTypesDev();
       return mountActionState(action, initialState, permalink);
     },
-    useOptimistic<S, A>(
-      passthrough: S,
-      reducer: ?(S, A) => S,
-    ): [S, (A) => void] {
+    useOptimistic /*:: <S, A> */(
+      passthrough /*: S */,
+      reducer /*: ?(S, A) => S */,
+    ) /*: [S, (A) => void] */ {
       currentHookNameInDev = 'useOptimistic';
       mountHookTypesDev();
       return mountOptimistic(passthrough, reducer);
     },
     useHostTransitionStatus,
     useMemoCache,
-    useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
-      callback: F,
-    ): F {
+    useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+      callback /*: F */,
+    ) /*: F */ {
       currentHookNameInDev = 'useEffectEvent';
       mountHookTypesDev();
       return mountEvent(callback);
@@ -4310,54 +4317,54 @@ if (__DEV__) {
   };
 
   HooksDispatcherOnMountWithHookTypesInDEV = {
-    readContext<T>(context: ReactContext<T>): T {
+    readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       return readContext(context);
     },
     use,
-    useCallback<T>(callback: T, deps: Array<mixed> | void | null): T {
+    useCallback /*:: <T> */(callback /*: T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useCallback';
       updateHookTypesDev();
       return mountCallback(callback, deps);
     },
-    useContext<T>(context: ReactContext<T>): T {
+    useContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       currentHookNameInDev = 'useContext';
       updateHookTypesDev();
       return readContext(context);
     },
     useEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useEffect';
       updateHookTypesDev();
       return mountEffect(create, deps);
     },
-    useImperativeHandle<T>(
-      ref: {current: T | null} | ((inst: T | null) => mixed) | null | void,
-      create: () => T,
-      deps: Array<mixed> | void | null,
-    ): void {
+    useImperativeHandle /*:: <T> */(
+      ref /*: {current: T | null} | ((inst: T | null) => mixed) | null | void */,
+      create /*: () => T */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useImperativeHandle';
       updateHookTypesDev();
       return mountImperativeHandle(ref, create, deps);
     },
     useInsertionEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useInsertionEffect';
       updateHookTypesDev();
       return mountInsertionEffect(create, deps);
     },
     useLayoutEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useLayoutEffect';
       updateHookTypesDev();
       return mountLayoutEffect(create, deps);
     },
-    useMemo<T>(create: () => T, deps: Array<mixed> | void | null): T {
+    useMemo /*:: <T> */(create /*: () => T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useMemo';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4368,11 +4375,11 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useReducer<S, I, A>(
-      reducer: (S, A) => S,
-      initialArg: I,
-      init?: I => S,
-    ): [S, Dispatch<A>] {
+    useReducer /*:: <S, I, A> */(
+      reducer /*: (S, A) => S */,
+      initialArg /*: I */,
+      init /*:: ?: I => S */,
+    ) /*: [S, Dispatch<A>] */ {
       currentHookNameInDev = 'useReducer';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4383,14 +4390,14 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useRef<T>(initialValue: T): {current: T} {
+    useRef /*:: <T> */(initialValue /*: T */) /*: {current: T} */ {
       currentHookNameInDev = 'useRef';
       updateHookTypesDev();
       return mountRef(initialValue);
     },
-    useState<S>(
-      initialState: (() => S) | S,
-    ): [S, Dispatch<BasicStateAction<S>>] {
+    useState /*:: <S> */(
+      initialState /*: (() => S) | S */,
+    ) /*: [S, Dispatch<BasicStateAction<S>>] */ {
       currentHookNameInDev = 'useState';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4401,67 +4408,67 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useDebugValue<T>(value: T, formatterFn: ?(value: T) => mixed): void {
+    useDebugValue /*:: <T> */(value /*: T */, formatterFn /*: ?(value: T) => mixed */) /*: void */ {
       currentHookNameInDev = 'useDebugValue';
       updateHookTypesDev();
       return mountDebugValue(value, formatterFn);
     },
-    useDeferredValue<T>(value: T, initialValue?: T): T {
+    useDeferredValue /*:: <T> */(value /*: T */, initialValue /*:: ?: T */) /*: T */ {
       currentHookNameInDev = 'useDeferredValue';
       updateHookTypesDev();
       return mountDeferredValue(value, initialValue);
     },
-    useTransition(): [boolean, (() => void) => void] {
+    useTransition() /*: [boolean, (() => void) => void] */ {
       currentHookNameInDev = 'useTransition';
       updateHookTypesDev();
       return mountTransition();
     },
-    useSyncExternalStore<T>(
-      subscribe: (() => void) => () => void,
-      getSnapshot: () => T,
-      getServerSnapshot?: () => T,
-    ): T {
+    useSyncExternalStore /*:: <T> */(
+      subscribe /*: (() => void) => () => void */,
+      getSnapshot /*: () => T */,
+      getServerSnapshot /*:: ?: () => T */,
+    ) /*: T */ {
       currentHookNameInDev = 'useSyncExternalStore';
       updateHookTypesDev();
       return mountSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     },
-    useId(): string {
+    useId() /*: string */ {
       currentHookNameInDev = 'useId';
       updateHookTypesDev();
       return mountId();
     },
-    useActionState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useActionState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useActionState';
       updateHookTypesDev();
       return mountActionState(action, initialState, permalink);
     },
-    useFormState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useFormState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useFormState';
       updateHookTypesDev();
       warnOnUseFormStateInDev();
       return mountActionState(action, initialState, permalink);
     },
-    useOptimistic<S, A>(
-      passthrough: S,
-      reducer: ?(S, A) => S,
-    ): [S, (A) => void] {
+    useOptimistic /*:: <S, A> */(
+      passthrough /*: S */,
+      reducer /*: ?(S, A) => S */,
+    ) /*: [S, (A) => void] */ {
       currentHookNameInDev = 'useOptimistic';
       updateHookTypesDev();
       return mountOptimistic(passthrough, reducer);
     },
     useHostTransitionStatus,
     useMemoCache,
-    useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
-      callback: F,
-    ): F {
+    useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+      callback /*: F */,
+    ) /*: F */ {
       currentHookNameInDev = 'useEffectEvent';
       updateHookTypesDev();
       return mountEvent(callback);
@@ -4469,54 +4476,54 @@ if (__DEV__) {
   };
 
   HooksDispatcherOnUpdateInDEV = {
-    readContext<T>(context: ReactContext<T>): T {
+    readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       return readContext(context);
     },
     use,
-    useCallback<T>(callback: T, deps: Array<mixed> | void | null): T {
+    useCallback /*:: <T> */(callback /*: T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useCallback';
       updateHookTypesDev();
       return updateCallback(callback, deps);
     },
-    useContext<T>(context: ReactContext<T>): T {
+    useContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       currentHookNameInDev = 'useContext';
       updateHookTypesDev();
       return readContext(context);
     },
     useEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useEffect';
       updateHookTypesDev();
       return updateEffect(create, deps);
     },
-    useImperativeHandle<T>(
-      ref: {current: T | null} | ((inst: T | null) => mixed) | null | void,
-      create: () => T,
-      deps: Array<mixed> | void | null,
-    ): void {
+    useImperativeHandle /*:: <T> */(
+      ref /*: {current: T | null} | ((inst: T | null) => mixed) | null | void */,
+      create /*: () => T */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useImperativeHandle';
       updateHookTypesDev();
       return updateImperativeHandle(ref, create, deps);
     },
     useInsertionEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useInsertionEffect';
       updateHookTypesDev();
       return updateInsertionEffect(create, deps);
     },
     useLayoutEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useLayoutEffect';
       updateHookTypesDev();
       return updateLayoutEffect(create, deps);
     },
-    useMemo<T>(create: () => T, deps: Array<mixed> | void | null): T {
+    useMemo /*:: <T> */(create /*: () => T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useMemo';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4527,11 +4534,11 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useReducer<S, I, A>(
-      reducer: (S, A) => S,
-      initialArg: I,
-      init?: I => S,
-    ): [S, Dispatch<A>] {
+    useReducer /*:: <S, I, A> */(
+      reducer /*: (S, A) => S */,
+      initialArg /*: I */,
+      init /*:: ?: I => S */,
+    ) /*: [S, Dispatch<A>] */ {
       currentHookNameInDev = 'useReducer';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4542,14 +4549,14 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useRef<T>(initialValue: T): {current: T} {
+    useRef /*:: <T> */(initialValue /*: T */) /*: {current: T} */ {
       currentHookNameInDev = 'useRef';
       updateHookTypesDev();
       return updateRef(initialValue);
     },
-    useState<S>(
-      initialState: (() => S) | S,
-    ): [S, Dispatch<BasicStateAction<S>>] {
+    useState /*:: <S> */(
+      initialState /*: (() => S) | S */,
+    ) /*: [S, Dispatch<BasicStateAction<S>>] */ {
       currentHookNameInDev = 'useState';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4560,67 +4567,67 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useDebugValue<T>(value: T, formatterFn: ?(value: T) => mixed): void {
+    useDebugValue /*:: <T> */(value /*: T */, formatterFn /*: ?(value: T) => mixed */) /*: void */ {
       currentHookNameInDev = 'useDebugValue';
       updateHookTypesDev();
       return updateDebugValue(value, formatterFn);
     },
-    useDeferredValue<T>(value: T, initialValue?: T): T {
+    useDeferredValue /*:: <T> */(value /*: T */, initialValue /*:: ?: T */) /*: T */ {
       currentHookNameInDev = 'useDeferredValue';
       updateHookTypesDev();
       return updateDeferredValue(value, initialValue);
     },
-    useTransition(): [boolean, (() => void) => void] {
+    useTransition() /*: [boolean, (() => void) => void] */ {
       currentHookNameInDev = 'useTransition';
       updateHookTypesDev();
       return updateTransition();
     },
-    useSyncExternalStore<T>(
-      subscribe: (() => void) => () => void,
-      getSnapshot: () => T,
-      getServerSnapshot?: () => T,
-    ): T {
+    useSyncExternalStore /*:: <T> */(
+      subscribe /*: (() => void) => () => void */,
+      getSnapshot /*: () => T */,
+      getServerSnapshot /*:: ?: () => T */,
+    ) /*: T */ {
       currentHookNameInDev = 'useSyncExternalStore';
       updateHookTypesDev();
       return updateSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     },
-    useId(): string {
+    useId() /*: string */ {
       currentHookNameInDev = 'useId';
       updateHookTypesDev();
       return updateId();
     },
-    useFormState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useFormState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useFormState';
       updateHookTypesDev();
       warnOnUseFormStateInDev();
       return updateActionState(action, initialState, permalink);
     },
-    useActionState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useActionState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useActionState';
       updateHookTypesDev();
       return updateActionState(action, initialState, permalink);
     },
-    useOptimistic<S, A>(
-      passthrough: S,
-      reducer: ?(S, A) => S,
-    ): [S, (A) => void] {
+    useOptimistic /*:: <S, A> */(
+      passthrough /*: S */,
+      reducer /*: ?(S, A) => S */,
+    ) /*: [S, (A) => void] */ {
       currentHookNameInDev = 'useOptimistic';
       updateHookTypesDev();
       return updateOptimistic(passthrough, reducer);
     },
     useHostTransitionStatus,
     useMemoCache,
-    useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
-      callback: F,
-    ): F {
+    useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+      callback /*: F */,
+    ) /*: F */ {
       currentHookNameInDev = 'useEffectEvent';
       updateHookTypesDev();
       return updateEvent(callback);
@@ -4628,54 +4635,54 @@ if (__DEV__) {
   };
 
   HooksDispatcherOnRerenderInDEV = {
-    readContext<T>(context: ReactContext<T>): T {
+    readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       return readContext(context);
     },
     use,
-    useCallback<T>(callback: T, deps: Array<mixed> | void | null): T {
+    useCallback /*:: <T> */(callback /*: T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useCallback';
       updateHookTypesDev();
       return updateCallback(callback, deps);
     },
-    useContext<T>(context: ReactContext<T>): T {
+    useContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       currentHookNameInDev = 'useContext';
       updateHookTypesDev();
       return readContext(context);
     },
     useEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useEffect';
       updateHookTypesDev();
       return updateEffect(create, deps);
     },
-    useImperativeHandle<T>(
-      ref: {current: T | null} | ((inst: T | null) => mixed) | null | void,
-      create: () => T,
-      deps: Array<mixed> | void | null,
-    ): void {
+    useImperativeHandle /*:: <T> */(
+      ref /*: {current: T | null} | ((inst: T | null) => mixed) | null | void */,
+      create /*: () => T */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useImperativeHandle';
       updateHookTypesDev();
       return updateImperativeHandle(ref, create, deps);
     },
     useInsertionEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useInsertionEffect';
       updateHookTypesDev();
       return updateInsertionEffect(create, deps);
     },
     useLayoutEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useLayoutEffect';
       updateHookTypesDev();
       return updateLayoutEffect(create, deps);
     },
-    useMemo<T>(create: () => T, deps: Array<mixed> | void | null): T {
+    useMemo /*:: <T> */(create /*: () => T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useMemo';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4686,11 +4693,11 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useReducer<S, I, A>(
-      reducer: (S, A) => S,
-      initialArg: I,
-      init?: I => S,
-    ): [S, Dispatch<A>] {
+    useReducer /*:: <S, I, A> */(
+      reducer /*: (S, A) => S */,
+      initialArg /*: I */,
+      init /*:: ?: I => S */,
+    ) /*: [S, Dispatch<A>] */ {
       currentHookNameInDev = 'useReducer';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4701,14 +4708,14 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useRef<T>(initialValue: T): {current: T} {
+    useRef /*:: <T> */(initialValue /*: T */) /*: {current: T} */ {
       currentHookNameInDev = 'useRef';
       updateHookTypesDev();
       return updateRef(initialValue);
     },
-    useState<S>(
-      initialState: (() => S) | S,
-    ): [S, Dispatch<BasicStateAction<S>>] {
+    useState /*:: <S> */(
+      initialState /*: (() => S) | S */,
+    ) /*: [S, Dispatch<BasicStateAction<S>>] */ {
       currentHookNameInDev = 'useState';
       updateHookTypesDev();
       const prevDispatcher = ReactSharedInternals.H;
@@ -4719,67 +4726,67 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useDebugValue<T>(value: T, formatterFn: ?(value: T) => mixed): void {
+    useDebugValue /*:: <T> */(value /*: T */, formatterFn /*: ?(value: T) => mixed */) /*: void */ {
       currentHookNameInDev = 'useDebugValue';
       updateHookTypesDev();
       return updateDebugValue(value, formatterFn);
     },
-    useDeferredValue<T>(value: T, initialValue?: T): T {
+    useDeferredValue /*:: <T> */(value /*: T */, initialValue /*:: ?: T */) /*: T */ {
       currentHookNameInDev = 'useDeferredValue';
       updateHookTypesDev();
       return rerenderDeferredValue(value, initialValue);
     },
-    useTransition(): [boolean, (() => void) => void] {
+    useTransition() /*: [boolean, (() => void) => void] */ {
       currentHookNameInDev = 'useTransition';
       updateHookTypesDev();
       return rerenderTransition();
     },
-    useSyncExternalStore<T>(
-      subscribe: (() => void) => () => void,
-      getSnapshot: () => T,
-      getServerSnapshot?: () => T,
-    ): T {
+    useSyncExternalStore /*:: <T> */(
+      subscribe /*: (() => void) => () => void */,
+      getSnapshot /*: () => T */,
+      getServerSnapshot /*:: ?: () => T */,
+    ) /*: T */ {
       currentHookNameInDev = 'useSyncExternalStore';
       updateHookTypesDev();
       return updateSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     },
-    useId(): string {
+    useId() /*: string */ {
       currentHookNameInDev = 'useId';
       updateHookTypesDev();
       return updateId();
     },
-    useFormState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useFormState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useFormState';
       updateHookTypesDev();
       warnOnUseFormStateInDev();
       return rerenderActionState(action, initialState, permalink);
     },
-    useActionState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useActionState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useActionState';
       updateHookTypesDev();
       return rerenderActionState(action, initialState, permalink);
     },
-    useOptimistic<S, A>(
-      passthrough: S,
-      reducer: ?(S, A) => S,
-    ): [S, (A) => void] {
+    useOptimistic /*:: <S, A> */(
+      passthrough /*: S */,
+      reducer /*: ?(S, A) => S */,
+    ) /*: [S, (A) => void] */ {
       currentHookNameInDev = 'useOptimistic';
       updateHookTypesDev();
       return rerenderOptimistic(passthrough, reducer);
     },
     useHostTransitionStatus,
     useMemoCache,
-    useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
-      callback: F,
-    ): F {
+    useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+      callback /*: F */,
+    ) /*: F */ {
       currentHookNameInDev = 'useEffectEvent';
       updateHookTypesDev();
       return updateEvent(callback);
@@ -4787,64 +4794,64 @@ if (__DEV__) {
   };
 
   InvalidNestedHooksDispatcherOnMountInDEV = {
-    readContext<T>(context: ReactContext<T>): T {
+    readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       warnInvalidContextAccess();
       return readContext(context);
     },
-    use<T>(usable: Usable<T>): T {
+    use /*:: <T> */(usable /*: Usable<T> */) /*: T */ {
       warnInvalidHookAccess();
       return use(usable);
     },
-    useCallback<T>(callback: T, deps: Array<mixed> | void | null): T {
+    useCallback /*:: <T> */(callback /*: T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useCallback';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountCallback(callback, deps);
     },
-    useContext<T>(context: ReactContext<T>): T {
+    useContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       currentHookNameInDev = 'useContext';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return readContext(context);
     },
     useEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useEffect';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountEffect(create, deps);
     },
-    useImperativeHandle<T>(
-      ref: {current: T | null} | ((inst: T | null) => mixed) | null | void,
-      create: () => T,
-      deps: Array<mixed> | void | null,
-    ): void {
+    useImperativeHandle /*:: <T> */(
+      ref /*: {current: T | null} | ((inst: T | null) => mixed) | null | void */,
+      create /*: () => T */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useImperativeHandle';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountImperativeHandle(ref, create, deps);
     },
     useInsertionEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useInsertionEffect';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountInsertionEffect(create, deps);
     },
     useLayoutEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useLayoutEffect';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountLayoutEffect(create, deps);
     },
-    useMemo<T>(create: () => T, deps: Array<mixed> | void | null): T {
+    useMemo /*:: <T> */(create /*: () => T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useMemo';
       warnInvalidHookAccess();
       mountHookTypesDev();
@@ -4856,11 +4863,11 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useReducer<S, I, A>(
-      reducer: (S, A) => S,
-      initialArg: I,
-      init?: I => S,
-    ): [S, Dispatch<A>] {
+    useReducer /*:: <S, I, A> */(
+      reducer /*: (S, A) => S */,
+      initialArg /*: I */,
+      init /*:: ?: I => S */,
+    ) /*: [S, Dispatch<A>] */ {
       currentHookNameInDev = 'useReducer';
       warnInvalidHookAccess();
       mountHookTypesDev();
@@ -4872,15 +4879,15 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useRef<T>(initialValue: T): {current: T} {
+    useRef /*:: <T> */(initialValue /*: T */) /*: {current: T} */ {
       currentHookNameInDev = 'useRef';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountRef(initialValue);
     },
-    useState<S>(
-      initialState: (() => S) | S,
-    ): [S, Dispatch<BasicStateAction<S>>] {
+    useState /*:: <S> */(
+      initialState /*: (() => S) | S */,
+    ) /*: [S, Dispatch<BasicStateAction<S>>] */ {
       currentHookNameInDev = 'useState';
       warnInvalidHookAccess();
       mountHookTypesDev();
@@ -4892,77 +4899,77 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useDebugValue<T>(value: T, formatterFn: ?(value: T) => mixed): void {
+    useDebugValue /*:: <T> */(value /*: T */, formatterFn /*: ?(value: T) => mixed */) /*: void */ {
       currentHookNameInDev = 'useDebugValue';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountDebugValue(value, formatterFn);
     },
-    useDeferredValue<T>(value: T, initialValue?: T): T {
+    useDeferredValue /*:: <T> */(value /*: T */, initialValue /*:: ?: T */) /*: T */ {
       currentHookNameInDev = 'useDeferredValue';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountDeferredValue(value, initialValue);
     },
-    useTransition(): [boolean, (() => void) => void] {
+    useTransition() /*: [boolean, (() => void) => void] */ {
       currentHookNameInDev = 'useTransition';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountTransition();
     },
-    useSyncExternalStore<T>(
-      subscribe: (() => void) => () => void,
-      getSnapshot: () => T,
-      getServerSnapshot?: () => T,
-    ): T {
+    useSyncExternalStore /*:: <T> */(
+      subscribe /*: (() => void) => () => void */,
+      getSnapshot /*: () => T */,
+      getServerSnapshot /*:: ?: () => T */,
+    ) /*: T */ {
       currentHookNameInDev = 'useSyncExternalStore';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     },
-    useId(): string {
+    useId() /*: string */ {
       currentHookNameInDev = 'useId';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountId();
     },
-    useFormState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useFormState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useFormState';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountActionState(action, initialState, permalink);
     },
-    useActionState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useActionState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useActionState';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountActionState(action, initialState, permalink);
     },
-    useOptimistic<S, A>(
-      passthrough: S,
-      reducer: ?(S, A) => S,
-    ): [S, (A) => void] {
+    useOptimistic /*:: <S, A> */(
+      passthrough /*: S */,
+      reducer /*: ?(S, A) => S */,
+    ) /*: [S, (A) => void] */ {
       currentHookNameInDev = 'useOptimistic';
       warnInvalidHookAccess();
       mountHookTypesDev();
       return mountOptimistic(passthrough, reducer);
     },
-    useMemoCache(size: number): Array<any> {
+    useMemoCache(size /*: number */) /*: Array<any> */ {
       warnInvalidHookAccess();
       return useMemoCache(size);
     },
     useHostTransitionStatus,
-    useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
-      callback: F,
-    ): F {
+    useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+      callback /*: F */,
+    ) /*: F */ {
       currentHookNameInDev = 'useEffectEvent';
       warnInvalidHookAccess();
       mountHookTypesDev();
@@ -4971,64 +4978,64 @@ if (__DEV__) {
   };
 
   InvalidNestedHooksDispatcherOnUpdateInDEV = {
-    readContext<T>(context: ReactContext<T>): T {
+    readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       warnInvalidContextAccess();
       return readContext(context);
     },
-    use<T>(usable: Usable<T>): T {
+    use /*:: <T> */(usable /*: Usable<T> */) /*: T */ {
       warnInvalidHookAccess();
       return use(usable);
     },
-    useCallback<T>(callback: T, deps: Array<mixed> | void | null): T {
+    useCallback /*:: <T> */(callback /*: T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useCallback';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateCallback(callback, deps);
     },
-    useContext<T>(context: ReactContext<T>): T {
+    useContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       currentHookNameInDev = 'useContext';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return readContext(context);
     },
     useEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useEffect';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateEffect(create, deps);
     },
-    useImperativeHandle<T>(
-      ref: {current: T | null} | ((inst: T | null) => mixed) | null | void,
-      create: () => T,
-      deps: Array<mixed> | void | null,
-    ): void {
+    useImperativeHandle /*:: <T> */(
+      ref /*: {current: T | null} | ((inst: T | null) => mixed) | null | void */,
+      create /*: () => T */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useImperativeHandle';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateImperativeHandle(ref, create, deps);
     },
     useInsertionEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useInsertionEffect';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateInsertionEffect(create, deps);
     },
     useLayoutEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useLayoutEffect';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateLayoutEffect(create, deps);
     },
-    useMemo<T>(create: () => T, deps: Array<mixed> | void | null): T {
+    useMemo /*:: <T> */(create /*: () => T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useMemo';
       warnInvalidHookAccess();
       updateHookTypesDev();
@@ -5040,11 +5047,11 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useReducer<S, I, A>(
-      reducer: (S, A) => S,
-      initialArg: I,
-      init?: I => S,
-    ): [S, Dispatch<A>] {
+    useReducer /*:: <S, I, A> */(
+      reducer /*: (S, A) => S */,
+      initialArg /*: I */,
+      init /*:: ?: I => S */,
+    ) /*: [S, Dispatch<A>] */ {
       currentHookNameInDev = 'useReducer';
       warnInvalidHookAccess();
       updateHookTypesDev();
@@ -5056,15 +5063,15 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useRef<T>(initialValue: T): {current: T} {
+    useRef /*:: <T> */(initialValue /*: T */) /*: {current: T} */ {
       currentHookNameInDev = 'useRef';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateRef(initialValue);
     },
-    useState<S>(
-      initialState: (() => S) | S,
-    ): [S, Dispatch<BasicStateAction<S>>] {
+    useState /*:: <S> */(
+      initialState /*: (() => S) | S */,
+    ) /*: [S, Dispatch<BasicStateAction<S>>] */ {
       currentHookNameInDev = 'useState';
       warnInvalidHookAccess();
       updateHookTypesDev();
@@ -5076,77 +5083,77 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useDebugValue<T>(value: T, formatterFn: ?(value: T) => mixed): void {
+    useDebugValue /*:: <T> */(value /*: T */, formatterFn /*: ?(value: T) => mixed */) /*: void */ {
       currentHookNameInDev = 'useDebugValue';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateDebugValue(value, formatterFn);
     },
-    useDeferredValue<T>(value: T, initialValue?: T): T {
+    useDeferredValue /*:: <T> */(value /*: T */, initialValue /*:: ?: T */) /*: T */ {
       currentHookNameInDev = 'useDeferredValue';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateDeferredValue(value, initialValue);
     },
-    useTransition(): [boolean, (() => void) => void] {
+    useTransition() /*: [boolean, (() => void) => void] */ {
       currentHookNameInDev = 'useTransition';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateTransition();
     },
-    useSyncExternalStore<T>(
-      subscribe: (() => void) => () => void,
-      getSnapshot: () => T,
-      getServerSnapshot?: () => T,
-    ): T {
+    useSyncExternalStore /*:: <T> */(
+      subscribe /*: (() => void) => () => void */,
+      getSnapshot /*: () => T */,
+      getServerSnapshot /*:: ?: () => T */,
+    ) /*: T */ {
       currentHookNameInDev = 'useSyncExternalStore';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     },
-    useId(): string {
+    useId() /*: string */ {
       currentHookNameInDev = 'useId';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateId();
     },
-    useFormState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useFormState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useFormState';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateActionState(action, initialState, permalink);
     },
-    useActionState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useActionState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useActionState';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateActionState(action, initialState, permalink);
     },
-    useOptimistic<S, A>(
-      passthrough: S,
-      reducer: ?(S, A) => S,
-    ): [S, (A) => void] {
+    useOptimistic /*:: <S, A> */(
+      passthrough /*: S */,
+      reducer /*: ?(S, A) => S */,
+    ) /*: [S, (A) => void] */ {
       currentHookNameInDev = 'useOptimistic';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateOptimistic(passthrough, reducer);
     },
-    useMemoCache(size: number): Array<any> {
+    useMemoCache(size /*: number */) /*: Array<any> */ {
       warnInvalidHookAccess();
       return useMemoCache(size);
     },
     useHostTransitionStatus,
-    useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
-      callback: F,
-    ): F {
+    useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+      callback /*: F */,
+    ) /*: F */ {
       currentHookNameInDev = 'useEffectEvent';
       warnInvalidHookAccess();
       updateHookTypesDev();
@@ -5155,64 +5162,64 @@ if (__DEV__) {
   };
 
   InvalidNestedHooksDispatcherOnRerenderInDEV = {
-    readContext<T>(context: ReactContext<T>): T {
+    readContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       warnInvalidContextAccess();
       return readContext(context);
     },
-    use<T>(usable: Usable<T>): T {
+    use /*:: <T> */(usable /*: Usable<T> */) /*: T */ {
       warnInvalidHookAccess();
       return use(usable);
     },
-    useCallback<T>(callback: T, deps: Array<mixed> | void | null): T {
+    useCallback /*:: <T> */(callback /*: T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useCallback';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateCallback(callback, deps);
     },
-    useContext<T>(context: ReactContext<T>): T {
+    useContext /*:: <T> */(context /*: ReactContext<T> */) /*: T */ {
       currentHookNameInDev = 'useContext';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return readContext(context);
     },
     useEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useEffect';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateEffect(create, deps);
     },
-    useImperativeHandle<T>(
-      ref: {current: T | null} | ((inst: T | null) => mixed) | null | void,
-      create: () => T,
-      deps: Array<mixed> | void | null,
-    ): void {
+    useImperativeHandle /*:: <T> */(
+      ref /*: {current: T | null} | ((inst: T | null) => mixed) | null | void */,
+      create /*: () => T */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useImperativeHandle';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateImperativeHandle(ref, create, deps);
     },
     useInsertionEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useInsertionEffect';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateInsertionEffect(create, deps);
     },
     useLayoutEffect(
-      create: () => (() => void) | void,
-      deps: Array<mixed> | void | null,
-    ): void {
+      create /*: () => (() => void) | void */,
+      deps /*: Array<mixed> | void | null */,
+    ) /*: void */ {
       currentHookNameInDev = 'useLayoutEffect';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateLayoutEffect(create, deps);
     },
-    useMemo<T>(create: () => T, deps: Array<mixed> | void | null): T {
+    useMemo /*:: <T> */(create /*: () => T */, deps /*: Array<mixed> | void | null */) /*: T */ {
       currentHookNameInDev = 'useMemo';
       warnInvalidHookAccess();
       updateHookTypesDev();
@@ -5224,11 +5231,11 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useReducer<S, I, A>(
-      reducer: (S, A) => S,
-      initialArg: I,
-      init?: I => S,
-    ): [S, Dispatch<A>] {
+    useReducer /*:: <S, I, A> */(
+      reducer /*: (S, A) => S */,
+      initialArg /*: I */,
+      init /*:: ?: I => S */,
+    ) /*: [S, Dispatch<A>] */ {
       currentHookNameInDev = 'useReducer';
       warnInvalidHookAccess();
       updateHookTypesDev();
@@ -5240,15 +5247,15 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useRef<T>(initialValue: T): {current: T} {
+    useRef /*:: <T> */(initialValue /*: T */) /*: {current: T} */ {
       currentHookNameInDev = 'useRef';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateRef(initialValue);
     },
-    useState<S>(
-      initialState: (() => S) | S,
-    ): [S, Dispatch<BasicStateAction<S>>] {
+    useState /*:: <S> */(
+      initialState /*: (() => S) | S */,
+    ) /*: [S, Dispatch<BasicStateAction<S>>] */ {
       currentHookNameInDev = 'useState';
       warnInvalidHookAccess();
       updateHookTypesDev();
@@ -5260,77 +5267,77 @@ if (__DEV__) {
         ReactSharedInternals.H = prevDispatcher;
       }
     },
-    useDebugValue<T>(value: T, formatterFn: ?(value: T) => mixed): void {
+    useDebugValue /*:: <T> */(value /*: T */, formatterFn /*: ?(value: T) => mixed */) /*: void */ {
       currentHookNameInDev = 'useDebugValue';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateDebugValue(value, formatterFn);
     },
-    useDeferredValue<T>(value: T, initialValue?: T): T {
+    useDeferredValue /*:: <T> */(value /*: T */, initialValue /*:: ?: T */) /*: T */ {
       currentHookNameInDev = 'useDeferredValue';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return rerenderDeferredValue(value, initialValue);
     },
-    useTransition(): [boolean, (() => void) => void] {
+    useTransition() /*: [boolean, (() => void) => void] */ {
       currentHookNameInDev = 'useTransition';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return rerenderTransition();
     },
-    useSyncExternalStore<T>(
-      subscribe: (() => void) => () => void,
-      getSnapshot: () => T,
-      getServerSnapshot?: () => T,
-    ): T {
+    useSyncExternalStore /*:: <T> */(
+      subscribe /*: (() => void) => () => void */,
+      getSnapshot /*: () => T */,
+      getServerSnapshot /*:: ?: () => T */,
+    ) /*: T */ {
       currentHookNameInDev = 'useSyncExternalStore';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     },
-    useId(): string {
+    useId() /*: string */ {
       currentHookNameInDev = 'useId';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return updateId();
     },
-    useFormState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useFormState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useFormState';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return rerenderActionState(action, initialState, permalink);
     },
-    useActionState<S, P>(
-      action: (Awaited<S>, P) => S,
-      initialState: Awaited<S>,
-      permalink?: string,
-    ): [Awaited<S>, (P) => void, boolean] {
+    useActionState /*:: <S, P> */(
+      action /*: (Awaited<S>, P) => S */,
+      initialState /*: Awaited<S> */,
+      permalink /*:: ?: string */,
+    ) /*: [Awaited<S>, (P) => void, boolean] */ {
       currentHookNameInDev = 'useActionState';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return rerenderActionState(action, initialState, permalink);
     },
-    useOptimistic<S, A>(
-      passthrough: S,
-      reducer: ?(S, A) => S,
-    ): [S, (A) => void] {
+    useOptimistic /*:: <S, A> */(
+      passthrough /*: S */,
+      reducer /*: ?(S, A) => S */,
+    ) /*: [S, (A) => void] */ {
       currentHookNameInDev = 'useOptimistic';
       warnInvalidHookAccess();
       updateHookTypesDev();
       return rerenderOptimistic(passthrough, reducer);
     },
-    useMemoCache(size: number): Array<any> {
+    useMemoCache(size /*: number */) /*: Array<any> */ {
       warnInvalidHookAccess();
       return useMemoCache(size);
     },
     useHostTransitionStatus,
-    useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
-      callback: F,
-    ): F {
+    useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
+      callback /*: F */,
+    ) /*: F */ {
       currentHookNameInDev = 'useEffectEvent';
       warnInvalidHookAccess();
       updateHookTypesDev();
