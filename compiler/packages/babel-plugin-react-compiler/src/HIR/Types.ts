@@ -231,6 +231,12 @@ function polyTypeEquals(tA: Type, tB: Type): boolean {
   return typeKindCheck(tA, tB, 'Poly');
 }
 
+/**
+ * @param {{kind: string, shapeId: string | null}} tA
+ * @param {{kind: string, shapeId: string | null}} tB
+ * @returns {boolean}
+ * @ensures result === (tA.kind === 'Object' && tB.kind === 'Object' && tA.shapeId === tB.shapeId)
+ */
 function objectTypeEquals(tA: Type, tB: Type): boolean {
   if (tA.kind === 'Object' && tB.kind == 'Object') {
     return tA.shapeId === tB.shapeId;

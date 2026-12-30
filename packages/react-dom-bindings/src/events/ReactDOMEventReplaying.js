@@ -129,7 +129,7 @@ const discreteReplayableEvents: Array<DOMEventName> = [
 export function isDiscreteEventThatRequiresHydration(
   eventType: DOMEventName,
 ): boolean {
-  return discreteReplayableEvents.indexOf(eventType) > -1;
+  return discreteReplayableEvents.includes(eventType);
 }
 
 function createQueuedReplayableEvent(

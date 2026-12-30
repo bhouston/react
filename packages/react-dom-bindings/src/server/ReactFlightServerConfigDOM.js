@@ -56,7 +56,7 @@ type TypeMap = {
 }
 
 export type HintCode = $Keys<TypeMap>;
-export type HintModel<T: HintCode> = TypeMap[T];
+/*:: export type HintModel<T: HintCode> = TypeMap[T]; */
 
 export type Hints = Set<string>;
 
@@ -68,9 +68,13 @@ const NO_SCOPE = /*         */ 0b000000;
 const NOSCRIPT_SCOPE = /*   */ 0b000001;
 const PICTURE_SCOPE = /*    */ 0b000010;
 
-export opaque type FormatContext = number;
+/*:: export opaque type FormatContext = number; */
 
-export function createRootFormatContext(): FormatContext {
+/**
+ * @returns {int}
+ * @ensures result === 0
+ */
+export function createRootFormatContext() /*: FormatContext */ {
   return NO_SCOPE;
 }
 

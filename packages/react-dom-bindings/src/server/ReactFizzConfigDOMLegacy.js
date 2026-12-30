@@ -205,7 +205,12 @@ export function getViewTransitionFormatContext(
   return parentContext;
 }
 
-export function canHavePreamble(formatContext: FormatContext): boolean {
+/**
+ * @param {unknown} formatContext
+ * @returns {boolean}
+ * @ensures result === false
+ */
+export function canHavePreamble(formatContext /*: FormatContext */) /*: boolean */ {
   return false;
 }
 
@@ -330,10 +335,16 @@ export function writePreambleStart(
   );
 }
 
+/**
+ * @param {unknown} hoistableState
+ * @param {boolean} flushingInShell
+ * @returns {boolean}
+ * @ensures result === false
+ */
 export function hasSuspenseyContent(
-  hoistableState: HoistableState,
-  flushingInShell: boolean,
-): boolean {
+  hoistableState /*: HoistableState */,
+  flushingInShell /*: boolean */,
+) /*: boolean */ {
   // Never outline.
   return false;
 }

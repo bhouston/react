@@ -14,9 +14,9 @@ export type Destination = {
   error: mixed,
 };
 
-export opaque type PrecomputedChunk = string;
-export opaque type Chunk = string;
-export opaque type BinaryChunk = string;
+/*:: export opaque type PrecomputedChunk = string; */
+/*:: export opaque type Chunk = string; */
+/*:: export opaque type BinaryChunk = string; */
 
 export function scheduleMicrotask(callback: () => void) {
   // TODO: Consider unifying this with the FB Flight stream config and
@@ -58,11 +58,21 @@ export function close(destination: Destination) {
   destination.done = true;
 }
 
-export function stringToChunk(content: string): Chunk {
+/**
+ * @param {string} content
+ * @returns {string}
+ * @ensures result === content
+ */
+export function stringToChunk(content /*: string */) /*: Chunk */ {
   return content;
 }
 
-export function stringToPrecomputedChunk(content: string): PrecomputedChunk {
+/**
+ * @param {string} content
+ * @returns {string}
+ * @ensures result === content
+ */
+export function stringToPrecomputedChunk(content /*: string */) /*: PrecomputedChunk */ {
   return content;
 }
 

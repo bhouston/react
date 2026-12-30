@@ -195,18 +195,10 @@ import {
 // DEV-only set containing internal objects that should not be limited and turned into getters.
 const doNotLimit: WeakSet<Reference> = __DEV__ ? new WeakSet() : (null as any);
 
-/**
- * @param {string} filename
- * @param {string} functionName
- * @returns {boolean}
- * @ensures implies(filename === '' || filename.startsWith('node:'), !result)
- * @ensures implies(filename.includes('node_modules'), !result)
- * @ensures implies(!result, filename === '' || filename.startsWith('node:') || filename.includes('node_modules'))
- */
 function defaultFilterStackFrame(
-  filename /*: string */,
-  functionName /*: string */,
-) /*: boolean */ {
+  filename: string,
+  functionName: string,
+): boolean {
   return (
     filename !== '' &&
     !filename.startsWith('node:') &&
@@ -229,16 +221,7 @@ function devirtualizeURL(url: string): string {
   return url;
 }
 
-/**
- * @param {string} url
- * @param {string} functionName
- * @returns {boolean}
- * @ensures implies(url === 'node:internal/async_hooks', result)
- * @ensures implies(url !== '' && url !== 'node:internal/async_hooks', !result)
- * @ensures implies(url === '' && functionName === 'Promise.then', !result)
- * @ensures implies(url === '' && (functionName === 'Promise.all' || functionName === 'Promise.race'), result)
- */
-function isPromiseCreationInternal(url /*: string */, functionName /*: string */) /*: boolean */ {
+function isPromiseCreationInternal(url: string, functionName: string): boolean {
   // Various internals of the JS VM can create Promises but the call frame of the
   // internals are not very interesting for our purposes so we need to skip those.
   if (url === 'node:internal/async_hooks') {
@@ -374,16 +357,7 @@ function hasUnfilteredFrame(request: Request, stack: ReactStackTrace): boolean {
   return false;
 }
 
-/**
- * @param {string} url
- * @param {string} functionName
- * @returns {boolean}
- * @ensures implies(url === 'node:internal/async_hooks', result)
- * @ensures implies(url !== '' && url !== 'node:internal/async_hooks', !result)
- * @ensures implies(url === '' && (functionName === 'Promise.then' || functionName === 'Promise.any'), result)
- * @ensures implies(functionName === 'fetch' && url === '', !result)
- */
-function isPromiseAwaitInternal(url /*: string */, functionName /*: string */) /*: boolean */ {
+function isPromiseAwaitInternal(url: string, functionName: string): boolean {
   // Various internals of the JS VM can await internally on a Promise. If those are at
   // the top of the stack then we don't want to consider them as internal frames. The
   // true "await" conceptually is the thing that called the helper.
@@ -566,7 +540,7 @@ type ReactJSONValue =
   | ReactClientObject;
 
 // Serializable values
-/*:: export type ReactClientValue =
+export type ReactClientValue =
   // Server Elements and Lazy Components are unwrapped on the Server
   | React$Element<component(...props: any)>
   | LazyComponent<ReactClientValue, any>
@@ -599,9 +573,9 @@ type ReactJSONValue =
   | ArrayBuffer
   | Date
   | ReactClientObject
-  | Promise<ReactClientValue>; */ // Thenable<ReactClientValue>
+  | Promise<ReactClientValue>; // Thenable<ReactClientValue>
 
-/*:: type ReactClientObject = {+[key: string]: ReactClientValue}; */
+type ReactClientObject = {+[key: string]: ReactClientValue};
 
 // task status
 const PENDING = 0;
@@ -700,7 +674,7 @@ const PRERENDER = 21;
 // emitTypedArrayChunk for why, and flushCompletedChunks for how it's read.
 const NEXT_TWO_CHUNKS_ARE_ATOMIC: symbol = Symbol();
 
-/*:: export type Request = {
+export type Request = {
   status: 10 | 11 | 12 | 13 | 14,
   type: 20 | 21,
   flushScheduled: boolean,
@@ -777,7 +751,7 @@ const NEXT_TWO_CHUNKS_ARE_ATOMIC: symbol = Symbol();
   didWarnForKey: null | WeakSet<ReactComponentInfo>,
   writtenDebugObjects: WeakMap<Reference, string>,
   deferredDebugObjects: null | DeferredDebugStore,
-}; */
+};
 
 const {
   TaintRegistryObjects,
@@ -1464,17 +1438,17 @@ export function recordCacheHit(unit: mixed): void {
   recordUnitReference(running, entryUnit.id);
 }
 
-export function runWithCacheUnit /*:: <T> */(
-  cacheEntry /*: {u: mixed, ...} */,
-  fn /*: (...Array<mixed>) => T */,
-  args /*: ReadonlyArray<mixed> */,
-) /*: T */ {
+export function runWithCacheUnit<T>(
+  cacheEntry: {u: mixed, ...},
+  fn: (...Array<mixed>) => T,
+  args: $ReadOnlyArray<mixed>,
+): T {
   const outer = resolveRunningUnit();
   if (outer === null) {
     return applyCachedFunction(fn, args);
   }
   const request = outer.request;
-  let entryUnit /*: Unit */;
+  let entryUnit: Unit;
   if (cacheEntry.u === null) {
     cacheEntry.u = entryUnit = createUnit(
       request,
@@ -1496,10 +1470,10 @@ export function runWithCacheUnit /*:: <T> */(
   }
 }
 
-function applyCachedFunction /*:: <T> */(
-  fn /*: (...Array<mixed>) => T */,
-  args /*: ReadonlyArray<mixed> */,
-) /*: T */ {
+function applyCachedFunction<T>(
+  fn: (...Array<mixed>) => T,
+  args: $ReadOnlyArray<mixed>,
+): T {
   return fn.apply(null, args);
 }
 
@@ -1886,16 +1860,16 @@ function serializeThenable(
 }
 
 function serializeReadableStream(
-  request /*: Request */,
-  task /*: Task */,
-  stream /*: ReadableStream */,
-) /*: string */ {
+  request: Request,
+  task: Task,
+  stream: ReadableStream,
+): string {
   // Detect if this is a BYOB stream. BYOB streams should be able to be read as bytes on the
   // receiving side. It also implies that different chunks can be split up or merged as opposed
   // to a readable stream that happens to have Uint8Array as the type which might expect it to be
   // received in the same slices.
   // $FlowFixMe[prop-missing]: This is a Node.js extension.
-  let supportsBYOB /*: void | boolean */ = stream.supportsBYOB;
+  let supportsBYOB: void | boolean = stream.supportsBYOB;
   if (supportsBYOB === undefined) {
     try {
       // $FlowFixMe[extra-arg]: This argument is accepted.
@@ -1906,7 +1880,7 @@ function serializeReadableStream(
     }
   }
   // At this point supportsBYOB is guaranteed to be a boolean.
-  const isByteStream /*: boolean */ = supportsBYOB;
+  const isByteStream: boolean = supportsBYOB;
 
   const reader = stream.getReader();
 
@@ -1930,7 +1904,7 @@ function serializeReadableStream(
     streamTask.id.toString(16) + ':' + (isByteStream ? 'r' : 'R') + '\n';
   queueRegularRow(request, startStreamRow);
 
-  function progress(entry /*: {done: boolean, value: ReactClientValue, ...} */) {
+  function progress(entry: {done: boolean, value: ReactClientValue, ...}) {
     if (streamTask.status !== PENDING) {
       return;
     }
@@ -1950,7 +1924,7 @@ function serializeReadableStream(
         streamTask.model = entry.value;
         if (isByteStream) {
           // Chunks of byte streams are always Uint8Array instances.
-          const chunk /*: Uint8Array */ = streamTask.model /*:: as any */;
+          const chunk: Uint8Array = streamTask.model as any;
           emitTypedArrayChunk(request, streamTask.id, 'b', chunk, false);
         } else {
           tryStreamTask(request, streamTask);
@@ -1963,7 +1937,7 @@ function serializeReadableStream(
       }
     }
   }
-  function error(reason /*: mixed */) {
+  function error(reason: mixed) {
     if (streamTask.status !== PENDING) {
       return;
     }
@@ -2007,11 +1981,11 @@ function serializeReadableStream(
 }
 
 function serializeAsyncIterable(
-  request /*: Request */,
-  task /*: Task */,
-  iterable /*: $AsyncIterable<ReactClientValue, ReactClientValue, void> */,
-  iterator /*: $AsyncIterator<ReactClientValue, ReactClientValue, void> */,
-) /*: string */ {
+  request: Request,
+  task: Task,
+  iterable: $AsyncIterable<ReactClientValue, ReactClientValue, void>,
+  iterator: $AsyncIterator<ReactClientValue, ReactClientValue, void>,
+): string {
   // Generators/Iterators are Iterables but they're also their own iterator
   // functions. If that's the case, we treat them as single-shot. Otherwise,
   // we assume that this iterable might be a multi-shot and allow it to be
@@ -2033,7 +2007,7 @@ function serializeAsyncIterable(
   );
 
   if (__DEV__) {
-    const debugInfo /*: ?ReactDebugInfo */ = (iterable /*:: as any */)._debugInfo;
+    const debugInfo: ?ReactDebugInfo = (iterable as any)._debugInfo;
     if (debugInfo) {
       forwardDebugInfo(request, streamTask, debugInfo);
     }
@@ -2046,9 +2020,9 @@ function serializeAsyncIterable(
   queueRegularRow(request, startStreamRow);
 
   function progress(
-    entry /*:
+    entry:
       | {done: false, +value: ReactClientValue, ...}
-      | {done: true, +value: ReactClientValue, ...} */,
+      | {done: true, +value: ReactClientValue, ...},
   ) {
     if (streamTask.status !== PENDING) {
       return;
@@ -2101,7 +2075,7 @@ function serializeAsyncIterable(
       }
     }
   }
-  function error(reason /*: mixed */) {
+  function error(reason: mixed) {
     if (streamTask.status !== PENDING) {
       return;
     }
@@ -2109,7 +2083,7 @@ function serializeAsyncIterable(
     erroredTask(request, streamTask, reason);
     completeWork(request);
     enqueueFlush(request);
-    if (typeof (iterator /*:: as any */).throw === 'function') {
+    if (typeof (iterator as any).throw === 'function') {
       // The iterator protocol doesn't necessarily include this but a generator do.
       // $FlowFixMe[prop-missing] should be able to pass mixed
       iterator.throw(reason).then(noop, noop);
@@ -2132,7 +2106,7 @@ function serializeAsyncIterable(
       completeWork(request);
       enqueueFlush(request);
     }
-    if (typeof (iterator /*:: as any */).throw === 'function') {
+    if (typeof (iterator as any).throw === 'function') {
       // TODO: Premature exits should call return() on the iterator if it exists
       // to allow cleanup. See https://tc39.es/ecma262/multipage/control-abstraction-objects.html#table-async-iterator-optional
       // The iterator protocol doesn't necessarily include this but a generator do.
@@ -2153,11 +2127,11 @@ function serializeAsyncIterable(
   return serializeByValueID(streamTask.id);
 }
 
-export function emitHint /*:: <Code: HintCode> */(
-  request /*: Request */,
-  code /*: Code */,
-  model /*: HintModel<Code> */,
-) /*: void */ {
+export function emitHint<Code: HintCode>(
+  request: Request,
+  code: Code,
+  model: HintModel<Code>,
+): void {
   if (!hasPendingTask(request)) {
     return;
   }
@@ -2237,17 +2211,17 @@ function createLazyWrapperAroundWakeable(
   return lazyType;
 }
 
-function callWithDebugContextInDEV /*:: <A, T> */(
-  request /*: Request */,
-  task /*: Task */,
-  callback /*: A => T */,
-  arg /*: A */,
-) /*: T */ {
+function callWithDebugContextInDEV<A, T>(
+  request: Request,
+  task: Task,
+  callback: A => T,
+  arg: A,
+): T {
   // We don't have a Server Component instance associated with this callback and
   // the nearest context is likely a Client Component being serialized. We create
   // a fake owner during this callback so we can get the stack trace from it.
   // This also gets sent to the client as the owner for the replaying log.
-  const componentDebugInfo /*: ReactComponentInfo */ = {
+  const componentDebugInfo: ReactComponentInfo = {
     name: '',
     env: task.environmentName,
     key: null,
@@ -3572,19 +3546,19 @@ function createTaskWithID(
 }
 
 function resolveModel(
-  request /*: Request */,
-  task /*: Task */,
-  parent /*:
+  request: Request,
+  task: Task,
+  parent:
     | {+[key: string | number]: ReactClientValue}
-    | ReadonlyArray<ReactClientValue> */,
-  parentPropertyName /*: string */,
-  value /*: ReactClientValue */,
-) /*: ReactJSONValue */ {
+    | $ReadOnlyArray<ReactClientValue>,
+  parentPropertyName: string,
+  value: ReactClientValue,
+): ReactJSONValue {
   // Replicate JSON.stringify's toJSON semantics: if the value has a toJSON
   // method, call it first. In practice this only matters for Date objects whose
   // toJSON calls toISOString. Custom toJSON objects are not supported and will
   // trigger a DEV warning below.
-  let jsonValue /*: ReactClientValue */ = value;
+  let jsonValue: ReactClientValue = value;
   if (
     value !== null &&
     typeof value === 'object' &&
@@ -3671,7 +3645,7 @@ function resolveModel(
   }
 
   if (isArray(rendered)) {
-    const resolved /*: Array<ReactJSONValue> */ = [];
+    const resolved: Array<ReactJSONValue> = [];
     for (let i = 0; i < rendered.length; i++) {
       resolved[i] = resolveModel(request, task, rendered, '' + i, rendered[i]);
     }
@@ -3680,7 +3654,7 @@ function resolveModel(
 
   // Use `{}` for fast properties; `__proto__` is handled below because simple
   // assignment would hit Object.prototype's setter instead of creating a key.
-  const resolved /*: {[key: string]: ReactJSONValue} */ = {} /*:: as any */;
+  const resolved: {[key: string]: ReactJSONValue} = {} as any;
   for (const key in rendered) {
     if (hasOwnProperty.call(rendered, key)) {
       const resolvedValue = resolveModel(
@@ -3892,19 +3866,19 @@ function copyArrayForTee(
 }
 
 function copyObjectForTee(
-  request /*: Request */,
-  task /*: Task */,
-  rendered /*: {+[key: string]: ReactClientValue} */,
-  tee /*: FlightTee */,
-  teeDispatcher /*: FlightTeeDispatcher */,
-) /*: ReactJSONValue */ {
+  request: Request,
+  task: Task,
+  rendered: {+[key: string]: ReactClientValue},
+  tee: FlightTee,
+  teeDispatcher: FlightTeeDispatcher,
+): ReactJSONValue {
   // Only the enumerable string keys the wire carries, each read once.
   const keys = Object.keys(rendered);
   // Use `{}` for fast properties.
-  const copy /*: {[key: string]: mixed} */ = {} /*:: as any */;
+  const copy: {[key: string]: mixed} = {} as any;
   // The wire value is the copy until a property's wire value differs from the
   // reader's. Until then every key is in the copy.
-  let resolved /*: null | {[key: string]: ReactJSONValue} */ = null;
+  let resolved: null | {[key: string]: ReactJSONValue} = null;
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i];
     let resolvedChild;
@@ -3931,7 +3905,7 @@ function copyObjectForTee(
       resolvedChild = resolveModel(request, task, rendered, key, rendered[key]);
       teeChild = teeValue;
       if (teeChild === NEEDS_DECODE) {
-        teeChild = teeDispatcher.d(tee, copy, key, resolvedChild /*:: as any */);
+        teeChild = teeDispatcher.d(tee, copy, key, resolvedChild as any);
       }
       // The client deletes keys whose value is undefined.
       if (teeChild !== undefined) {
@@ -3942,16 +3916,16 @@ function copyObjectForTee(
       if (resolvedChild === teeChild) {
         continue;
       }
-      resolved = {} /*:: as any */;
+      resolved = {} as any;
       for (let j = 0; j < i; j++) {
         const k = keys[j];
-        resolved[k] = copy[k] /*:: as any */;
+        resolved[k] = copy[k] as any;
       }
     }
     setOwnKey(resolved, key, resolvedChild);
   }
   teeValue = copy;
-  return resolved === null ? (copy /*:: as any */) : resolved;
+  return resolved === null ? (copy as any) : resolved;
 }
 
 // Sets a key on a copy, including an own `__proto__` key, which simple
@@ -4052,12 +4026,7 @@ function serializeServerObjectReferenceID(id: number): string {
   return '$H' + id.toString(16);
 }
 
-/**
- * @param {string} name
- * @returns {string}
- * @ensures result.startsWith('$S') && result.slice(2) === name
- */
-function serializeSymbolReference(name /*: string */) /*: string */ {
+function serializeSymbolReference(name: string): string {
   return '$S' + name;
 }
 
@@ -4079,16 +4048,7 @@ function serializeDeferredObject(
   return '$Y';
 }
 
-/**
- * @param {number} number
- * @returns {string | number}
- * @ensures implies(typeof result === 'number', Object.is(result, number) && Number.isFinite(number))
- * @ensures implies(Object.is(number, -0), result === '$-0')
- * @ensures implies(number !== number, result === '$NaN')
- * @ensures implies(number === Infinity, result === '$Infinity')
- * @ensures implies(typeof result === 'string', result === '$-0' || !Number.isFinite(number))
- */
-function serializeNumber(number /*: number */) /*: string | number */ {
+function serializeNumber(number: number): string | number {
   if (Number.isFinite(number)) {
     if (number === 0 && 1 / number === -Infinity) {
       return '$-0';
@@ -4106,11 +4066,7 @@ function serializeNumber(number /*: number */) /*: string | number */ {
   }
 }
 
-/**
- * @returns {string}
- * @ensures result.startsWith('$') && !result.startsWith('$$')
- */
-function serializeUndefined() /*: string */ {
+function serializeUndefined(): string {
   return '$undefined';
 }
 
@@ -4120,12 +4076,7 @@ function serializeDate(date: Date): string {
   return '$D' + date.toJSON();
 }
 
-/**
- * @param {string} dateJSON
- * @returns {string}
- * @ensures result.startsWith('$D') && result.slice(2) === dateJSON
- */
-function serializeDateFromDateJSON(dateJSON /*: string */) /*: string */ {
+function serializeDateFromDateJSON(dateJSON: string): string {
   // JSON.stringify automatically calls Date.prototype.toJSON which calls toISOString.
   // We need only tack on a dollar sign and a D as the prefix.
   return '$D' + dateJSON;
@@ -4145,14 +4096,14 @@ function encodeReferenceRow(id: number, reference: string): string {
 }
 
 function serializeClientReference(
-  request /*: Request */,
-  parent /*:
+  request: Request,
+  parent:
     | {+[propertyName: string | number]: ReactClientValue}
-    | ReadonlyArray<ReactClientValue> */,
-  parentPropertyName /*: string */,
-  clientReference /*: ClientReference<any> */,
-) /*: string */ {
-  const clientReferenceKey /*: ClientReferenceKey */ =
+    | $ReadOnlyArray<ReactClientValue>,
+  parentPropertyName: string,
+  clientReference: ClientReference<any>,
+): string {
+  const clientReferenceKey: ClientReferenceKey =
     getClientReferenceKey(clientReference);
   const writtenClientReferences = request.writtenClientReferences;
   const existingId = writtenClientReferences.get(clientReferenceKey);
@@ -4168,7 +4119,7 @@ function serializeClientReference(
     return serializeByValueID(existingId);
   }
   try {
-    const clientReferenceMetadata /*: ClientReferenceMetadata */ =
+    const clientReferenceMetadata: ClientReferenceMetadata =
       resolveClientReferenceMetadata(request.bundlerConfig, clientReference);
     // Stringify before claiming a chunk id so a throw can't leave it pending.
     const json = stringifyImportMetadata(
@@ -4199,16 +4150,16 @@ function serializeClientReference(
 }
 
 function serializeDebugClientReference(
-  request /*: Request */,
-  parent /*:
+  request: Request,
+  parent:
     | {+[propertyName: string | number]: ReactClientValue}
-    | ReadonlyArray<ReactClientValue> */,
-  parentPropertyName /*: string */,
-  clientReference /*: ClientReference<any> */,
-) /*: string */ {
+    | $ReadOnlyArray<ReactClientValue>,
+  parentPropertyName: string,
+  clientReference: ClientReference<any>,
+): string {
   // Like serializeDebugClientReference but it doesn't dedupe in the regular set
   // and it writes to completedDebugChunk instead of imports.
-  const clientReferenceKey /*: ClientReferenceKey */ =
+  const clientReferenceKey: ClientReferenceKey =
     getClientReferenceKey(clientReference);
   const writtenClientReferences = request.writtenClientReferences;
   const existingId = writtenClientReferences.get(clientReferenceKey);
@@ -4224,7 +4175,7 @@ function serializeDebugClientReference(
     return serializeByValueID(existingId);
   }
   try {
-    const clientReferenceMetadata /*: ClientReferenceMetadata */ =
+    const clientReferenceMetadata: ClientReferenceMetadata =
       resolveClientReferenceMetadata(request.bundlerConfig, clientReference);
     const json = stringifyImportMetadata(
       request,
@@ -4612,12 +4563,7 @@ function serializeBlob(request: Request, blob: Blob): string {
   return '$B' + newTask.id.toString(16);
 }
 
-/**
- * @param {string} value
- * @returns {string}
- * @ensures unescape: result.startsWith('$') ? result.startsWith('$$') && result.slice(1) === value : result === value
- */
-function escapeStringValue(value /*: string */) /*: string */ {
+function escapeStringValue(value: string): string {
   if (value.startsWith('$')) {
     // We need to escape strings that start with a dollar sign since we use those to encode
     // references to IDs and as special symbol values.
@@ -4645,6 +4591,16 @@ function isWellFormedString(value: string): boolean {
     // surrogate code units at all.
     return true;
   }
+  return isWellFormedFrom(value, start);
+}
+
+function isWellFormedFrom(value: string, start: number): boolean {
+  /**
+   * @invariant start <= i && i <= value.length
+   * @invariant implies(i > start, value.charCodeAt(start) < 56320 || value.charCodeAt(start) > 57343)
+   * @invariant implies(i > start && start === value.length - 1, value.charCodeAt(start) < 55296 || value.charCodeAt(start) > 57343)
+   * @decreases value.length - i
+   */
   for (let i = start; i < value.length; i++) {
     const code = value.charCodeAt(i);
     if (code < 0xd800 || code > 0xdfff) {
@@ -4701,14 +4657,14 @@ function serializeImportString(request: Request, value: string): string {
 let modelRoot: null | ReactClientValue = false;
 
 function renderModel(
-  request /*: Request */,
-  task /*: Task */,
-  parent /*:
+  request: Request,
+  task: Task,
+  parent:
     | {+[key: string | number]: ReactClientValue}
-    | ReadonlyArray<ReactClientValue> */,
-  key /*: string */,
-  value /*: ReactClientValue */,
-) /*: ReactJSONValue */ {
+    | $ReadOnlyArray<ReactClientValue>,
+  key: string,
+  value: ReactClientValue,
+): ReactJSONValue {
   // First time we're serializing the key, we should add it to the size.
   serializedSize += key.length;
 
@@ -4723,8 +4679,8 @@ function renderModel(
     const wasReactNode =
       typeof model === 'object' &&
       model !== null &&
-      ((model /*:: as any */).$$typeof === REACT_ELEMENT_TYPE ||
-        (model /*:: as any */).$$typeof === REACT_LAZY_TYPE);
+      ((model as any).$$typeof === REACT_ELEMENT_TYPE ||
+        (model as any).$$typeof === REACT_LAZY_TYPE);
 
     if (request.status === ABORTING) {
       task.status = ABORTED;
@@ -4733,7 +4689,7 @@ function renderModel(
         // the new task won't be retried because we are aborting
         return outlineHaltedTask(request, task, wasReactNode);
       }
-      const errorId = request.fatalError /*:: as any */;
+      const errorId = request.fatalError as any;
       if (wasReactNode) {
         return serializeLazyID(errorId);
       }
@@ -4768,7 +4724,7 @@ function renderModel(
           __DEV__ ? task.debugTask : null,
         );
         const ping = newTask.ping;
-        (x /*:: as any */).then(ping, ping);
+        (x as any).then(ping, ping);
         newTask.thenableState = getThenableStateAfterSuspending();
 
         // Restore the context. We assume that this will be restored by the inner
@@ -4812,14 +4768,14 @@ function renderModel(
 }
 
 function renderModelDestructive(
-  request /*: Request */,
-  task /*: Task */,
-  parent /*:
+  request: Request,
+  task: Task,
+  parent:
     | {+[propertyName: string | number]: ReactClientValue}
-    | ReadonlyArray<ReactClientValue> */,
-  parentPropertyName /*: string */,
-  value /*: ReactClientValue */,
-) /*: ReactJSONValue */ {
+    | $ReadOnlyArray<ReactClientValue>,
+  parentPropertyName: string,
+  value: ReactClientValue,
+): ReactJSONValue {
   // Set the currently rendering model
   task.model = value;
 
@@ -4844,7 +4800,7 @@ function renderModelDestructive(
   }
 
   if (typeof value === 'object') {
-    switch ((value /*:: as any */).$$typeof) {
+    switch ((value as any).$$typeof) {
       case REACT_ELEMENT_TYPE: {
         let elementEntry = null;
         const writtenObjects = request.writtenObjects;
@@ -4888,14 +4844,14 @@ function renderModelDestructive(
           }
         }
 
-        const element /*: ReactElement */ = value /*:: as any */;
+        const element: ReactElement = value as any;
 
         if (serializedSize > MAX_ROW_SIZE) {
           return deferTask(request, task);
         }
 
         if (__DEV__) {
-          const debugInfo /*: ?ReactDebugInfo */ = (value /*:: as any */)._debugInfo;
+          const debugInfo: ?ReactDebugInfo = (value as any)._debugInfo;
           if (debugInfo) {
             // If this came from Flight, forward any debug info into this new row.
             if (!canEmitDebugInfo) {
@@ -4981,7 +4937,7 @@ function renderModelDestructive(
         // from suspending the lazy before.
         task.thenableState = null;
 
-        const lazy /*: LazyComponent<any, any> */ = value /*:: as any */;
+        const lazy: LazyComponent<any, any> = value as any;
         let resolvedModel;
         if (__DEV__) {
           resolvedModel = callLazyInitInDEV(lazy);
@@ -4998,7 +4954,7 @@ function renderModelDestructive(
           throw null;
         }
         if (__DEV__) {
-          const debugInfo /*: ?ReactDebugInfo */ = lazy._debugInfo;
+          const debugInfo: ?ReactDebugInfo = lazy._debugInfo;
           if (debugInfo) {
             // If this came from Flight, forward any debug info into this new row.
             if (!canEmitDebugInfo) {
@@ -5023,7 +4979,7 @@ function renderModelDestructive(
       }
       case REACT_LEDGER_DATA_TYPE: {
         if (enableFlightLedgers) {
-          return outlineLedgerData(request, task, value /*:: as any */);
+          return outlineLedgerData(request, task, value as any);
         }
         break;
       }
@@ -5031,7 +4987,7 @@ function renderModelDestructive(
       // try to unwrap them on the server.
       case REACT_LEDGER_TOTAL_TYPE: {
         if (enableFlightLedgers) {
-          return serializeLedgerTotal(request, value /*:: as any */);
+          return serializeLedgerTotal(request, value as any);
         }
         break;
       }
@@ -5051,7 +5007,7 @@ function renderModelDestructive(
         request,
         parent,
         parentPropertyName,
-        value /*:: as any */,
+        value as any,
       );
     }
 
@@ -5059,7 +5015,7 @@ function renderModelDestructive(
       // An object registered as a Server Reference. This must be checked
       // before the thenable case below so that a reference that happens to
       // be a Promise is serialized by reference instead of being awaited.
-      return serializeServerReference(request, value /*:: as any */);
+      return serializeServerReference(request, value as any);
     }
 
     if (request.temporaryReferences !== undefined) {
@@ -5089,9 +5045,9 @@ function renderModelDestructive(
           // If we're in some kind of context we can't reuse the result of this render or
           // previous renders of this element. We only reuse Promises if they're not wrapped
           // by another Server Component.
-          const promiseId = serializeThenable(request, task, value /*:: as any */);
+          const promiseId = serializeThenable(request, task, value as any);
           return enableFlightWeakThenables &&
-            (value /*:: as any */).status === 'pending_weak'
+            (value as any).status === 'pending_weak'
             ? serializeWeakPromiseID(promiseId)
             : serializePromiseID(promiseId);
         } else if (modelRoot === value) {
@@ -5108,9 +5064,9 @@ function renderModelDestructive(
       }
       // We assume that any object with a .then property is a "Thenable" type,
       // or a Promise type. Either of which can be represented by a Promise.
-      const promiseId = serializeThenable(request, task, value /*:: as any */);
+      const promiseId = serializeThenable(request, task, value as any);
       const promiseReference =
-        enableFlightWeakThenables && (value /*:: as any */).status === 'pending_weak'
+        enableFlightWeakThenables && (value as any).status === 'pending_weak'
           ? serializeWeakPromiseID(promiseId)
           : serializePromiseID(promiseId);
       writeToDedupeMap(request, value, promiseId, promiseReference);
@@ -5252,9 +5208,9 @@ function renderModelDestructive(
       const iterator = iteratorFn.call(value);
       if (iterator === value) {
         // Iterator, not Iterable
-        return serializeIterator(request, iterator /*:: as any */);
+        return serializeIterator(request, iterator as any);
       }
-      return renderFragment(request, task, Array.from(iterator /*:: as any */));
+      return renderFragment(request, task, Array.from(iterator as any));
     }
 
     // TODO: Blob is not available in old Node. Remove the typeof check later.
@@ -5264,12 +5220,12 @@ function renderModelDestructive(
     ) {
       return serializeReadableStream(request, task, value);
     }
-    const getAsyncIterator /*: void | (() => $AsyncIterator<any, any, any>) */ = (
-      value /*:: as any */
+    const getAsyncIterator: void | (() => $AsyncIterator<any, any, any>) = (
+      value as any
     )[ASYNC_ITERATOR];
     if (typeof getAsyncIterator === 'function') {
       // We treat AsyncIterables as a Fragment and as such we might need to key them.
-      return renderAsyncFragment(request, task, value /*:: as any */, getAsyncIterator);
+      return renderAsyncFragment(request, task, value as any, getAsyncIterator);
     }
 
     // We put the Date check low b/c most of the time Date's will already have been serialized
@@ -5374,11 +5330,11 @@ function renderModelDestructive(
         request,
         parent,
         parentPropertyName,
-        value /*:: as any */,
+        value as any,
       );
     }
     if (isServerReference(value)) {
-      return serializeServerReference(request, value /*:: as any */);
+      return serializeServerReference(request, value as any);
     }
     if (request.temporaryReferences !== undefined) {
       const tempRef = resolveTemporaryReference(
@@ -5439,7 +5395,7 @@ function renderModelDestructive(
       return serializeByValueID(existingId);
     }
     // $FlowFixMe[incompatible-type] `description` might be undefined
-    const name /*: string */ = value.description;
+    const name: string = value.description;
 
     if (Symbol.for(name) !== value) {
       throw new Error(
@@ -5930,12 +5886,12 @@ function emitImportChunk(
   }
 }
 
-function emitHintChunk /*:: <Code: HintCode> */(
-  request /*: Request */,
-  code /*: Code */,
-  model /*: HintModel<Code> */,
-) /*: void */ {
-  const json /*: string */ = stringify(model);
+function emitHintChunk<Code: HintCode>(
+  request: Request,
+  code: Code,
+  model: HintModel<Code>,
+): void {
+  const json: string = stringify(model);
   const row = ':H' + code + json + '\n';
   request.completedHintChunks.push(stringToChunk(row));
   teeWireRow(request, row);
@@ -6708,14 +6664,14 @@ let debugNoOutline: mixed = null;
 // This is a forked version of renderModel which should never error, never suspend and is limited
 // in the depth it can encode.
 function renderDebugModel(
-  request /*: Request */,
-  counter /*: {objectLimit: number} */,
-  parent /*:
+  request: Request,
+  counter: {objectLimit: number},
+  parent:
     | {+[propertyName: string | number]: ReactClientValue}
-    | ReadonlyArray<ReactClientValue> */,
-  parentPropertyName /*: string */,
-  value /*: ReactClientValue */,
-) /*: ReactJSONValue */ {
+    | $ReadOnlyArray<ReactClientValue>,
+  parentPropertyName: string,
+  value: ReactClientValue,
+): ReactJSONValue {
   if (value === null) {
     return null;
   }
@@ -6741,11 +6697,11 @@ function renderDebugModel(
         request,
         parent,
         parentPropertyName,
-        value /*:: as any */,
+        value as any,
       );
     }
     if (value.$$typeof === CONSTRUCTOR_MARKER) {
-      const constructor /*: Function */ = (value /*:: as any */).constructor;
+      const constructor: Function = (value as any).constructor;
       let ref = request.writtenDebugObjects.get(constructor);
       if (ref === undefined) {
         const id = outlineDebugModel(request, counter, constructor);
@@ -6814,7 +6770,7 @@ function renderDebugModel(
         // $FlowFixMe[method-unbinding]
         if (typeof value.then === 'function') {
           // If this is a Promise we're going to assign it an external ID anyway which can be deduped.
-          const thenable /*: Thenable<any> */ = value /*:: as any */;
+          const thenable: Thenable<any> = value as any;
           return serializeDebugThenable(request, counter, thenable);
         } else {
           const outlinedId = outlineDebugModel(request, counter, value);
@@ -6852,9 +6808,9 @@ function renderDebugModel(
       }
     }
 
-    switch ((value /*:: as any */).$$typeof) {
+    switch ((value as any).$$typeof) {
       case REACT_ELEMENT_TYPE: {
-        const element /*: ReactElement */ = value /*:: as any */;
+        const element: ReactElement = value as any;
 
         if (element._owner != null) {
           outlineComponentInfo(request, element._owner);
@@ -6872,7 +6828,7 @@ function renderDebugModel(
           doNotLimit.add(element._owner);
         }
 
-        let debugStack /*: null | ReactStackTrace */ = null;
+        let debugStack: null | ReactStackTrace = null;
         if (element._debugStack != null) {
           // Outline the debug stack so that it doesn't get cut off.
           debugStack = filterStackTrace(
@@ -6899,7 +6855,7 @@ function renderDebugModel(
         // some assumptions about the structure of the payload even though
         // that's not really part of the contract. In practice, this is really
         // just coming from React.lazy helper or Flight.
-        const lazy /*: LazyComponent<any, any> */ = value /*:: as any */;
+        const lazy: LazyComponent<any, any> = value as any;
         const payload = lazy._payload;
 
         if (payload !== null && typeof payload === 'object') {
@@ -6962,7 +6918,7 @@ function renderDebugModel(
 
     // $FlowFixMe[method-unbinding]
     if (typeof value.then === 'function') {
-      const thenable /*: Thenable<any> */ = value /*:: as any */;
+      const thenable: Thenable<any> = value as any;
       return serializeDebugThenable(request, counter, thenable);
     }
 
@@ -7049,13 +7005,13 @@ function renderDebugModel(
 
     const iteratorFn = getIteratorFn(value);
     if (iteratorFn) {
-      return Array.from(value /*:: as any */);
+      return Array.from(value as any);
     }
 
     const proto = getPrototypeOf(value);
     if (proto !== ObjectPrototype && proto !== null) {
-      const object /*: Object */ = value;
-      const instanceDescription /*: Object */ = Object.create(null);
+      const object: Object = value;
+      const instanceDescription: Object = Object.create(null);
       for (const propName in object) {
         if (hasOwnProperty.call(value, propName) || isGetter(proto, propName)) {
           // We intentionally invoke getters on the prototype to read any enumerable getters.
@@ -7134,7 +7090,7 @@ function renderDebugModel(
         request,
         parent,
         parentPropertyName,
-        value /*:: as any */,
+        value as any,
       );
     }
     if (request.temporaryReferences !== undefined) {
@@ -7157,7 +7113,7 @@ function renderDebugModel(
     }
 
     // $FlowFixMe[method-unbinding]
-    const functionBody /*: string */ = Function.prototype.toString.call(value);
+    const functionBody: string = Function.prototype.toString.call(value);
 
     const name = value.name;
     const serializedValue = serializeEval(
@@ -7184,7 +7140,7 @@ function renderDebugModel(
       return serializeByValueID(existingId);
     }
     // $FlowFixMe[incompatible-type] `description` might be undefined
-    const name /*: string */ = value.description;
+    const name: string = value.description;
     // We use the Symbol.for version if it's not a global symbol. Close enough.
     request.pendingChunks++;
     const symbolId = request.nextChunkId++;
@@ -7200,19 +7156,19 @@ function renderDebugModel(
 }
 
 function serializeDebugModel(
-  request /*: Request */,
-  objectLimit /*: number */,
-  model /*: mixed */,
-) /*: string */ {
+  request: Request,
+  objectLimit: number,
+  model: mixed,
+): string {
   const counter = {objectLimit: objectLimit};
 
   function replacer(
-    /*:: this:
+    this:
       | {+[key: string | number]: ReactClientValue}
-      | ReadonlyArray<ReactClientValue>, */
-    parentPropertyName /*: string */,
-    value /*: ReactClientValue */,
-  ) /*: ReactJSONValue */ {
+      | $ReadOnlyArray<ReactClientValue>,
+    parentPropertyName: string,
+    value: ReactClientValue,
+  ): ReactJSONValue {
     try {
       // By-pass toJSON and use the original value.
       // $FlowFixMe[incompatible-use]
@@ -7236,23 +7192,23 @@ function serializeDebugModel(
   try {
     // $FlowFixMe[incompatible-cast] stringify can return null
     // $FlowFixMe[incompatible-type]
-    return stringify(model, replacer) /*:: as string */;
+    return stringify(model, replacer) as string;
   } catch (x) {
     // $FlowFixMe[incompatible-cast] stringify can return null
     return stringify(
       'Unknown Value: React could not send it from the server.\n' + x.message,
-    ) /*:: as string */;
+    ) as string;
   } finally {
     debugNoOutline = prevNoOutline;
   }
 }
 
 function emitOutlinedDebugModelChunk(
-  request /*: Request */,
-  id /*: number */,
-  counter /*: {objectLimit: number} */,
-  model /*: ReactClientValue */,
-) /*: void */ {
+  request: Request,
+  id: number,
+  counter: {objectLimit: number},
+  model: ReactClientValue,
+): void {
   if (!__DEV__) {
     // These errors should never make it into a build so we don't need to encode them in codes.json
     // eslint-disable-next-line react-internal/prod-error-codes
@@ -7267,12 +7223,12 @@ function emitOutlinedDebugModelChunk(
   }
 
   function replacer(
-    /*:: this:
+    this:
       | {+[key: string | number]: ReactClientValue}
-      | ReadonlyArray<ReactClientValue>, */
-    parentPropertyName /*: string */,
-    value /*: ReactClientValue */,
-  ) /*: ReactJSONValue */ {
+      | $ReadOnlyArray<ReactClientValue>,
+    parentPropertyName: string,
+    value: ReactClientValue,
+  ): ReactJSONValue {
     try {
       // By-pass toJSON and use the original value.
       // $FlowFixMe[incompatible-use]
@@ -7297,15 +7253,15 @@ function emitOutlinedDebugModelChunk(
     // Future references can refer to this object by id.
     request.writtenDebugObjects.set(model, serializeByValueID(id));
   }
-  let json /*: string */;
+  let json: string;
   try {
     // $FlowFixMe[incompatible-type] stringify can return null
-    json = stringify(model, replacer) /*:: as string */;
+    json = stringify(model, replacer) as string;
   } catch (x) {
     // $FlowFixMe[incompatible-type] stringify can return null
     json = stringify(
       'Unknown Value: React could not send it from the server.\n' + x.message,
-    ) /*:: as string */;
+    ) as string;
   } finally {
     debugModelRoot = prevModelRoot;
   }

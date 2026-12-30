@@ -77,6 +77,11 @@ const STRICT_MODE_RESTRICTED_WORDS = new Set(['eval', 'arguments']);
 /**
  * Conservative check for whether an identifer name is reserved or not. We assume that code is
  * written with strict mode.
+ *
+ * @param {string} identifierName
+ * @returns {boolean}
+ * @ensures implies(identifierName === 'class' || identifierName === 'enum' || identifierName === 'eval' || identifierName === 'let', result)
+ * @ensures implies(identifierName === 'await' || identifierName === 'yield' || identifierName === 'async' || identifierName === '', !result)
  */
 export function isReservedWord(identifierName: string): boolean {
   return (

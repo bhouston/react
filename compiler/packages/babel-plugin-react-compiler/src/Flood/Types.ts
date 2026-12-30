@@ -664,6 +664,11 @@ export interface ITypeEnv {
   resolveBinding(bindingIdentifier: t.Identifier): ResolvedType | null;
 }
 
+/**
+ * @param {{start: {line: int, column: int}, end: {line: int, column: int}}} location
+ * @returns {string}
+ * @ensures result.includes(':') && result.includes('-')
+ */
 function serializeLoc(location: t.SourceLocation): string {
   return `${location.start.line}:${location.start.column}-${location.end.line}:${location.end.column}`;
 }

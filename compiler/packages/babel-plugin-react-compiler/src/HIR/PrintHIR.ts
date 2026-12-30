@@ -876,6 +876,12 @@ function printName(name: IdentifierName | null): string {
   return name.value;
 }
 
+/**
+ * @param {{id: int} | null} scope
+ * @returns {string}
+ * @ensures (scope === null) === (result === '')
+ * @ensures implies(scope !== null, result.length >= 3)
+ */
 function printScope(scope: ReactiveScope | null): string {
   return `${scope !== null ? `_@${scope.id}` : ''}`;
 }
@@ -944,6 +950,13 @@ export function printAliases(aliases: DisjointSet<Identifier>): string {
   return items.join('\n');
 }
 
+/**
+ * @param {{kind: string, name: string | null}} instrValue
+ * @param {string} defaultValue
+ * @returns {string | undefined}
+ * @ensures implies(instrValue.kind === 'ObjectMethod', result === defaultValue)
+ * @ensures implies(instrValue.kind === 'FunctionExpression' && instrValue.name === null, result === defaultValue)
+ */
 function getFunctionName(
   instrValue: ObjectMethod | FunctionExpression,
   defaultValue: string,

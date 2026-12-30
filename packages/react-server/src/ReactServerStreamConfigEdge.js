@@ -11,7 +11,7 @@ import hasOwnProperty from 'shared/hasOwnProperty';
 export type Destination = ReadableStreamController;
 
 export type PrecomputedChunk = Uint8Array;
-export opaque type Chunk = Uint8Array;
+/*:: export opaque type Chunk = Uint8Array; */
 export type BinaryChunk = Uint8Array;
 
 const supportsArrayBufferDetached = hasOwnProperty.call(
@@ -230,11 +230,21 @@ export function typedArrayToBinaryChunk(
   return view;
 }
 
-export function byteLengthOfChunk(chunk: Chunk | PrecomputedChunk): number {
+/**
+ * @param {{byteLength: int}} chunk
+ * @returns {int}
+ * @ensures result === chunk.byteLength
+ */
+export function byteLengthOfChunk(chunk /*: Chunk | PrecomputedChunk */) /*: number */ {
   return chunk.byteLength;
 }
 
-export function byteLengthOfBinaryChunk(chunk: BinaryChunk): number {
+/**
+ * @param {{byteLength: int}} chunk
+ * @returns {int}
+ * @ensures result === chunk.byteLength
+ */
+export function byteLengthOfBinaryChunk(chunk /*: BinaryChunk */) /*: number */ {
   return chunk.byteLength;
 }
 

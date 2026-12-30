@@ -20,7 +20,7 @@ interface MightBeFlushable {
 export type Destination = Writable & MightBeFlushable;
 
 export type PrecomputedChunk = Uint8Array;
-export opaque type Chunk = string;
+/*:: export opaque type Chunk = string; */
 export type BinaryChunk = Uint8Array;
 
 const supportsArrayBufferDetached = hasOwnProperty.call(
@@ -223,7 +223,12 @@ export function close(destination: Destination) {
 
 export const textEncoder: TextEncoder = new TextEncoder();
 
-export function stringToChunk(content: string): Chunk {
+/**
+ * @param {string} content
+ * @returns {string}
+ * @ensures result === content
+ */
+export function stringToChunk(content /*: string */) /*: Chunk */ {
   return content;
 }
 
@@ -309,7 +314,12 @@ export function byteLengthOfChunk(chunk: Chunk | PrecomputedChunk): number {
     : chunk.byteLength;
 }
 
-export function byteLengthOfBinaryChunk(chunk: BinaryChunk): number {
+/**
+ * @param {{byteLength: int}} chunk
+ * @returns {int}
+ * @ensures result === chunk.byteLength
+ */
+export function byteLengthOfBinaryChunk(chunk /*: BinaryChunk */) /*: number */ {
   return chunk.byteLength;
 }
 

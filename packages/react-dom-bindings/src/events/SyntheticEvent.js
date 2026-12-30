@@ -14,21 +14,29 @@ import type {Fiber} from 'react-reconciler/src/ReactInternalTypes';
 import assign from 'shared/assign';
 import getEventCharCode from './getEventCharCode';
 
-type EventInterfaceType = {
+/*:: type EventInterfaceType = {
   [propName: string]: 0 | ((event: {[propName: string]: mixed, ...}) => mixed),
-};
+}; */
 
+/**
+ * @returns {boolean}
+ * @ensures result === true
+ */
 function functionThatReturnsTrue() {
   return true;
 }
 
+/**
+ * @returns {boolean}
+ * @ensures result === false
+ */
 function functionThatReturnsFalse() {
   return false;
 }
 
 // This is intentionally a factory so that we have different returned constructors.
 // If we had a single constructor, it would be megamorphic and engines would deopt.
-function createSyntheticEvent(Interface: EventInterfaceType) {
+function createSyntheticEvent(Interface /*: EventInterfaceType */) {
   /**
    * Synthetic events are dispatched by event plugins, typically in response to a
    * top-level event delegation handler.
@@ -44,11 +52,11 @@ function createSyntheticEvent(Interface: EventInterfaceType) {
    */
   // $FlowFixMe[missing-this-annot]
   function SyntheticBaseEvent(
-    reactName: string | null,
-    reactEventType: string,
-    targetInst: Fiber | null,
-    nativeEvent: {[propName: string]: mixed, ...},
-    nativeEventTarget: null | EventTarget,
+    reactName /*: string | null */,
+    reactEventType /*: string */,
+    targetInst /*: Fiber | null */,
+    nativeEvent /*: {[propName: string]: mixed, ...} */,
+    nativeEventTarget /*: null | EventTarget */,
   ) {
     this._reactName = reactName;
     this._targetInst = targetInst;

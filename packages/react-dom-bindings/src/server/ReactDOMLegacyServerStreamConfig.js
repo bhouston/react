@@ -12,9 +12,9 @@ export interface Destination {
   destroy(error: Error): mixed;
 }
 
-export opaque type PrecomputedChunk = string;
-export opaque type Chunk = string;
-export opaque type BinaryChunk = string;
+/*:: export opaque type PrecomputedChunk = string; */
+/*:: export opaque type Chunk = string; */
+/*:: export opaque type BinaryChunk = string; */
 
 export function scheduleWork(callback: () => void) {
   callback();
@@ -52,11 +52,21 @@ export function close(destination: Destination) {
   destination.push(null);
 }
 
-export function stringToChunk(content: string): Chunk {
+/**
+ * @param {string} content
+ * @returns {string}
+ * @ensures result === content
+ */
+export function stringToChunk(content /*: string */) /*: Chunk */ {
   return content;
 }
 
-export function stringToPrecomputedChunk(content: string): PrecomputedChunk {
+/**
+ * @param {string} content
+ * @returns {string}
+ * @ensures result === content
+ */
+export function stringToPrecomputedChunk(content /*: string */) /*: PrecomputedChunk */ {
   return content;
 }
 

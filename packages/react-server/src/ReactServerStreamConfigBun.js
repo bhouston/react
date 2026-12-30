@@ -27,7 +27,7 @@ export type Destination =
   | (Writable & MightBeFlushable);
 
 export type PrecomputedChunk = string;
-export opaque type Chunk = string;
+/*:: export opaque type Chunk = string; */
 export type BinaryChunk = $ArrayBufferView;
 
 export function scheduleWork(callback: () => void) {
@@ -73,11 +73,21 @@ export function close(destination: Destination) {
   destination.end();
 }
 
-export function stringToChunk(content: string): Chunk {
+/**
+ * @param {string} content
+ * @returns {string}
+ * @ensures result === content
+ */
+export function stringToChunk(content /*: string */) /*: Chunk */ {
   return content;
 }
 
-export function stringToPrecomputedChunk(content: string): PrecomputedChunk {
+/**
+ * @param {string} content
+ * @returns {string}
+ * @ensures result === content
+ */
+export function stringToPrecomputedChunk(content /*: string */) /*: PrecomputedChunk */ {
   return content;
 }
 

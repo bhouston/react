@@ -103,7 +103,12 @@ import {scheduleGestureTransitionEvent} from './ReactFiberWorkLoop';
 // might have been affected by any mutations / relayouts below.
 let viewTransitionContextChanged: boolean = false;
 
-function detectMutationOrInsertClones(finishedWork: Fiber): boolean {
+/**
+ * @param {unknown} finishedWork
+ * @returns {boolean}
+ * @ensures result === true
+ */
+function detectMutationOrInsertClones(finishedWork /*: Fiber */) /*: boolean */ {
   return true;
 }
 

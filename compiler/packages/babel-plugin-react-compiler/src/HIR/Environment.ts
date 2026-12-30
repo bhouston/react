@@ -515,6 +515,13 @@ export type PartialEnvironmentConfig = Partial<EnvironmentConfig>;
 
 export type ReactFunctionType = 'Component' | 'Hook' | 'Other';
 
+/**
+ * @param {string} type
+ * @returns {string}
+ * @ensures implies(type === 'Component', result === 'component')
+ * @ensures implies(type === 'Hook', result === 'hook')
+ * @ensures implies(type === 'Other', result === 'function')
+ */
 export function printFunctionType(type: ReactFunctionType): string {
   switch (type) {
     case 'Component': {

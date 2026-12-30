@@ -93,6 +93,12 @@ function pruneMaybeThrowsImpl(fn: HIRFunction): Map<BlockId, BlockId> | null {
   return terminalMapping.size > 0 ? terminalMapping : null;
 }
 
+/**
+ * @param {{value: {kind: string}}} instr
+ * @returns {boolean}
+ * @ensures implies(instr.value.kind === 'Primitive' || instr.value.kind === 'ArrayExpression' || instr.value.kind === 'ObjectExpression', !result)
+ * @ensures implies(instr.value.kind === 'CallExpression' || instr.value.kind === 'PropertyLoad', result)
+ */
 function instructionMayThrow(instr: Instruction): boolean {
   switch (instr.value.kind) {
     case 'Primitive':

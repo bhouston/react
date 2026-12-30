@@ -181,15 +181,15 @@ function resolveFamily(type: any) {
 }
 
 // If we didn't care about IE11, we could use new Map/Set(iterable).
-function cloneMap<K, V>(map: Map<K, V>): Map<K, V> {
-  const clone = new Map<K, V>();
+function cloneMap /*:: <K, V> */(map /*: Map<K, V> */) /*: Map<K, V> */ {
+  const clone = new Map /*:: <K, V> */();
   map.forEach((value, key) => {
     clone.set(key, value);
   });
   return clone;
 }
-function cloneSet<T>(set: Set<T>): Set<T> {
-  const clone = new Set<T>();
+function cloneSet /*:: <T> */(set /*: Set<T> */) /*: Set<T> */ {
+  const clone = new Set /*:: <T> */();
   set.forEach(value => {
     clone.add(value);
   });
@@ -206,7 +206,7 @@ function getProperty(object: any, property: string): any {
   }
 }
 
-export function performReactRefresh(): RefreshUpdate | null {
+export function performReactRefresh() /*: RefreshUpdate | null */ {
   if (!__DEV__) {
     throw new Error(
       'Unexpected call to React Refresh in a production environment.',
@@ -221,8 +221,8 @@ export function performReactRefresh(): RefreshUpdate | null {
 
   isPerformingRefresh = true;
   try {
-    const staleFamilies = new Set<Family>();
-    const updatedFamilies = new Set<Family>();
+    const staleFamilies = new Set /*:: <Family> */();
+    const updatedFamilies = new Set /*:: <Family> */();
 
     const updates = pendingUpdates;
     pendingUpdates = [];
@@ -243,7 +243,7 @@ export function performReactRefresh(): RefreshUpdate | null {
     });
 
     // TODO: rename these fields to something more meaningful.
-    const update: RefreshUpdate = {
+    const update /*: RefreshUpdate */ = {
       updatedFamilies, // Families that will re-render preserving state
       staleFamilies, // Families that will be remounted
     };
@@ -589,7 +589,11 @@ export function injectIntoGlobalHook(globalObject: any): void {
   }
 }
 
-export function hasUnrecoverableErrors(): boolean {
+/**
+ * @returns {boolean}
+ * @ensures result === false
+ */
+export function hasUnrecoverableErrors() /*: boolean */ {
   // TODO: delete this after removing dependency in RN.
   return false;
 }

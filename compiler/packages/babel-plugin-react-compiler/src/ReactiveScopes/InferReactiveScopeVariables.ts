@@ -199,6 +199,12 @@ function mergeLocation(l: SourceLocation, r: SourceLocation): SourceLocation {
 }
 
 // Is the operand mutable at this given instruction
+/**
+ * @param {{id: int}} instr
+ * @param {{identifier: {mutableRange: {start: int, end: int}}}} place
+ * @returns {boolean}
+ * @ensures implies(place.identifier.mutableRange.start >= place.identifier.mutableRange.end, !result)
+ */
 export function isMutable(instr: {id: InstructionId}, place: Place): boolean {
   return inRange(instr, place.identifier.mutableRange);
 }

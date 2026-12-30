@@ -154,6 +154,12 @@ class DerivationCache {
   }
 }
 
+/**
+ * @param {{identifier: {name: {kind: string} | null}}} place
+ * @returns {boolean}
+ * @ensures implies(place.identifier.name === null, !result)
+ * @ensures implies(place.identifier.name !== null, result === (place.identifier.name.kind === 'named'))
+ */
 function isNamedIdentifier(place: Place): place is Place & {
   identifier: {name: NonNullable<Place['identifier']['name']>};
 } {

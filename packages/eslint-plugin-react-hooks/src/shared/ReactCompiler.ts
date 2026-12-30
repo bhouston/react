@@ -155,6 +155,14 @@ function getReactCompilerResult(context: Rule.RuleContext): RunCacheEntry {
   return results;
 }
 
+/**
+ * @param {{flowSuppressions: readonly {line: int, code: string}[]}} program
+ * @param {{start: {line: int}}} nodeLoc
+ * @param {readonly string[]} suppressions
+ * @returns {boolean}
+ * @requires 1 <= nodeLoc.start.line && nodeLoc.start.line <= 1000000000
+ * @ensures implies(program.flowSuppressions.length === 0 || suppressions.length === 0, !result)
+ */
 function hasFlowSuppression(
   program: RunCacheEntry,
   nodeLoc: BabelSourceLocation,

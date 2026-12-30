@@ -4588,14 +4588,21 @@ export function hoistPreambleState(
   }
 }
 
+/**
+ * @param {{preamble: {headChunks: string | null, bodyChunks: string | null}}} renderState
+ * @param {boolean} hasPendingPreambles
+ * @returns {boolean}
+ * @ensures implies(!hasPendingPreambles, result)
+ * @ensures implies(hasPendingPreambles && renderState.preamble.headChunks === null, !result)
+ */
 export function isPreambleReady(
-  renderState: RenderState,
+  renderState /*: RenderState */,
   // This means there are unfinished Suspense boundaries which could contain
   // a preamble. In the case of DOM we constrain valid programs to only having
   // one instance of each singleton so we can determine the preamble is ready
   // as long as we have chunks for each of these tags.
-  hasPendingPreambles: boolean,
-): boolean {
+  hasPendingPreambles /*: boolean */,
+) /*: boolean */ {
   const preamble = renderState.preamble;
   return (
     // There are no remaining boundaries which might contain a preamble so
@@ -7252,10 +7259,18 @@ export function hoistHoistables(
   }
 }
 
+/**
+ * @param {{suspenseyImages: boolean, stylesheets: {size: int}}} hoistableState
+ * @param {boolean} flushingInShell
+ * @returns {boolean}
+ * @ensures implies(hoistableState.suspenseyImages, result)
+ * @ensures implies(flushingInShell, result === hoistableState.suspenseyImages)
+ * @ensures implies(!flushingInShell && hoistableState.stylesheets.size > 0, result)
+ */
 export function hasSuspenseyContent(
-  hoistableState: HoistableState,
-  flushingInShell: boolean,
-): boolean {
+  hoistableState /*: HoistableState */,
+  flushingInShell /*: boolean */,
+) /*: boolean */ {
   if (flushingInShell) {
     // When flushing the shell, stylesheets with precedence are already emitted
     // in the <head> which blocks paint. There's no benefit to outlining for CSS

@@ -1424,6 +1424,11 @@ function createCallExpression(
 
 type Temporaries = Map<DeclarationId, t.Expression | t.JSXText | null>;
 
+/**
+ * @param {int} id
+ * @returns {string}
+ * @ensures result.startsWith('bb') && result.length >= 3
+ */
 function codegenLabel(id: BlockId): string {
   return `bb${id}`;
 }
