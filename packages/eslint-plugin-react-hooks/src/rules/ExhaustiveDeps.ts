@@ -2078,6 +2078,11 @@ function fastFindReferenceWithParent(start: Node, target: Node): Node | null {
   return null;
 }
 
+/**
+ * @param {readonly string[]} arr
+ * @returns {string}
+ * @ensures implies(arr.length === 0, result === '')
+ */
 function joinEnglish(arr: Array<string>): string {
   let s = '';
   /**
@@ -2133,6 +2138,11 @@ function isUseEffectEventIdentifier(node: Node): boolean {
   return node.type === 'Identifier' && node.name === 'useEffectEvent';
 }
 
+/**
+ * @param {string} reactiveHookName
+ * @returns {string}
+ * @ensures result.startsWith('React Hook ' + reactiveHookName + ' ')
+ */
 function getUnknownDependenciesMessage(reactiveHookName: string): string {
   return (
     `React Hook ${reactiveHookName} received a function whose dependencies ` +
