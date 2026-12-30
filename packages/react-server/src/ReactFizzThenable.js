@@ -21,7 +21,7 @@ import type {ComponentStackNode} from './ReactFizzComponentStack';
 import noop from 'shared/noop';
 import {currentTaskInDEV} from './ReactFizzCurrentTask';
 
-export opaque type ThenableState = Array<Thenable<any>>;
+/*:: export opaque type ThenableState = Array<Thenable<any>>; */
 
 // An error that is thrown (e.g. by `use`) to trigger Suspense. If we
 // detect this is caught by userspace, we'll log a warning in development.
@@ -151,16 +151,23 @@ export function trackUsedThenable<T>(
   }
 }
 
-export function readPreviousThenable<T>(
-  thenableState: ThenableState,
-  index: number,
-): void | T {
+/**
+ * @param {Array<{value: string}>} thenableState
+ * @param {number} index
+ * @returns {string | undefined}
+ * @requires Number.isSafeInteger(index) && index >= 0
+ * @ensures index < thenableState.length ? result === thenableState[index].value : result === undefined
+ */
+export function readPreviousThenable /*:: <T> */(
+  thenableState /*: ThenableState */,
+  index /*: number */,
+) /*: void | T */ {
   const previous = thenableState[index];
   if (previous === undefined) {
     return undefined;
   } else {
     // We assume this has been resolved already.
-    return (previous as any).value;
+    return (previous /*:: as any */).value;
   }
 }
 

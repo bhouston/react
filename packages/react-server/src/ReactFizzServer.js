@@ -2616,7 +2616,12 @@ function renderHostElement(
   }
 }
 
-function shouldConstruct(Component: any) {
+/**
+ * @param {{prototype: {isReactComponent: boolean} | null}} Component
+ * @returns {boolean | null}
+ * @ensures (result === true) === (Component.prototype !== null && Component.prototype.isReactComponent)
+ */
+function shouldConstruct(Component /*: any */) {
   return Component.prototype && Component.prototype.isReactComponent;
 }
 

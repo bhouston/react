@@ -758,18 +758,11 @@ type NestedArrayContext = {
   fork: boolean,
 };
 
-/**
- * @param {{count: number, fork: boolean}} arrayContext
- * @param {number} slots
- * @param {{_arraySizeLimit: number}} response
- * @returns {void}
- * @ensures implies(arrayContext.fork, arrayContext.count <= response._arraySizeLimit)
- */
 function bumpArrayCount(
-  arrayContext /*: NestedArrayContext */,
-  slots /*: number */,
-  response /*: Response */,
-) /*: void */ {
+  arrayContext: NestedArrayContext,
+  slots: number,
+  response: Response,
+): void {
   const newCount = (arrayContext.count += slots);
   if (newCount > response._arraySizeLimit && arrayContext.fork) {
     throw new Error(
@@ -1249,13 +1242,7 @@ function getOutlinedModel<T>(
   }
 }
 
-/**
- * @param {{_serverReferenceObjects: ReadonlySet<string> | null}} response
- * @param {string} value
- * @returns {boolean}
- * @ensures !result
- */
-function isServerReferenceObject(response /*: Response */, value /*: mixed */) /*: boolean */ {
+function isServerReferenceObject(response: Response, value: mixed): boolean {
   // A Server Reference to an object is opaque: the client may only pass it
   // back to the server, never have its contents read out. The consuming
   // decoders below (Map, Set, iterator) read their initializer array directly,
@@ -1314,20 +1301,12 @@ function extractIterator(response: Response, model: Array<any>): Iterator<any> {
   return iterator;
 }
 
-/**
- * @param {{id: number}} response
- * @param {string} model
- * @param {{id: number}} parentObject
- * @param {string} key
- * @returns {string | null}
- * @ensures result === model
- */
 function createModel(
-  response /*: Response */,
-  model /*: any */,
-  parentObject /*: Object */,
-  key /*: string */,
-) /*: any */ {
+  response: Response,
+  model: any,
+  parentObject: Object,
+  key: string,
+): any {
   if (key === 'then' && typeof model === 'function') {
     // This should never happen because we always serialize objects with then-functions
     // as "thenable" which reduces to ReactPromise with no other fields.
@@ -2089,12 +2068,21 @@ export function resolveFile(response: Response, key: string, file: File): void {
   mime: string,
 }; */
 
+/**
+ * @param {{_prefix: string}} response
+ * @param {string} key
+ * @param {string} filename
+ * @param {string} mime
+ * @returns {{chunks: Array<string>, filename: string, mime: string}}
+ * @ensures result.chunks.length === 0
+ * @ensures result.filename === filename && result.mime === mime
+ */
 export function resolveFileInfo(
-  response: Response,
-  key: string,
-  filename: string,
-  mime: string,
-): FileHandle {
+  response /*: Response */,
+  key /*: string */,
+  filename /*: string */,
+  mime /*: string */,
+) /*: FileHandle */ {
   return {
     chunks: [],
     filename,

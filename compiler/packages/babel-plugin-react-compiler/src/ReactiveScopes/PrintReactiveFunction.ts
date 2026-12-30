@@ -409,13 +409,7 @@ function writeTerminal(writer: Writer, terminal: ReactiveTerminal): void {
 
 export class Writer {
   #out: Array<string> = [];
-  /**
-   * @type {string}
-   */
   #line: string;
-  /**
-   * @type {number}
-   */
   #depth: number;
 
   constructor({depth}: {depth: number} = {depth: 0}) {
@@ -431,12 +425,6 @@ export class Writer {
     return this.#out.join('\n');
   }
 
-  /**
-   * @param {string} s
-   * @returns {void}
-   * @requires Number.isInteger(this.#depth) && this.#depth >= 0 && this.#depth <= 100
-   * @ensures this.#line.endsWith(s)
-   */
   append(s: string): void {
     this.write(s);
   }
@@ -449,12 +437,6 @@ export class Writer {
     this.#line = '';
   }
 
-  /**
-   * @param {string} s
-   * @returns {void}
-   * @requires Number.isInteger(this.#depth) && this.#depth >= 0 && this.#depth <= 100
-   * @ensures this.#line.endsWith(s)
-   */
   write(s: string): void {
     if (this.#line === '' && this.#depth > 0) {
       // indent before writing

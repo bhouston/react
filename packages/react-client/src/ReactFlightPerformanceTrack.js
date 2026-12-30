@@ -40,12 +40,22 @@ type ReactPerformanceMetadata = {
   environment: string | void,
 };
 
+/**
+ * @param {string} requestId
+ * @param {string} kind
+ * @param {string} outcome
+ * @param {string} environment
+ * @returns {{version: number, requestId: string, kind: string, outcome: string, environment: string}}
+ * @ensures result.version === 1
+ * @ensures result.requestId === requestId && result.kind === kind
+ * @ensures result.outcome === outcome && result.environment === environment
+ */
 function createReactMetadata(
-  requestId: string | void,
-  kind: ReactPerformanceMetadata['kind'],
-  outcome: ReactPerformanceMetadata['outcome'],
-  environment: string | void,
-): ReactPerformanceMetadata {
+  requestId /*: string | void */,
+  kind /*: ReactPerformanceMetadata['kind'] */,
+  outcome /*: ReactPerformanceMetadata['outcome'] */,
+  environment /*: string | void */,
+) /*: ReactPerformanceMetadata */ {
   return {version: 1, requestId, kind, outcome, environment};
 }
 

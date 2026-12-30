@@ -297,7 +297,12 @@ const createFiber = enableObjectFiber
   ? createFiberImplObject
   : createFiberImplClass;
 
-function shouldConstruct(Component: Function) {
+/**
+ * @param {{prototype: {isReactComponent: boolean} | null}} Component
+ * @returns {boolean}
+ * @ensures result === (Component.prototype !== null && Component.prototype.isReactComponent)
+ */
+function shouldConstruct(Component /*: Function */) {
   const prototype = Component.prototype;
   return !!(prototype && prototype.isReactComponent);
 }

@@ -1316,6 +1316,9 @@ function applyEffect(
 
 class InferenceState {
   env: Environment;
+  /**
+   * @type {boolean}
+   */
   #isFunctionExpression: boolean;
 
   // The kind of each value, based on its allocation site
@@ -1346,6 +1349,10 @@ class InferenceState {
     return new InferenceState(env, isFunctionExpression, new Map(), new Map());
   }
 
+  /**
+   * @returns {boolean}
+   * @ensures result === this.#isFunctionExpression
+   */
   get isFunctionExpression(): boolean {
     return this.#isFunctionExpression;
   }

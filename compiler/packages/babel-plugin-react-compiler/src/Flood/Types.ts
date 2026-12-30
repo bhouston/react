@@ -174,11 +174,6 @@ export type NominalId = number & {
   [opaqueNominalId]: 'NominalId';
 };
 
-/**
- * @param {number} id
- * @returns {number}
- * @ensures Object.is(result, id)
- */
 export function makeNominalId(id: number): NominalId {
   return id as NominalId;
 }
@@ -669,11 +664,6 @@ export interface ITypeEnv {
   resolveBinding(bindingIdentifier: t.Identifier): ResolvedType | null;
 }
 
-/**
- * @param {{start: {line: int, column: int}, end: {line: int, column: int}}} location
- * @returns {string}
- * @ensures result.includes(':') && result.includes('-')
- */
 function serializeLoc(location: t.SourceLocation): string {
   return `${location.start.line}:${location.start.column}-${location.end.line}:${location.end.column}`;
 }
@@ -704,9 +694,6 @@ let lastFlowResult: any = null;
 
 export class FlowTypeEnv implements ITypeEnv {
   moduleEnv: Map<string, ResolvedType> = new Map();
-  /**
-   * @type {number}
-   */
   #nextNominalId: number = 0;
   #nextTypeParameterId: number = 0;
 
@@ -776,12 +763,6 @@ export class FlowTypeEnv implements ITypeEnv {
     return flowType ?? null;
   }
 
-  /**
-   * @returns {number}
-   * @requires Number.isInteger(this.#nextNominalId) && this.#nextNominalId >= 0 && this.#nextNominalId < 1000000
-   * @ensures result === old(this.#nextNominalId)
-   * @ensures this.#nextNominalId === result + 1
-   */
   nextNominalId(): NominalId {
     const id = this.#nextNominalId;
     this.#nextNominalId = id + 1;

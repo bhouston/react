@@ -64,14 +64,7 @@ function escapeHtml(string: string) {
   return escapeHtmlFrom(str, match.index);
 }
 
-/**
- * @param {int} charCode
- * @returns {string}
- * @ensures (result === '') === (charCode !== 34 && charCode !== 38 && charCode !== 39 && charCode !== 60 && charCode !== 62)
- * @ensures implies(result !== '', result.startsWith('&') && result.endsWith(';'))
- * @ensures noTag: !result.includes('<')
- */
-function getHtmlEscape(charCode /*: number */) /*: string */ {
+function getHtmlEscape(charCode: number): string {
   switch (charCode) {
     case 34: // "
       return '&quot;';
@@ -88,14 +81,7 @@ function getHtmlEscape(charCode /*: number */) /*: string */ {
   }
 }
 
-/**
- * @param {string} str
- * @param {int} start
- * @returns {string}
- * @requires 0 <= start && start <= str.length
- * @ensures neverShorter: result.length >= str.length
- */
-function escapeHtmlFrom(str /*: string */, start /*: number */) /*: string */ {
+function escapeHtmlFrom(str: string, start: number): string {
   let html = '';
   let lastIndex = 0;
 

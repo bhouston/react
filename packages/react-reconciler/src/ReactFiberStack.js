@@ -21,7 +21,12 @@ if (__DEV__) {
 
 let index = -1;
 
-function createCursor<T>(defaultValue: T): StackCursor<T> {
+/**
+ * @param {string} defaultValue
+ * @returns {{current: string}}
+ * @ensures result.current === defaultValue
+ */
+function createCursor /*:: <T> */(defaultValue /*: T */) /*: StackCursor<T> */ {
   return {
     current: defaultValue,
   };

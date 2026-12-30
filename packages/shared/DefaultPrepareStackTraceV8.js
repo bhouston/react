@@ -16,6 +16,11 @@ function prepareStackTrace(
   const name = error.name || 'Error';
   const message = error.message || '';
   let stack = name + ': ' + message;
+  /**
+   * @invariant 0 <= i && i <= structuredStackTrace.length
+   * @invariant stack.startsWith(name + ': ' + message)
+   * @invariant implies(i === 0, stack === name + ': ' + message)
+   */
   for (let i = 0; i < structuredStackTrace.length; i++) {
     stack += '\n    at ' + structuredStackTrace[i].toString();
   }

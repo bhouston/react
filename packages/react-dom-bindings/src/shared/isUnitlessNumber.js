@@ -83,13 +83,6 @@ const unitlessNumbers = new Set([
   'WebkitFlexShrink',
   'WebkitLineClamp',
 ]);
-/**
- * @param {string} name
- * @returns {boolean}
- * @requires name !== 'WebkitBoxFlexGroup'
- * @ensures implies(name === 'opacity' || name === 'zIndex' || name === 'MozBoxFlexGroup' || name === 'WebkitBoxFlex', result)
- * @ensures implies(name === 'width' || name === 'marginTop', !result)
- */
-export default function isUnitlessNumber(name /*: string */) /*: boolean */ {
+export default function isUnitlessNumber(name: string): boolean {
   return unitlessNumbers.has(name);
 }

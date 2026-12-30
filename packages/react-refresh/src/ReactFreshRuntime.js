@@ -138,7 +138,12 @@ function haveEqualSignatures(prevType: any, nextType: any) {
   return true;
 }
 
-function isReactClass(type: any) {
+/**
+ * @param {{prototype: {isReactComponent: boolean} | null}} type
+ * @returns {boolean | null}
+ * @ensures (result === true) === (type.prototype !== null && type.prototype.isReactComponent)
+ */
+function isReactClass(type /*: any */) {
   return type.prototype && type.prototype.isReactComponent;
 }
 
