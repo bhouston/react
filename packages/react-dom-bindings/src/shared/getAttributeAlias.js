@@ -92,6 +92,13 @@ const aliases = new Map([
   ['xHeight', 'x-height'],
 ]);
 
-export default function getAttributeAlias(name: string): string {
+/**
+ * @param {string} name
+ * @returns {string}
+ * @ensures implies(name === 'htmlFor', result === 'for')
+ * @ensures implies(name === 'crossOrigin', result === 'crossorigin')
+ * @ensures implies(name === 'div', result === 'div')
+ */
+export default function getAttributeAlias(name /*: string */) /*: string */ {
   return aliases.get(name) || name;
 }

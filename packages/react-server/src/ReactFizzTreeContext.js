@@ -60,10 +60,10 @@
 // log2(32) = 5 bits. That means we can lop bits off the end 5 at a time without
 // affecting the final result.
 
-export type TreeContext = {
+/*:: export type TreeContext = {
   +id: number,
   +overflow: string,
-};
+}; */
 
 export const emptyTreeContext = {
   id: 1,
@@ -147,11 +147,25 @@ export function pushTreeContext(
   }
 }
 
-function getBitLength(number: number): number {
+/**
+ * @param {int} number
+ * @returns {int}
+ * @requires number >= 0 && number <= 4294967295
+ * @ensures 0 <= result && result <= 32
+ * @ensures implies(number === 0, result === 0) && implies(number === 1, result === 1)
+ * @ensures implies(number > 0 && number <= 1073741823, 1 <= result && result <= 30 && (1 << (result - 1)) <= number && number < 2 * (1 << (result - 1)))
+ */
+function getBitLength(number /*: number */) /*: number */ {
   return 32 - Math.clz32(number);
 }
 
-function getLeadingBit(id: number) {
+/**
+ * @param {int} id
+ * @returns {int}
+ * @requires id > 0 && id <= 1073741823
+ * @ensures leading: result <= id && id < 2 * result
+ */
+function getLeadingBit(id /*: number */) {
   return 1 << (getBitLength(id) - 1);
 }
 
