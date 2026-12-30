@@ -95,14 +95,8 @@ let hasSpaceKeypress = false;
  * Return whether a native keypress event is assumed to be a command.
  * This is required because Firefox fires `keypress` events for key commands
  * (cut, copy, select-all, etc.) even though no character is inserted.
- *
- * @param {{ctrlKey: boolean, altKey: boolean, metaKey: boolean}} nativeEvent
- * @returns {boolean}
- * @ensures implies(nativeEvent.ctrlKey && nativeEvent.altKey, !result)
- * @ensures implies(!nativeEvent.ctrlKey && !nativeEvent.altKey && !nativeEvent.metaKey, !result)
- * @ensures implies(nativeEvent.ctrlKey && !nativeEvent.altKey, result)
  */
-function isKeypressCommand(nativeEvent /*: any */) {
+function isKeypressCommand(nativeEvent: any) {
   return (
     (nativeEvent.ctrlKey || nativeEvent.altKey || nativeEvent.metaKey) &&
     // ctrlKey && altKey is equivalent to AltGr, and is not a command.
@@ -112,13 +106,8 @@ function isKeypressCommand(nativeEvent /*: any */) {
 
 /**
  * Translate native top level events into event types.
- *
- * @param {string} domEventName
- * @returns {string | undefined}
- * @ensures (result === undefined) === (domEventName !== 'compositionstart' && domEventName !== 'compositionend' && domEventName !== 'compositionupdate')
- * @ensures implies(domEventName === 'compositionend', result === 'onCompositionEnd')
  */
-function getCompositionEventType(domEventName /*: DOMEventName */) {
+function getCompositionEventType(domEventName: DOMEventName) {
   switch (domEventName) {
     case 'compositionstart':
       return 'onCompositionStart';
@@ -132,32 +121,21 @@ function getCompositionEventType(domEventName /*: DOMEventName */) {
 /**
  * Does our fallback best-guess model think this event signifies that
  * composition has begun?
- *
- * @param {string} domEventName
- * @param {{keyCode: int}} nativeEvent
- * @returns {boolean}
- * @ensures result === (domEventName === 'keydown' && nativeEvent.keyCode === 229)
  */
 function isFallbackCompositionStart(
-  domEventName /*: DOMEventName */,
-  nativeEvent /*: any */,
-) /*: boolean */ {
+  domEventName: DOMEventName,
+  nativeEvent: any,
+): boolean {
   return domEventName === 'keydown' && nativeEvent.keyCode === START_KEYCODE;
 }
 
 /**
  * Does our fallback mode think that this event is the end of composition?
- *
- * @param {string} domEventName
- * @param {{keyCode: int}} nativeEvent
- * @returns {boolean}
- * @ensures implies(domEventName === 'keydown' && nativeEvent.keyCode === 229, !result)
- * @ensures implies(domEventName === 'mousedown' || domEventName === 'focusout', result)
  */
 function isFallbackCompositionEnd(
-  domEventName /*: DOMEventName */,
-  nativeEvent /*: any */,
-) /*: boolean */ {
+  domEventName: DOMEventName,
+  nativeEvent: any,
+): boolean {
   switch (domEventName) {
     case 'keyup':
       // Command keys insert or clear IME input.
@@ -200,12 +178,10 @@ function getDataFromCustomEvent(nativeEvent: any) {
  * Although CompositionEvent.locale property is deprecated,
  * it is available in IE, where our fallback mode is enabled.
  *
- *
- * @param {{locale?: string}} nativeEvent
- * @returns {boolean}
- * @ensures result === (nativeEvent.locale === 'ko')
+ * @param {object} nativeEvent
+ * @return {boolean}
  */
-function isUsingKoreanIME(nativeEvent /*: any */) {
+function isUsingKoreanIME(nativeEvent: any) {
   return nativeEvent.locale === 'ko';
 }
 

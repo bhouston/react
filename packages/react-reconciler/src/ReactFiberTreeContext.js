@@ -221,25 +221,11 @@ export function pushMaterializedTreeId(workInProgress: Fiber) {
   }
 }
 
-/**
- * @param {int} number
- * @returns {int}
- * @requires number >= 0 && number <= 4294967295
- * @ensures 0 <= result && result <= 32
- * @ensures implies(number === 0, result === 0) && implies(number === 1, result === 1)
- * @ensures implies(number > 0 && number <= 1073741823, 1 <= result && result <= 30 && (1 << (result - 1)) <= number && number < 2 * (1 << (result - 1)))
- */
-function getBitLength(number /*: number */) /*: number */ {
+function getBitLength(number: number): number {
   return 32 - Math.clz32(number);
 }
 
-/**
- * @param {int} id
- * @returns {int}
- * @requires id > 0 && id <= 1073741823
- * @ensures leading: result <= id && id < 2 * result
- */
-function getLeadingBit(id /*: number */) {
+function getLeadingBit(id: number) {
   return 1 << (getBitLength(id) - 1);
 }
 

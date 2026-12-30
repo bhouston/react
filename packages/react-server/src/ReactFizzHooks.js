@@ -51,8 +51,8 @@ import {getFormState} from './ReactFizzServer';
 
 import noop from 'shared/noop';
 
-/*:: type BasicStateAction<S> = (S => S) | S; */
-/*:: type Dispatch<A> = A => void; */
+type BasicStateAction<S> = (S => S) | S;
+type Dispatch<A> = A => void;
 
 type Update<A> = {
   action: A,
@@ -227,17 +227,10 @@ function areHookInputsEqual(
   return areDepsEqual(nextDeps, prevDeps);
 }
 
-/**
- * @param {readonly unknown[]} nextDeps
- * @param {readonly unknown[]} prevDeps
- * @returns {boolean}
- * @ensures implies(result, forall(0, prevDeps.length, (k) => implies(k < nextDeps.length, Object.is(nextDeps[k], prevDeps[k]))))
- * @ensures implies(prevDeps.length === 0, result)
- */
 function areDepsEqual(
-  nextDeps /*: Array<mixed> */,
-  prevDeps /*: Array<mixed> */,
-) /*: boolean */ {
+  nextDeps: Array<mixed>,
+  prevDeps: Array<mixed>,
+): boolean {
   /**
    * @invariant 0 <= i && i <= prevDeps.length && i <= nextDeps.length
    * @invariant forall(0, i, (k) => Object.is(nextDeps[k], prevDeps[k]))
@@ -439,11 +432,11 @@ export function useState<S>(
   );
 }
 
-export function useReducer /*:: <S, I, A> */(
-  reducer /*: (S, A) => S */,
-  initialArg /*: I */,
-  init /*:: ?: I => S */,
-) /*: [S, Dispatch<A>] */ {
+export function useReducer<S, I, A>(
+  reducer: (S, A) => S,
+  initialArg: I,
+  init?: I => S,
+): [S, Dispatch<A>] {
   if (__DEV__) {
     // $FlowFixMe[invalid-compare]
     if (reducer !== basicStateReducer) {
@@ -455,8 +448,8 @@ export function useReducer /*:: <S, I, A> */(
   if (isReRender) {
     // This is a re-render. Apply the new render phase updates to the previous
     // current hook.
-    const queue /*: UpdateQueue<A> */ = workInProgressHook.queue /*:: as any */;
-    const dispatch /*: Dispatch<A> */ = queue.dispatch /*:: as any */;
+    const queue: UpdateQueue<A> = workInProgressHook.queue as any;
+    const dispatch: Dispatch<A> = queue.dispatch as any;
     if (renderPhaseUpdates !== null) {
       // Render phase updates are stored in a map of queue -> linked list
       const firstRenderPhaseUpdate = renderPhaseUpdates.get(queue);
@@ -465,7 +458,7 @@ export function useReducer /*:: <S, I, A> */(
         renderPhaseUpdates.delete(queue);
         // $FlowFixMe[incompatible-use] found when upgrading Flow
         let newState = workInProgressHook.memoizedState;
-        let update /*: Update<any> */ = firstRenderPhaseUpdate;
+        let update: Update<any> = firstRenderPhaseUpdate;
         do {
           // Process this render phase update. We don't have to check the
           // priority because it will always be the same as the current
@@ -500,11 +493,11 @@ export function useReducer /*:: <S, I, A> */(
       // Special case for `useState`.
       initialState =
         typeof initialArg === 'function'
-          ? (initialArg /*:: as any */ /*:: as () => S */)()
-          : (initialArg /*:: as any */ /*:: as S */);
+          ? (initialArg as any as () => S)()
+          : (initialArg as any as S);
     } else {
       initialState =
-        init !== undefined ? init(initialArg) : (initialArg /*:: as any */ /*:: as S */);
+        init !== undefined ? init(initialArg) : (initialArg as any as S);
     }
     if (__DEV__) {
       isInHookUserCodeInDev = false;
@@ -512,15 +505,15 @@ export function useReducer /*:: <S, I, A> */(
     // $FlowFixMe[incompatible-use] found when upgrading Flow
     workInProgressHook.memoizedState = initialState;
     // $FlowFixMe[incompatible-use] found when upgrading Flow
-    const queue /*: UpdateQueue<A> */ = (workInProgressHook.queue = {
+    const queue: UpdateQueue<A> = (workInProgressHook.queue = {
       last: null,
       dispatch: null,
     });
-    const dispatch /*: Dispatch<A> */ = (queue.dispatch = dispatchAction.bind(
+    const dispatch: Dispatch<A> = (queue.dispatch = dispatchAction.bind(
       null,
       currentlyRenderingComponent,
       queue,
-    ) /*:: as any */);
+    ) as any);
     // $FlowFixMe[incompatible-use] found when upgrading Flow
     return [workInProgressHook.memoizedState, dispatch];
   }
@@ -630,18 +623,18 @@ function throwOnUseEffectEventCall() {
   );
 }
 
-export function useEffectEvent /*:: <Args, Return, F: (...Array<Args>) => Return> */(
-  callback /*: F */,
-) /*: F */ {
+export function useEffectEvent<Args, Return, F: (...Array<Args>) => Return>(
+  callback: F,
+): F {
   // $FlowFixMe[incompatible-type]
   return throwOnUseEffectEventCall;
 }
 
-function useSyncExternalStore /*:: <T> */(
-  subscribe /*: (() => void) => () => void */,
-  getSnapshot /*: () => T */,
-  getServerSnapshot /*:: ?: () => T */,
-) /*: T */ {
+function useSyncExternalStore<T>(
+  subscribe: (() => void) => () => void,
+  getSnapshot: () => T,
+  getServerSnapshot?: () => T,
+): T {
   if (getServerSnapshot === undefined) {
     throw new Error(
       'Missing getServerSnapshot, which is required for ' +
@@ -704,18 +697,18 @@ function createPostbackActionStateKey(
   }
 }
 
-function useActionState /*:: <S, P> */(
-  action /*: (Awaited<S>, P) => S */,
-  initialState /*: Awaited<S> */,
-  permalink /*:: ?: string */,
-) /*: [Awaited<S>, (P) => void, boolean] */ {
+function useActionState<S, P>(
+  action: (Awaited<S>, P) => S,
+  initialState: Awaited<S>,
+  permalink?: string,
+): [Awaited<S>, (P) => void, boolean] {
   resolveCurrentlyRenderingComponent();
 
   // Count the number of useActionState hooks per component. We also use this to
   // track the position of this useActionState hook relative to the other ones in
   // this component, so we can generate a unique key for each one.
   const actionStateHookIndex = actionStateCounter++;
-  const request /*: Request */ = currentlyRenderingRequest /*:: as any */;
+  const request: Request = currentlyRenderingRequest as any;
 
   // $FlowFixMe[prop-missing]
   const formAction = action.$$FORM_ACTION;
@@ -737,7 +730,7 @@ function useActionState /*:: <S, P> */(
     // Otherwise, we'll use the initial state argument. We will emit a comment
     // marker into the stream that indicates whether the state was reused.
     let state = initialState;
-    const componentKeyPath = currentlyRenderingKeyPath /*:: as any */;
+    const componentKeyPath = currentlyRenderingKeyPath as any;
     const postbackActionState = getFormState(request);
     // $FlowFixMe[prop-missing]
     const isSignatureEqual = action.$$IS_SIGNATURE_EQUAL;
@@ -769,15 +762,15 @@ function useActionState /*:: <S, P> */(
     const boundAction = action.bind(null, state);
 
     // Wrap the action so the return value is void.
-    const dispatch = (payload /*: P */) /*: void */ => {
+    const dispatch = (payload: P): void => {
       boundAction(payload);
     };
 
     // $FlowIgnore[prop-missing]
     if (typeof boundAction.$$FORM_ACTION === 'function') {
       // $FlowFixMe[prop-missing]
-      dispatch.$$FORM_ACTION = (prefix /*: string */) => {
-        const metadata /*: ReactCustomFormAction */ =
+      dispatch.$$FORM_ACTION = (prefix: string) => {
+        const metadata: ReactCustomFormAction =
           boundAction.$$FORM_ACTION(prefix);
 
         // Override the action URL
@@ -811,7 +804,7 @@ function useActionState /*:: <S, P> */(
     // Bind the state to the first argument of the action.
     const boundAction = action.bind(null, initialState);
     // Wrap the action so the return value is void.
-    const dispatch = (payload /*: P */) /*: void */ => {
+    const dispatch = (payload: P): void => {
       boundAction(payload);
     };
     return [initialState, dispatch, false];

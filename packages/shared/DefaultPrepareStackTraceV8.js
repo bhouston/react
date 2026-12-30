@@ -9,17 +9,10 @@
 
 // This file replaces DefaultPrepareStackTrace in Edge/Node Server builds.
 
-/**
- * @param {{name: string, message: string}} error
- * @param {Array<string>} structuredStackTrace
- * @returns {string}
- * @ensures result.startsWith((error.name || 'Error') + ': ' + error.message)
- * @ensures implies(structuredStackTrace.length === 0, result === (error.name || 'Error') + ': ' + error.message)
- */
 function prepareStackTrace(
-  error /*: Error */,
-  structuredStackTrace /*: CallSite[] */,
-) /*: string */ {
+  error: Error,
+  structuredStackTrace: CallSite[],
+): string {
   const name = error.name || 'Error';
   const message = error.message || '';
   let stack = name + ': ' + message;

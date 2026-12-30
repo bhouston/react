@@ -315,9 +315,14 @@ export function isSimpleFunctionComponent(type: any): boolean {
   );
 }
 
+/**
+ * @param {{prototype: {isReactComponent: boolean} | null}} type
+ * @returns {boolean}
+ * @ensures result === (type.prototype !== null && type.prototype.isReactComponent)
+ */
 export function isFunctionClassComponent(
-  type: (...args: Array<any>) => mixed,
-): boolean {
+  type /*: (...args: Array<any>) => mixed */,
+) /*: boolean */ {
   return shouldConstruct(type);
 }
 

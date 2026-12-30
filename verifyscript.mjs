@@ -113,9 +113,14 @@ const stripped = copied.map(file => {
   writeFileSync(output, stripTypeScriptTypes(readFileSync(file, 'utf8')));
   return output;
 });
-const {status} = spawnSync(
-  'npx',
-  ['--yes', 'verifyscript@0.0.22', 'check', '--isolated', ...process.argv.slice(2), ...stripped, ...javascript],
-  {stdio: 'inherit'}
-);
-process.exitCode = status ?? 1;
+// The copies are checked alone. A check of a class that writes its fields reads all loaded files, and the
+// JavaScript files import files with Flow syntax.
+process.exitCode = 0;
+for (const files of [javascript, stripped]) {
+  const {status} = spawnSync(
+    'npx',
+    ['--yes', 'verifyscript@0.0.22', 'check', '--isolated', ...process.argv.slice(2), ...files],
+    {stdio: 'inherit'}
+  );
+  process.exitCode ||= status ?? 1;
+}
