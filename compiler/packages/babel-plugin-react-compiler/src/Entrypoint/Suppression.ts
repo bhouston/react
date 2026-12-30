@@ -70,6 +70,18 @@ export function filterSuppressionsThatAffectFunction(
   return suppressionsInScope;
 }
 
+/**
+ * @param {int} disableStart
+ * @param {int | null} enableEnd
+ * @param {int} fnStart
+ * @param {int} fnEnd
+ * @returns {boolean}
+ * @requires fnStart < fnEnd
+ * @requires disableStart < fnEnd
+ * @ensures implies(enableEnd === null && disableStart < fnStart, result)
+ * @ensures implies(enableEnd === null && disableStart > fnStart, result)
+ * @ensures implies(enableEnd !== null && disableStart < fnStart && enableEnd <= fnStart, !result)
+ */
 function suppressionAffectsFunction(
   disableStart: number,
   // If there is no matching enable, the rest of the file has potential violations
