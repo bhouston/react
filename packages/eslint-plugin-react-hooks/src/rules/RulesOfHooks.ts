@@ -25,6 +25,11 @@ import {getAdditionalEffectHooksFromSettings} from '../shared/Utils';
 /**
  * Catch all identifiers that begin with "use" followed by an uppercase Latin
  * character to exclude identifiers like "user".
+ *
+ * @param {string} s
+ * @returns {boolean}
+ * @ensures implies(result, s.startsWith('use'))
+ * @ensures implies(s === 'useState' || s === 'use', result) && implies(s === 'user', !result)
  */
 function isHookName(s: string): boolean {
   return s === 'use' || /^use[A-Z0-9]/.test(s);
@@ -926,6 +931,11 @@ function getFunctionName(node: Node) {
 
 /**
  * Convenience function for peeking the last item in a stack.
+ *
+ * @param {readonly string[]} array
+ * @returns {string}
+ * @requires array.length > 0
+ * @ensures result === array[array.length - 1]
  */
 function last<T>(array: Array<T>): T {
   return array[array.length - 1] as T;

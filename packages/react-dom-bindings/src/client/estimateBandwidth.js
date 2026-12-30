@@ -5,9 +5,13 @@
  * LICENSE file in the root directory of this source tree.
  *
  * @flow
+ *
+ * @param {string} initiatorType
+ * @returns {boolean}
+ * @ensures implies(initiatorType === 'img' || initiatorType === 'css' || initiatorType === 'script', result)
+ * @ensures implies(initiatorType === 'fetch' || initiatorType === 'xmlhttprequest', !result)
  */
-
-function isLikelyStaticResource(initiatorType: string) {
+function isLikelyStaticResource(initiatorType /*: string */) {
   switch (initiatorType) {
     case 'css':
     case 'script':

@@ -61,41 +61,44 @@ function escapeHtml(string: string) {
     return str;
   }
 
-  let escape;
+  return escapeHtmlFrom(str, match.index);
+}
+
+function getHtmlEscape(charCode: number): string {
+  switch (charCode) {
+    case 34: // "
+      return '&quot;';
+    case 38: // &
+      return '&amp;';
+    case 39: // '
+      return '&#x27;'; // modified from escape-html; used to be '&#39'
+    case 60: // <
+      return '&lt;';
+    case 62: // >
+      return '&gt;';
+    default:
+      return '';
+  }
+}
+
+function escapeHtmlFrom(str: string, start: number): string {
   let html = '';
-  let index;
   let lastIndex = 0;
 
-  for (index = match.index; index < str.length; index++) {
-    switch (str.charCodeAt(index)) {
-      case 34: // "
-        escape = '&quot;';
-        break;
-      case 38: // &
-        escape = '&amp;';
-        break;
-      case 39: // '
-        escape = '&#x27;'; // modified from escape-html; used to be '&#39'
-        break;
-      case 60: // <
-        escape = '&lt;';
-        break;
-      case 62: // >
-        escape = '&gt;';
-        break;
-      default:
-        continue;
+  /**
+   * @invariant 0 <= lastIndex && lastIndex <= index && start <= index && index <= str.length
+   * @invariant html.length >= lastIndex
+   * @decreases str.length - index
+   */
+  for (let index = start; index < str.length; index++) {
+    const entity = getHtmlEscape(str.charCodeAt(index));
+    if (entity !== '') {
+      html += str.slice(lastIndex, index) + entity;
+      lastIndex = index + 1;
     }
-
-    if (lastIndex !== index) {
-      html += str.slice(lastIndex, index);
-    }
-
-    lastIndex = index + 1;
-    html += escape;
   }
 
-  return lastIndex !== index ? html + str.slice(lastIndex, index) : html;
+  return html + str.slice(lastIndex);
 }
 // end code copied and modified from escape-html
 

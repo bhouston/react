@@ -1002,9 +1002,16 @@ export function accumulateEventHandleNonManagedNodeListeners(
   return listeners;
 }
 
+/**
+ * @param {string} domEventName
+ * @param {boolean} capture
+ * @returns {string}
+ * @ensures result.startsWith(domEventName + '__')
+ * @ensures capture ? result.endsWith('__capture') : result.endsWith('__bubble')
+ */
 export function getListenerSetKey(
-  domEventName: DOMEventName,
-  capture: boolean,
-): string {
+  domEventName /*: DOMEventName */,
+  capture /*: boolean */,
+) /*: string */ {
   return `${domEventName}__${capture ? 'capture' : 'bubble'}`;
 }

@@ -185,13 +185,13 @@ export function popSuspenseHandler(fiber: Fiber): void {
 // SuspenseList context
 // TODO: Move to a separate module? We may change the SuspenseList
 // implementation to hide/show in the commit phase, anyway.
-export opaque type SuspenseContext = number;
-export opaque type SubtreeSuspenseContext: SuspenseContext = number;
-export opaque type ShallowSuspenseContext: SuspenseContext = number;
+/*:: export opaque type SuspenseContext = number; */
+/*:: export opaque type SubtreeSuspenseContext: SuspenseContext = number; */
+/*:: export opaque type ShallowSuspenseContext: SuspenseContext = number; */
 
 const DefaultSuspenseContext: SuspenseContext = 0b00;
 
-const SubtreeSuspenseContextMask: SuspenseContext = 0b01;
+const SubtreeSuspenseContextMask /*: SuspenseContext */ = 0b01;
 
 // ForceSuspenseFallback can be used by SuspenseList to force newly added
 // items into their fallback state during one of the render passes.
@@ -201,23 +201,41 @@ export const suspenseStackCursor: StackCursor<SuspenseContext> = createCursor(
   DefaultSuspenseContext,
 );
 
+/**
+ * @param {int} parentContext
+ * @param {int} flag
+ * @returns {boolean}
+ * @ensures result === ((flag & parentContext) !== 0)
+ */
 export function hasSuspenseListContext(
-  parentContext: SuspenseContext,
-  flag: SuspenseContext,
-): boolean {
+  parentContext /*: SuspenseContext */,
+  flag /*: SuspenseContext */,
+) /*: boolean */ {
   return (parentContext & flag) !== 0;
 }
 
+/**
+ * @param {int} parentContext
+ * @returns {int}
+ * @ensures (result & ~parentContext) === 0
+ * @ensures (result & 2) === 0
+ */
 export function setDefaultShallowSuspenseListContext(
-  parentContext: SuspenseContext,
-): SuspenseContext {
+  parentContext /*: SuspenseContext */,
+) /*: SuspenseContext */ {
   return parentContext & SubtreeSuspenseContextMask;
 }
 
+/**
+ * @param {int} parentContext
+ * @param {int} shallowContext
+ * @returns {int}
+ * @ensures (result & shallowContext) === (shallowContext | 0)
+ */
 export function setShallowSuspenseListContext(
-  parentContext: SuspenseContext,
-  shallowContext: ShallowSuspenseContext,
-): SuspenseContext {
+  parentContext /*: SuspenseContext */,
+  shallowContext /*: ShallowSuspenseContext */,
+) /*: SuspenseContext */ {
   return (parentContext & SubtreeSuspenseContextMask) | shallowContext;
 }
 

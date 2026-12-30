@@ -11,10 +11,6 @@ import type {Lane, Lanes} from './ReactFiberLane';
 
 import {
   NoLane,
-  SyncLane,
-  InputContinuousLane,
-  DefaultLane,
-  IdleLane,
   getHighestPriorityLane,
   includesNonIdleWork,
 } from './ReactFiberLane';
@@ -22,10 +18,10 @@ import {
 export opaque type EventPriority = Lane;
 
 export const NoEventPriority: EventPriority = NoLane;
-export const DiscreteEventPriority: EventPriority = SyncLane;
-export const ContinuousEventPriority: EventPriority = InputContinuousLane;
-export const DefaultEventPriority: EventPriority = DefaultLane;
-export const IdleEventPriority: EventPriority = IdleLane;
+export const DiscreteEventPriority: EventPriority = 2; // SyncLane
+export const ContinuousEventPriority: EventPriority = 8; // InputContinuousLane
+export const DefaultEventPriority: EventPriority = 32; // DefaultLane
+export const IdleEventPriority: EventPriority = 268435456; // IdleLane
 
 export function higherEventPriority(
   a: EventPriority,

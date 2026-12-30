@@ -165,6 +165,13 @@ export function setValueForStyles(node, styles, prevStyles) {
   }
 }
 
+/**
+ * @param {string | number | boolean | null | undefined} value
+ * @returns {boolean}
+ * @ensures implies(value === null || value === undefined || value === true || value === false || value === '', result)
+ * @ensures implies(typeof value === 'number', !result)
+ * @ensures implies(typeof value === 'string' && value !== '', !result)
+ */
 function isValueEmpty(value) {
   return value == null || typeof value === 'boolean' || value === '';
 }

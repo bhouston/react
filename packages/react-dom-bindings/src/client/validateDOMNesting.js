@@ -403,8 +403,11 @@ function isTagValidWithParent(
 
     case 'rp':
     case 'rt':
-      // $FlowFixMe[incompatible-type]
-      return impliedEndTags.indexOf(parentTag) === -1;
+      return (
+        parentTag === null ||
+        parentTag === undefined ||
+        !impliedEndTags.includes(parentTag)
+      );
 
     case 'caption':
     case 'col':

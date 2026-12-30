@@ -1065,6 +1065,12 @@ export class Environment {
 const REANIMATED_MODULE_NAME = 'react-native-reanimated';
 
 // From https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/src/RulesOfHooks.js#LL18C1-L23C2
+/**
+ * @param {string} name
+ * @returns {boolean}
+ * @ensures implies(result, name.startsWith('use') && name.length >= 4)
+ * @ensures implies(name === 'useState', result) && implies(name === 'use' || name === 'user', !result)
+ */
 export function isHookName(name: string): boolean {
   return /^use[A-Z0-9]/.test(name);
 }

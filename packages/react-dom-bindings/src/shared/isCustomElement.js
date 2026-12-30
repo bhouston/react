@@ -5,9 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  *
  * @flow
+ *
+ * @param {string} tagName
+ * @param {unknown} props
+ * @returns {boolean}
+ * @ensures implies(tagName === 'div' || tagName === 'font-face' || tagName === 'annotation-xml', !result)
+ * @ensures implies(tagName === 'my-element', result)
  */
-
-function isCustomElement(tagName: string, props: Object): boolean {
+function isCustomElement(tagName /*: string */, props /*: Object */) /*: boolean */ {
   if (tagName.indexOf('-') === -1) {
     return false;
   }

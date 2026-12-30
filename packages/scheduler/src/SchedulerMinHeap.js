@@ -7,24 +7,29 @@
  * @flow strict
  */
 
-type Heap<T: Node> = Array<T>;
-type Node = {
+/*:: type Heap<T: Node> = Array<T>; */
+/*:: type Node = {
   id: number,
   sortIndex: number,
   ...
-};
+}; */
 
-export function push<T: Node>(heap: Heap<T>, node: T): void {
+export function push /*:: <T: Node> */(heap /*: Heap<T> */, node /*: T */) /*: void */ {
   const index = heap.length;
   heap.push(node);
   siftUp(heap, node, index);
 }
 
-export function peek<T: Node>(heap: Heap<T>): T | null {
+/**
+ * @param {readonly {sortIndex: number, id: number}[]} heap
+ * @returns {{sortIndex: number, id: number} | null}
+ * @ensures (result === null) === (heap.length === 0)
+ */
+export function peek /*:: <T: Node> */(heap /*: Heap<T> */) /*: T | null */ {
   return heap.length === 0 ? null : heap[0];
 }
 
-export function pop<T: Node>(heap: Heap<T>): T | null {
+export function pop /*:: <T: Node> */(heap /*: Heap<T> */) /*: T | null */ {
   if (heap.length === 0) {
     return null;
   }
@@ -39,7 +44,7 @@ export function pop<T: Node>(heap: Heap<T>): T | null {
   return first;
 }
 
-function siftUp<T: Node>(heap: Heap<T>, node: T, i: number): void {
+function siftUp /*:: <T: Node> */(heap /*: Heap<T> */, node /*: T */, i /*: number */) /*: void */ {
   let index = i;
   while (index > 0) {
     const parentIndex = (index - 1) >>> 1;
@@ -56,7 +61,7 @@ function siftUp<T: Node>(heap: Heap<T>, node: T, i: number): void {
   }
 }
 
-function siftDown<T: Node>(heap: Heap<T>, node: T, i: number): void {
+function siftDown /*:: <T: Node> */(heap /*: Heap<T> */, node /*: T */, i /*: number */) /*: void */ {
   let index = i;
   const length = heap.length;
   const halfLength = length >>> 1;
@@ -88,7 +93,15 @@ function siftDown<T: Node>(heap: Heap<T>, node: T, i: number): void {
   }
 }
 
-function compare(a: Node, b: Node) {
+/**
+ * @param {{sortIndex: number, id: int}} a
+ * @param {{sortIndex: number, id: int}} b
+ * @returns {number}
+ * @requires Number.isFinite(a.sortIndex) && Number.isFinite(b.sortIndex)
+ * @requires 0 <= a.id && a.id <= 1073741823 && 0 <= b.id && b.id <= 1073741823
+ * @ensures implies(a.sortIndex === b.sortIndex, result === a.id - b.id)
+ */
+function compare(a /*: Node */, b /*: Node */) {
   // Compare sort index first, then task id.
   const diff = a.sortIndex - b.sortIndex;
   return diff !== 0 ? diff : a.id - b.id;

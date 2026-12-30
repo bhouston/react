@@ -2017,7 +2017,13 @@ function getPossibleStandardName(propName: string): string | null {
   return null;
 }
 
-function getPropNameFromAttributeName(attrName: string): string {
+/**
+ * @param {string} attrName
+ * @returns {string}
+ * @ensures implies(attrName === 'class', result === 'className') && implies(attrName === 'for', result === 'htmlFor')
+ * @ensures implies(attrName !== 'class' && attrName !== 'for', result === attrName)
+ */
+function getPropNameFromAttributeName(attrName /*: string */) /*: string */ {
   switch (attrName) {
     case 'class':
       return 'className';

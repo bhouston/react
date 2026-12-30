@@ -37,6 +37,13 @@ import {
 import {eachInstructionLValue, eachInstructionOperand} from '../HIR/visitors';
 import {assertExhaustive} from '../Utils/utils';
 
+/**
+ * @param {string} op
+ * @returns {boolean}
+ * @ensures shifts: implies(op === '<<' || op === '>>', result)
+ * @ensures implies(op === '+' || op === '*' || op === '**', result)
+ * @ensures implies(op === 'in' || op === 'instanceof', !result)
+ */
 function isPrimitiveBinaryOp(op: t.BinaryExpression['operator']): boolean {
   switch (op) {
     case '+':

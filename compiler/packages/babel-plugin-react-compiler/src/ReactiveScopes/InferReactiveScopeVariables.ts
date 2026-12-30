@@ -203,6 +203,12 @@ export function isMutable(instr: {id: InstructionId}, place: Place): boolean {
   return inRange(instr, place.identifier.mutableRange);
 }
 
+/**
+ * @param {{id: int}} instr
+ * @param {{start: int, end: int}} range
+ * @returns {boolean}
+ * @ensures implies(range.start >= range.end, !result)
+ */
 export function inRange(
   {id}: {id: InstructionId},
   range: MutableRange,

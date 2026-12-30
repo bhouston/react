@@ -159,6 +159,12 @@ export function typeEquals(tA: Type, tB: Type): boolean {
   );
 }
 
+/**
+ * @param {{kind: string, id: int}} tA
+ * @param {{kind: string, id: int}} tB
+ * @returns {boolean}
+ * @ensures result === (tA.kind === 'Type' && tB.kind === 'Type' && tA.id === tB.id)
+ */
 function typeVarEquals(tA: Type, tB: Type): boolean {
   if (tA.kind === 'Type' && tB.kind === 'Type') {
     return tA.id === tB.id;
@@ -166,6 +172,14 @@ function typeVarEquals(tA: Type, tB: Type): boolean {
   return false;
 }
 
+/**
+ * @param {{kind: string}} tA
+ * @param {{kind: string}} tb
+ * @param {string} type
+ * @returns {boolean}
+ * @ensures implies(result, tA.kind === tb.kind)
+ * @ensures implies(tA.kind === type && tb.kind === type, result)
+ */
 function typeKindCheck(tA: Type, tb: Type, type: string): boolean {
   return tA.kind === type && tb.kind === type;
 }

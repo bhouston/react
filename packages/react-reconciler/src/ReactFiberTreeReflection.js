@@ -322,7 +322,12 @@ function findCurrentHostFiberWithNoPortalsImpl(node: Fiber): Fiber | null {
   return null;
 }
 
-export function isFiberSuspenseAndTimedOut(fiber: Fiber): boolean {
+/**
+ * @param {{tag: int, memoizedState: {dehydrated: string | null} | null}} fiber
+ * @returns {boolean}
+ * @ensures implies(result, fiber.memoizedState !== null)
+ */
+export function isFiberSuspenseAndTimedOut(fiber /*: Fiber */) /*: boolean */ {
   const memoizedState = fiber.memoizedState;
   return (
     fiber.tag === SuspenseComponent &&
@@ -556,9 +561,9 @@ function findFragmentInstanceOrTextInstanceSiblings(
   return false;
 }
 
-export function getInstanceFromHostFiber<
+export function getInstanceFromHostFiber /*:: <
   I: Instance | TextInstance | Container,
->(fiber: Fiber): I {
+> */(fiber /*: Fiber */) /*: I */ {
   switch (fiber.tag) {
     case HostComponent:
     case HostSingleton:

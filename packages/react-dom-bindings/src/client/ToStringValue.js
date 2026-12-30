@@ -9,22 +9,29 @@
 
 import {checkFormFieldValueStringCoercion} from 'shared/CheckStringCoercion';
 
-export opaque type ToStringValue =
+/*:: export opaque type ToStringValue =
   | boolean
   | number
   | bigint
   | Object
   | string
   | null
-  | void;
+  | void; */
 
 // Flow does not allow string concatenation of most non-string types. To work
 // around this limitation, we use an opaque type that can only be obtained by
 // passing the value through getToStringValue first.
-export function toString(value: ToStringValue): string {
+/**
+ * @param {string | boolean | bigint | null | undefined} value
+ * @returns {string}
+ * @ensures implies(typeof value === 'string', result === value)
+ * @ensures implies(value === null, result === 'null')
+ * @ensures implies(typeof value === 'boolean', result === 'true' || result === 'false')
+ */
+export function toString(value /*: ToStringValue */) /*: string */ {
   // The coercion safety check is performed in getToStringValue().
   // eslint-disable-next-line react-internal/safe-string-coercion
-  return '' + (value as any);
+  return '' + (value /*:: as any */);
 }
 
 export function getToStringValue(value: mixed): ToStringValue {

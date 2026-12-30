@@ -18,7 +18,13 @@ interface ElementWithValueTracker extends HTMLInputElement {
   _valueTracker?: ?ValueTracker;
 }
 
-function isCheckable(elem: HTMLInputElement) {
+/**
+ * @param {{type: string, nodeName: string}} elem
+ * @returns {string | boolean}
+ * @ensures implies(result === true, elem.type === 'checkbox' || elem.type === 'radio')
+ * @ensures implies(elem.nodeName === '' || elem.type === 'text', !result)
+ */
+function isCheckable(elem /*: HTMLInputElement */) {
   const type = elem.type;
   const nodeName = elem.nodeName;
   return (

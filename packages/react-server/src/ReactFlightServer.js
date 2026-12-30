@@ -4078,7 +4078,7 @@ function serializeDate(date: Date): string {
 
 function serializeDateFromDateJSON(dateJSON: string): string {
   // JSON.stringify automatically calls Date.prototype.toJSON which calls toISOString.
-  // We need only tack on a $D prefix.
+  // We need only tack on a dollar sign and a D as the prefix.
   return '$D' + dateJSON;
 }
 
@@ -4564,8 +4564,8 @@ function serializeBlob(request: Request, blob: Blob): string {
 }
 
 function escapeStringValue(value: string): string {
-  if (value[0] === '$') {
-    // We need to escape $ prefixed strings since we use those to encode
+  if (value.startsWith('$')) {
+    // We need to escape strings that start with a dollar sign since we use those to encode
     // references to IDs and as special symbol values.
     return '$' + value;
   } else {

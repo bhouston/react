@@ -336,6 +336,10 @@ export function printTerminal(terminal: Terminal): Array<string> | string {
   return value;
 }
 
+/**
+ * @returns {string}
+ * @ensures result === '<hole>'
+ */
 function printHole(): string {
   return '<hole>';
 }
@@ -725,6 +729,13 @@ export function printInstructionValue(instrValue: ReactiveValue): string {
   return value;
 }
 
+/**
+ * @param {{start: int, end: int}} range
+ * @returns {boolean}
+ * @requires 0 <= range.start && range.start <= 4503599627370495
+ * @ensures implies(range.end <= range.start, !result)
+ * @ensures implies(result, range.end - range.start >= 2)
+ */
 function isMutable(range: MutableRange): boolean {
   return range.end > range.start + 1;
 }
@@ -852,6 +863,12 @@ export function printIdentifier(id: Identifier): string {
   return `${printName(id.name)}\$${id.id}${printScope(id.scope)}`;
 }
 
+/**
+ * @param {{value: string} | null} name
+ * @returns {string}
+ * @ensures implies(name === null, result === '')
+ * @ensures implies(name !== null, result === name.value)
+ */
 function printName(name: IdentifierName | null): string {
   if (name === null) {
     return '';

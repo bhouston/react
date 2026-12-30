@@ -233,31 +233,39 @@ function preinitModuleScript(
 // trimmed object which omits any keys with null or undefined values.
 // This is only typesafe because these option objects have entirely optional fields where
 // null and undefined represent the same thing as no property.
-function trimOptions<
+function trimOptions /*:: <
   T:
     | PreloadImplOptions
     | PreloadModuleImplOptions
     | PreinitStyleOptions
     | PreinitScriptOptions
     | PreinitModuleScriptOptions,
->(options: ?T): ?T {
+> */(options /*: ?T */) /*: ?T */ {
   if (options == null) return null;
   let hasProperties = false;
-  const trimmed: T = {} as any;
+  const trimmed /*: T */ = {} /*:: as any */;
   for (const key in options) {
     // $FlowFixMe[invalid-computed-prop]
     if (options[key] != null) {
       hasProperties = true;
-      (trimmed as any)[key] = options[key];
+      (trimmed /*:: as any */)[key] = options[key];
     }
   }
   return hasProperties ? trimmed : null;
 }
 
+/**
+ * @param {string} href
+ * @param {string | null | undefined} imageSrcSet
+ * @param {string | null | undefined} imageSizes
+ * @returns {string}
+ * @ensures result.startsWith('[image]')
+ * @ensures implies(!imageSrcSet, result.endsWith(href))
+ */
 function getImagePreloadKey(
-  href: string,
-  imageSrcSet: ?string,
-  imageSizes: ?string,
+  href /*: string */,
+  imageSrcSet /*: ?string */,
+  imageSizes /*: ?string */,
 ) {
   let uniquePart = '';
   if (typeof imageSrcSet === 'string' && imageSrcSet !== '') {

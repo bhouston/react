@@ -99,6 +99,10 @@ function isManualMemoization(node: t.Node): boolean {
 /**
  * Create a location key for comparison. We compare by line/column/source,
  * not by object identity.
+ *
+ * @param {{start: {line: int, column: int}, end: {line: int, column: int}}} loc
+ * @returns {string}
+ * @ensures result.includes(':') && result.includes('-')
  */
 function locationKey(loc: t.SourceLocation): string {
   return `${loc.start.line}:${loc.start.column}-${loc.end.line}:${loc.end.column}`;

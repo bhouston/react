@@ -11,7 +11,13 @@ import type {Props} from '../client/ReactFiberConfigDOM';
 
 import {getFiberCurrentPropsFromNode} from '../client/ReactDOMComponentTree';
 
-function isInteractive(tag: string): boolean {
+/**
+ * @param {string} tag
+ * @returns {boolean}
+ * @ensures implies(tag === 'button' || tag === 'input' || tag === 'select' || tag === 'textarea', result)
+ * @ensures implies(tag === 'div' || tag === 'a', !result)
+ */
+function isInteractive(tag /*: string */) /*: boolean */ {
   return (
     tag === 'button' ||
     tag === 'input' ||
@@ -20,11 +26,20 @@ function isInteractive(tag: string): boolean {
   );
 }
 
+/**
+ * @param {string} name
+ * @param {string} type
+ * @param {{disabled: boolean}} props
+ * @returns {boolean}
+ * @ensures implies(result, props.disabled)
+ * @ensures implies(name === 'onClick' && type === 'button' && props.disabled, result)
+ * @ensures implies(name === 'onKeyDown' || type === 'div', !result)
+ */
 function shouldPreventMouseEvent(
-  name: string,
-  type: string,
-  props: Props,
-): boolean {
+  name /*: string */,
+  type /*: string */,
+  props /*: Props */,
+) /*: boolean */ {
   switch (name) {
     case 'onClick':
     case 'onClickCapture':

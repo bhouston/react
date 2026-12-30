@@ -18,11 +18,17 @@ export default function normalizeConsoleFormat(
   let j = firstArg;
   let normalizedString = '';
   let last = 0;
+  /**
+   * @invariant 0 <= last && last <= i && last <= formatString.length && firstArg <= j
+   * @invariant normalizedString.length >= last
+   * @decreases formatString.length - i
+   */
   for (let i = 0; i < formatString.length - 1; i++) {
     if (formatString.charCodeAt(i) !== 37 /* "%" */) {
       continue;
     }
-    switch (formatString.charCodeAt(++i)) {
+    i++;
+    switch (formatString.charCodeAt(i)) {
       case 79 /* "O" */:
       case 99 /* "c" */:
       case 100 /* "d" */:
@@ -36,13 +42,19 @@ export default function normalizeConsoleFormat(
         } else {
           // We have more format specifiers than arguments.
           // So we need to escape this to print the literal.
-          normalizedString += formatString.slice(last, (last = i)) + '%';
+          normalizedString += formatString.slice(last, i) + '%';
+          last = i;
         }
       }
     }
   }
   normalizedString += formatString.slice(last, formatString.length);
   // Pad with extra format specifiers for the rest.
+  /**
+   * @invariant firstArg <= j
+   * @invariant normalizedString.length >= formatString.length
+   * @decreases args.length - j
+   */
   while (j < args.length) {
     if (normalizedString !== '') {
       normalizedString += ' ';

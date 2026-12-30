@@ -947,6 +947,12 @@ function hasMemoCacheFunctionImport(
   return hasUseMemoCache;
 }
 
+/**
+ * @param {string} s
+ * @returns {boolean}
+ * @ensures implies(result, s.startsWith('use') && s.length >= 4)
+ * @ensures implies(s === 'useState', result) && implies(s === 'use' || s === 'user', !result)
+ */
 function isHookName(s: string): boolean {
   return /^use[A-Z0-9]/.test(s);
 }

@@ -30,14 +30,14 @@ import noop from 'shared/noop';
 
 import {HostRoot} from './ReactWorkTags';
 
-opaque type ThenableStateDev = {
+/*:: opaque type ThenableStateDev = {
   didWarnAboutUncachedPromise: boolean,
   thenables: Array<Thenable<any>>,
-};
+}; */
 
-opaque type ThenableStateProd = Array<Thenable<any>>;
+/*:: opaque type ThenableStateProd = Array<Thenable<any>>; */
 
-export opaque type ThenableState = ThenableStateDev | ThenableStateProd;
+/*:: export opaque type ThenableState = ThenableStateDev | ThenableStateProd; */
 
 function getThenablesFromState(state: ThenableState): Array<Thenable<any>> {
   if (__DEV__) {
@@ -102,7 +102,12 @@ export function createThenableState(): ThenableState {
   }
 }
 
-export function isThenableResolved(thenable: Thenable<mixed>): boolean {
+/**
+ * @param {{status: string | undefined}} thenable
+ * @returns {boolean}
+ * @ensures result === (thenable.status === 'fulfilled' || thenable.status === 'rejected')
+ */
+export function isThenableResolved(thenable /*: Thenable<mixed> */) /*: boolean */ {
   const status = thenable.status;
   return status === 'fulfilled' || status === 'rejected';
 }

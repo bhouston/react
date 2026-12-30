@@ -65,6 +65,11 @@ function getActiveElementDeep(containerInfo) {
  * @hasSelectionCapabilities: we get the element types that support selection
  * from https://html.spec.whatwg.org/#do-not-apply, looking at `selectionStart`
  * and `selectionEnd` rows.
+ *
+ * @param {{nodeName: string, type: string, contentEditable: string} | null | undefined} elem
+ * @returns {string | boolean | null | undefined}
+ * @ensures implies(elem === null || elem === undefined, !result)
+ * @ensures implies(elem !== null && elem !== undefined && elem.nodeName !== '' && elem.contentEditable === 'true', result === true)
  */
 export function hasSelectionCapabilities(elem) {
   const nodeName = elem && elem.nodeName && elem.nodeName.toLowerCase();

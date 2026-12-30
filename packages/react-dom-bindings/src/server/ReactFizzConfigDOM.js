@@ -154,7 +154,7 @@ type NonceOption =
 // Per request, global state that is not contextual to the rendering subtree.
 // This cannot be resumed and therefore should only contain things that are
 // temporary working state or are never used in the prerender pass.
-export type RenderState = {
+/*:: export type RenderState = {
   // These can be recreated from resumable state.
   placeholderPrefix: PrecomputedChunk,
   segmentPrefix: PrecomputedChunk,
@@ -240,7 +240,7 @@ export type RenderState = {
   // We allow the legacy renderer to extend this object.
 
   ...
-};
+}; */
 
 type Exists = null;
 type Preloaded = [];
@@ -356,11 +356,21 @@ function escapeEntireInlineScriptContent(scriptText: string) {
   return ('' + scriptText).replace(scriptRegex, scriptReplacer);
 }
 const scriptRegex = /(<\/|<)(s)(cript)/gi;
+/**
+ * @param {string} match
+ * @param {string} prefix
+ * @param {string} s
+ * @param {string} suffix
+ * @returns {string}
+ * @ensures result.startsWith(prefix) && result.endsWith(suffix)
+ * @ensures implies(s === 's', result === prefix + '\\u0073' + suffix)
+ * @ensures implies(s === 'S', result === prefix + '\\u0053' + suffix)
+ */
 const scriptReplacer = (
-  match: string,
-  prefix: string,
-  s: string,
-  suffix: string,
+  match /*: string */,
+  prefix /*: string */,
+  s /*: string */,
+  suffix /*: string */,
 ) => `${prefix}${s === 's' ? '\\u0073' : '\\u0053'}${suffix}`;
 
 export type BootstrapScriptDescriptor = {
@@ -877,7 +887,12 @@ function createFormatContext(
   };
 }
 
-export function canHavePreamble(formatContext: FormatContext): boolean {
+/**
+ * @param {{insertionMode: int}} formatContext
+ * @returns {boolean}
+ * @ensures result === (formatContext.insertionMode < 2)
+ */
+export function canHavePreamble(formatContext /*: FormatContext */) /*: boolean */ {
   return formatContext.insertionMode < HTML_MODE;
 }
 
@@ -1185,7 +1200,12 @@ export function getViewTransitionFormatContext(
   );
 }
 
-export function isPreambleContext(formatContext: FormatContext): boolean {
+/**
+ * @param {{insertionMode: int}} formatContext
+ * @returns {boolean}
+ * @ensures result === (formatContext.insertionMode === 3)
+ */
+export function isPreambleContext(formatContext /*: FormatContext */) /*: boolean */ {
   return formatContext.insertionMode === HTML_HEAD_MODE;
 }
 
@@ -3316,11 +3336,20 @@ function escapeStyleTextContent(styleText: string) {
   return ('' + styleText).replace(styleRegex, styleReplacer);
 }
 const styleRegex = /(<\/|<)(s)(tyle)/gi;
+/**
+ * @param {string} match
+ * @param {string} prefix
+ * @param {string} s
+ * @param {string} suffix
+ * @returns {string}
+ * @ensures result.startsWith(prefix) && result.endsWith(suffix)
+ * @ensures implies(s === 's', result === prefix + '\\73 ' + suffix)
+ */
 const styleReplacer = (
-  match: string,
-  prefix: string,
-  s: string,
-  suffix: string,
+  match /*: string */,
+  prefix /*: string */,
+  s /*: string */,
+  suffix /*: string */,
 ) => `${prefix}${s === 's' ? '\\73 ' : '\\53 '}${suffix}`;
 
 function pushStyleImpl(
@@ -4247,7 +4276,7 @@ function pushStartPreformattedElement(
 // HTML, we want to make sure that it's a safe tag.
 // http://www.w3.org/TR/REC-xml/#NT-Name
 const VALID_TAG_REGEX = /^[a-zA-Z][a-zA-Z:_\.\-\d]*$/; // Simplified subset
-const validatedTagCache = new Map<string, PrecomputedChunk>();
+const validatedTagCache = new Map /*:: <string, PrecomputedChunk> */();
 function startChunkForTag(tag: string): PrecomputedChunk {
   let tagStartChunk = validatedTagCache.get(tag);
   if (tagStartChunk === undefined) {
@@ -4470,7 +4499,7 @@ export function pushStartInstance(
   return pushStartGenericElement(target, props, type, formatContext);
 }
 
-const endTagCache = new Map<string, PrecomputedChunk>();
+const endTagCache = new Map /*:: <string, PrecomputedChunk> */();
 function endChunkForTag(tag: string): PrecomputedChunk {
   let chunk = endTagCache.get(tag);
   if (chunk === undefined) {
@@ -6328,15 +6357,29 @@ export function createHoistableState(): HoistableState {
   };
 }
 
-function getResourceKey(href: string): string {
+/**
+ * @param {string} href
+ * @returns {string}
+ * @ensures result === href
+ */
+function getResourceKey(href /*: string */) /*: string */ {
   return href;
 }
 
+/**
+ * @param {string} href
+ * @param {string | null | undefined} imageSrcSet
+ * @param {string | null | undefined} imageSizes
+ * @returns {string}
+ * @ensures implies(imageSrcSet === null || imageSrcSet === undefined || imageSrcSet === '', result === href)
+ * @ensures implies(typeof imageSrcSet === 'string' && imageSrcSet !== '', result.startsWith(imageSrcSet + '\n'))
+ * @ensures implies(typeof imageSrcSet === 'string' && imageSrcSet !== '' && typeof imageSizes === 'string', result === imageSrcSet + '\n' + imageSizes)
+ */
 function getImageResourceKey(
-  href: string,
-  imageSrcSet?: ?string,
-  imageSizes?: ?string,
-): string {
+  href /*: string */,
+  imageSrcSet /*:: ?: ?string */,
+  imageSizes /*:: ?: ?string */,
+) /*: string */ {
   if (imageSrcSet) {
     return imageSrcSet + '\n' + (imageSizes || '');
   }
@@ -7103,7 +7146,15 @@ function escapeHrefForLinkHeaderURLContext(hrefInput: string): string {
     escapeHrefForLinkHeaderURLContextReplacer,
   );
 }
-function escapeHrefForLinkHeaderURLContextReplacer(match: string): string {
+/**
+ * @param {string} match
+ * @returns {string}
+ * @requires match === '<' || match === '>' || match === '\n' || match === '\r'
+ * @ensures result.length === 3 && result.startsWith('%')
+ * @ensures implies(match === '<', result === '%3C') && implies(match === '>', result === '%3E')
+ * @ensures implies(match === '\n', result === '%0A') && implies(match === '\r', result === '%0D')
+ */
+function escapeHrefForLinkHeaderURLContextReplacer(match /*: string */) /*: string */ {
   switch (match) {
     case '<':
       return '%3C';
@@ -7138,9 +7189,17 @@ function escapeStringForLinkHeaderQuotedParamValueContext(
     escapeStringForLinkHeaderQuotedParamValueContextReplacer,
   );
 }
+/**
+ * @param {string} match
+ * @returns {string}
+ * @requires match === '"' || match === "'" || match === ';' || match === ',' || match === '\n' || match === '\r'
+ * @ensures result.length === 3 && result.startsWith('%')
+ * @ensures implies(match === '"', result === '%22') && implies(match === "'", result === '%27')
+ * @ensures implies(match === ';', result === '%3B') && implies(match === ',', result === '%2C')
+ */
 function escapeStringForLinkHeaderQuotedParamValueContextReplacer(
-  match: string,
-): string {
+  match /*: string */,
+) /*: string */ {
   switch (match) {
     case '"':
       return '%22';

@@ -339,12 +339,22 @@ function getIOColor(
   }
 }
 
+/**
+ * @param {{name: string}} ioInfo
+ * @param {string} description
+ * @param {string | undefined} env
+ * @param {string} rootEnv
+ * @returns {string}
+ * @ensures result.startsWith(ioInfo.name)
+ * @ensures implies(description === '' && env === rootEnv, result === ioInfo.name)
+ * @ensures implies(typeof env === 'string' && env !== rootEnv, result.endsWith(' [' + env + ']'))
+ */
 function getIOLongName(
-  ioInfo: ReactIOInfo,
-  description: string,
-  env: void | string,
-  rootEnv: string,
-): string {
+  ioInfo /*: ReactIOInfo */,
+  description /*: string */,
+  env /*: void | string */,
+  rootEnv /*: string */,
+) /*: string */ {
   const name = ioInfo.name;
   const longName = description === '' ? name : name + ' (' + description + ')';
   const isPrimaryEnv = env === rootEnv;

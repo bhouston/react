@@ -2080,6 +2080,11 @@ function fastFindReferenceWithParent(start: Node, target: Node): Node | null {
 
 function joinEnglish(arr: Array<string>): string {
   let s = '';
+  /**
+   * @invariant 0 <= i && i <= arr.length
+   * @invariant implies(i === 0, s === '')
+   * @decreases arr.length - i
+   */
   for (let i = 0; i < arr.length; i++) {
     s += arr[i];
     if (i === 0 && arr.length === 2) {

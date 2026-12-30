@@ -73,12 +73,17 @@ let activeElementInst = null;
 
 /**
  * SECTION: handle `change` event
+ *
+ * @param {{nodeName: string, type: string}} elem
+ * @returns {boolean}
+ * @ensures implies(elem.nodeName === '', !result)
+ * @ensures implies(result && elem.type !== 'file', elem.nodeName.toLowerCase() === 'select')
  */
-function shouldUseChangeEvent(elem: Instance | TextInstance) {
+function shouldUseChangeEvent(elem /*: Instance | TextInstance */) {
   const nodeName = elem.nodeName && elem.nodeName.toLowerCase();
   return (
     nodeName === 'select' ||
-    (nodeName === 'input' && (elem as any).type === 'file')
+    (nodeName === 'input' && (elem /*:: as any */).type === 'file')
   );
 }
 
@@ -227,8 +232,13 @@ function getTargetInstForInputEventPolyfill(
 
 /**
  * SECTION: handle `click` event
+ *
+ * @param {{nodeName: string, type: string}} elem
+ * @returns {boolean | string}
+ * @ensures implies(elem.nodeName === 'INPUT' && elem.type === 'checkbox', result === true)
+ * @ensures implies(elem.type === 'text', !result)
  */
-function shouldUseClickEvent(elem: any) {
+function shouldUseClickEvent(elem /*: any */) {
   // Use the `click` event to detect changes to checkbox and radio inputs.
   // This approach works across all browsers, whereas `change` does not fire
   // until `blur` in IE8.

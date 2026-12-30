@@ -31,7 +31,6 @@ import {
   disableClientCache,
 } from 'shared/ReactFeatureFlags';
 import {isDevToolsPresent} from './ReactFiberDevToolsHook';
-import {clz32} from './clz32';
 
 // Lane values below should be kept in sync with getLabelForLane(), used by react-devtools-timeline.
 // If those values are changed that package should be rebuilt and redeployed.
@@ -51,8 +50,8 @@ export const InputContinuousLane: Lane = /*             */ 0b0000000000000000000
 export const DefaultHydrationLane: Lane = /*            */ 0b0000000000000000000000000010000;
 export const DefaultLane: Lane = /*                     */ 0b0000000000000000000000000100000;
 
-export const SyncUpdateLanes: Lane =
-  SyncLane | InputContinuousLane | DefaultLane;
+// SyncLane | InputContinuousLane | DefaultLane
+export const SyncUpdateLanes: Lane = /*                 */ 0b0000000000000000000000000101010;
 
 export const GestureLane: Lane = /*                     */ 0b0000000000000000000000001000000;
 
@@ -86,8 +85,8 @@ const TransitionUpdateLanes =
   TransitionLane8 |
   TransitionLane9 |
   TransitionLane10;
-const TransitionDeferredLanes =
-  TransitionLane11 | TransitionLane12 | TransitionLane13 | TransitionLane14;
+// TransitionLane11 | TransitionLane12 | TransitionLane13 | TransitionLane14
+const TransitionDeferredLanes = /*                      */ 0b0000000001111000000000000000000;
 
 export const RetryLanes: Lanes = /*                     */ 0b0000011110000000000000000000000;
 const RetryLane1: Lane = /*                             */ 0b0000000010000000000000000000000;
@@ -112,13 +111,9 @@ export const DeferredLane: Lane = /*                    */ 0b1000000000000000000
 export const UpdateLanes: Lanes =
   SyncLane | InputContinuousLane | DefaultLane | TransitionUpdateLanes;
 
-export const HydrationLanes =
-  SyncHydrationLane |
-  InputContinuousHydrationLane |
-  DefaultHydrationLane |
-  TransitionHydrationLane |
-  SelectiveHydrationLane |
-  IdleHydrationLane;
+// SyncHydrationLane | InputContinuousHydrationLane | DefaultHydrationLane |
+// TransitionHydrationLane | SelectiveHydrationLane | IdleHydrationLane
+export const HydrationLanes = /*                        */ 0b0001100000000000000000010010101;
 
 // This function is used for the experimental timeline (react-devtools-timeline)
 // It should be kept in sync with the Lanes values above.
@@ -176,6 +171,18 @@ let nextTransitionDeferredLane: Lane = TransitionLane11;
 let nextRetryLane: Lane = RetryLane1;
 
 function getHighestPriorityLanes(lanes: Lanes | Lane): Lanes {
+  if (__DEV__) {
+    // Every lane has a case in pickHighestPriorityLanes.
+    if ((lanes & 0b1111111111111111111111111111111) === NoLanes) {
+      console.error(
+        'Should have found matching lanes. This is a bug in React.',
+      );
+    }
+  }
+  return pickHighestPriorityLanes(lanes);
+}
+
+function pickHighestPriorityLanes(lanes: Lanes | Lane): Lanes {
   const pendingSyncLanes = lanes & SyncUpdateLanes;
   if (pendingSyncLanes !== 0) {
     return pendingSyncLanes;
@@ -231,11 +238,6 @@ function getHighestPriorityLanes(lanes: Lanes | Lane): Lanes {
       // with something else.
       return NoLanes;
     default:
-      if (__DEV__) {
-        console.error(
-          'Should have found matching lanes. This is a bug in React.',
-        );
-      }
       // This shouldn't be reachable, but as a fallback, return the entire bitmask.
       return lanes;
   }
@@ -278,18 +280,18 @@ export function getNextLanes(
     // First check for fresh updates.
     const nonIdleUnblockedLanes = nonIdlePendingLanes & ~suspendedLanes;
     if (nonIdleUnblockedLanes !== NoLanes) {
-      nextLanes = getHighestPriorityLanes(nonIdleUnblockedLanes);
+      nextLanes = pickHighestPriorityLanes(nonIdleUnblockedLanes);
     } else {
       // No fresh updates. Check if suspended work has been pinged.
       const nonIdlePingedLanes = nonIdlePendingLanes & pingedLanes;
       if (nonIdlePingedLanes !== NoLanes) {
-        nextLanes = getHighestPriorityLanes(nonIdlePingedLanes);
+        nextLanes = pickHighestPriorityLanes(nonIdlePingedLanes);
       } else {
         // Nothing has been pinged. Check for lanes that need to be prewarmed.
         if (!rootHasPendingCommit) {
           const lanesToPrewarm = nonIdlePendingLanes & ~warmLanes;
           if (lanesToPrewarm !== NoLanes) {
-            nextLanes = getHighestPriorityLanes(lanesToPrewarm);
+            nextLanes = pickHighestPriorityLanes(lanesToPrewarm);
           }
         }
       }
@@ -303,17 +305,17 @@ export function getNextLanes(
     // First check for fresh updates.
     const unblockedLanes = pendingLanes & ~suspendedLanes;
     if (unblockedLanes !== NoLanes) {
-      nextLanes = getHighestPriorityLanes(unblockedLanes);
+      nextLanes = pickHighestPriorityLanes(unblockedLanes);
     } else {
       // No fresh updates. Check if suspended work has been pinged.
       if (pingedLanes !== NoLanes) {
-        nextLanes = getHighestPriorityLanes(pingedLanes);
+        nextLanes = pickHighestPriorityLanes(pingedLanes);
       } else {
         // Nothing has been pinged. Check for lanes that need to be prewarmed.
         if (!rootHasPendingCommit) {
           const lanesToPrewarm = pendingLanes & ~warmLanes;
           if (lanesToPrewarm !== NoLanes) {
-            nextLanes = getHighestPriorityLanes(lanesToPrewarm);
+            nextLanes = pickHighestPriorityLanes(lanesToPrewarm);
           }
         }
       }
@@ -760,7 +762,7 @@ function getLanesOfEqualOrHigherPriority(lanes: Lane | Lanes): Lanes {
   // Create a mask with all bits to the right or same as the highest bit.
   // So if lanes is 0b100, the result would be 0b111.
   // If lanes is 0b101, the result would be 0b111.
-  const lowestPriorityLaneIndex = 31 - clz32(lanes);
+  const lowestPriorityLaneIndex = 31 - Math.clz32(lanes);
   return (1 << (lowestPriorityLaneIndex + 1)) - 1;
 }
 
@@ -773,7 +775,7 @@ export function pickArbitraryLane(lanes: Lanes): Lane {
 }
 
 export function pickArbitraryLaneIndex(lanes: Lanes): number {
-  return 31 - clz32(lanes);
+  return 31 - Math.clz32(lanes);
 }
 
 function laneToIndex(lane: Lane) {

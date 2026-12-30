@@ -21,7 +21,13 @@ const didWarnAboutInvalidThrottle: Set<string> =
 
 // Returns the throttle if it's a valid value (a finite number >= 0), otherwise
 // null.
-export function getValidSuspenseThrottle(value: mixed): number | null {
+/**
+ * @param {unknown} value
+ * @returns {number | null}
+ * @ensures implies(result !== null, result >= 0 && Number.isFinite(result))
+ * @ensures implies(value === 300, result === 300)
+ */
+export function getValidSuspenseThrottle(value /*: mixed */) /*: number | null */ {
   if (typeof value === 'number' && value >= 0 && value !== Infinity) {
     // NaN fails the `>= 0` check.
     return value;

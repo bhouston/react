@@ -139,7 +139,7 @@ function isFallbackCompositionEnd(
   switch (domEventName) {
     case 'keyup':
       // Command keys insert or clear IME input.
-      return END_KEYCODES.indexOf(nativeEvent.keyCode) !== -1;
+      return END_KEYCODES.includes(nativeEvent.keyCode);
     case 'keydown':
       // Expect IME keyCode on each keydown. If we get any other
       // code we must have exited earlier.

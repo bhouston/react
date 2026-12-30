@@ -294,6 +294,14 @@ function recordPhiDerivations(
   }
 }
 
+/**
+ * @param {string} lvalueType
+ * @param {string} valueType
+ * @returns {string}
+ * @ensures implies(lvalueType === 'ignored', result === valueType)
+ * @ensures implies(valueType === 'ignored', result === lvalueType)
+ * @ensures implies(lvalueType !== 'ignored' && valueType !== 'ignored' && lvalueType !== valueType, result === 'fromPropsAndState')
+ */
 function joinValue(
   lvalueType: TypeOfValue,
   valueType: TypeOfValue,

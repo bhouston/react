@@ -361,7 +361,7 @@ const POSTPONED = 5;
 
 type Root = null;
 
-type Segment = {
+/*:: type Segment = {
   status: 0 | 1 | 2 | 3 | 4 | 5,
   parentFlushed: boolean, // typically a segment will be flushed by its parent, except if its parent was already flushed
   id: number, // starts as 0 and is lazily assigned if the parent flushes early
@@ -376,7 +376,7 @@ type Segment = {
   // used to discern when text separator boundaries are needed
   lastPushedText: boolean,
   textEmbedded: boolean,
-};
+}; */
 
 // The ordering of these statuses matters. OPENING and OPEN are the only
 // statuses in which newly scheduled work may be performed. Any status greater
@@ -393,7 +393,7 @@ const STALLED_DEV = 14;
 // stack.
 const RENDER_ENDED = 'The render ended.';
 
-export opaque type Request = {
+/*:: export opaque type Request = {
   dispatcher: AsyncDispatcher,
   destination: null | Destination,
   flushScheduled: boolean,
@@ -458,7 +458,7 @@ export opaque type Request = {
   cache: null | CacheRoot,
   // DEV-only, warning dedupe
   didWarnForKey?: null | WeakSet<ComponentStackNode>,
-};
+}; */
 
 type Preamble = {
   content: PreambleState,
@@ -489,7 +489,13 @@ function createPreamble(): Preamble {
 // 500 * 1024 / 8 * .8 * 0.5 / 2
 const DEFAULT_PROGRESSIVE_CHUNK_SIZE = 12800;
 
-function getBlockingRenderMaxSize(request: Request): number {
+/**
+ * @param {{progressiveChunkSize: number}} request
+ * @returns {number}
+ * @requires request.progressiveChunkSize >= 0
+ * @ensures result >= request.progressiveChunkSize
+ */
+function getBlockingRenderMaxSize(request /*: Request */) /*: number */ {
   // We want to make sure that we can block the reveal of a well designed complete
   // shell but if you have constructed a too large shell (e.g. by not adding any
   // Suspense boundaries) then that might take too long to render. We shouldn't
@@ -858,14 +864,14 @@ export function resumeAndPrerenderRequest(
 
 // Share one async context across all Fizz renderers loaded with the same
 // React, so a nested render in another copy shadows the outer request.
-export opaque type FizzAsyncContext: {
+/*:: export opaque type FizzAsyncContext: {
   +getDispatcher: () => AsyncDispatcher | null,
   ...
 } = {
   getDispatcher: () => AsyncDispatcher | null,
   getStore: () => Request | void,
   capture: (request: Request) => RequestContext,
-};
+}; */
 
 // $FlowFixMe[constant-condition]
 const localContext: FizzAsyncContext | null = supportsRequestStorage

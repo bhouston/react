@@ -40,10 +40,18 @@ export function validateLinkPropsForStyleResource(props: any): boolean {
   return false;
 }
 
+/**
+ * @param {readonly string[]} list
+ * @param {string} combinator
+ * @returns {string}
+ * @ensures implies(list.length === 0, result === '')
+ * @ensures implies(list.length === 1, result === list[0])
+ * @ensures implies(list.length >= 2, result.includes(' ' + combinator + ' ') && result.endsWith(list[list.length - 1]))
+ */
 function propNamesListJoin(
-  list: Array<string>,
-  combinator: 'and' | 'or',
-): string {
+  list /*: Array<string> */,
+  combinator /*: 'and' | 'or' */,
+) /*: string */ {
   switch (list.length) {
     case 0:
       return '';

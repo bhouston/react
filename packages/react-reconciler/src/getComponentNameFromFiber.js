@@ -62,7 +62,13 @@ function getWrappedName(
 }
 
 // Keep in sync with shared/getComponentNameFromType
-function getContextName(type: ReactContext<any>) {
+/**
+ * @param {{displayName: string | undefined}} type
+ * @returns {string}
+ * @ensures implies(type.displayName === undefined || type.displayName === '', result === 'Context')
+ * @ensures implies(typeof type.displayName === 'string' && type.displayName !== '', result === type.displayName)
+ */
+function getContextName(type /*: ReactContext<any> */) {
   return type.displayName || 'Context';
 }
 
