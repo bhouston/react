@@ -1996,14 +1996,20 @@ function attachSuspenseRetryListeners(
 // This function detects when a Suspense boundary goes from visible to hidden.
 // It returns false if the boundary is already hidden.
 // TODO: Use an effect tag.
+/**
+ * @param {{memoizedState: {dehydrated: {id: number} | null} | null} | null} current
+ * @param {{memoizedState: {dehydrated: {id: number} | null} | null}} finishedWork
+ * @returns {boolean}
+ * @ensures implies(current === null || finishedWork.memoizedState === null, !result)
+ */
 function isSuspenseBoundaryBeingHidden(
-  current: Fiber | null,
-  finishedWork: Fiber,
-): boolean {
+  current /*: Fiber | null */,
+  finishedWork /*: Fiber */,
+) /*: boolean */ {
   if (current !== null) {
-    const oldState: SuspenseState | null = current.memoizedState;
+    const oldState /*: SuspenseState | null */ = current.memoizedState;
     if (oldState === null || oldState.dehydrated !== null) {
-      const newState: SuspenseState | null = finishedWork.memoizedState;
+      const newState /*: SuspenseState | null */ = finishedWork.memoizedState;
       return newState !== null && newState.dehydrated === null;
     }
   }

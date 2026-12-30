@@ -101,9 +101,14 @@ export function getActivityInstanceFromFiber(
   return null;
 }
 
-export function getContainerFromFiber(fiber: Fiber): null | Container {
+/**
+ * @param {{tag: number, stateNode: {containerInfo: string}}} fiber
+ * @returns {string | null}
+ * @ensures result === (fiber.tag === 3 ? fiber.stateNode.containerInfo : null)
+ */
+export function getContainerFromFiber(fiber /*: Fiber */) /*: null | Container */ {
   return fiber.tag === HostRoot
-    ? (fiber.stateNode.containerInfo as Container)
+    ? (fiber.stateNode.containerInfo /*:: as Container */)
     : null;
 }
 

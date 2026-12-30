@@ -10,19 +10,11 @@
 // Takes a format string (first argument to console) and returns a normalized
 // string that has the exact number of arguments as the args. That way it's safe
 // to prepend or append to it.
-/**
- * @param {string} formatString
- * @param {readonly unknown[]} args
- * @param {int} firstArg
- * @returns {string}
- * @requires firstArg >= 0
- * @ensures neverShorter: result.length >= formatString.length
- */
 export default function normalizeConsoleFormat(
-  formatString /*: string */,
-  args /*: ReadonlyArray<mixed> */,
-  firstArg /*: number */,
-) /*: string */ {
+  formatString: string,
+  args: $ReadOnlyArray<mixed>,
+  firstArg: number,
+): string {
   let j = firstArg;
   let normalizedString = '';
   let last = 0;
