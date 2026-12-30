@@ -1,8 +1,6 @@
-// Checks the contracts with VerifyScript: node verifyscript.mjs [extra options]
-// VerifyScript reads JavaScript in isolated mode, so the types of the TypeScript files are removed first.
-// The files of the ESLint plugin are copied too, since it has its own tsconfig.json.
-import {spawnSync} from 'node:child_process';
-import {readFileSync, writeFileSync} from 'node:fs';
+// Check the compiler and ESLint files separately so their proofs don't load Flow imports.
+import {runCli} from 'verifyscript';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 
 const copied = [
@@ -45,82 +43,15 @@ const copied = [
   'packages/eslint-plugin-react-hooks/src/code-path-analysis/code-path-segment.js',
   'packages/eslint-plugin-react-hooks/src/code-path-analysis/fork-context.js',
 ];
-const javascript = [
-  'packages/react-client/src/ReactFlightPerformanceTrack.js',
-  'packages/react-dom-bindings/src/client/CSSPropertyOperations.js',
-  'packages/react-dom-bindings/src/client/ReactDOMComponent.js',
-  'packages/react-dom-bindings/src/client/ReactFiberConfigDOM.js',
-  'packages/react-dom-bindings/src/client/ReactInputSelection.js',
-  'packages/react-dom-bindings/src/client/ToStringValue.js',
-  'packages/react-dom-bindings/src/client/estimateBandwidth.js',
-  'packages/react-dom-bindings/src/client/inputValueTracking.js',
-  'packages/react-dom-bindings/src/client/validateDOMNesting.js',
-  'packages/react-dom-bindings/src/events/DOMPluginEventSystem.js',
-  'packages/react-dom-bindings/src/events/ReactDOMEventReplaying.js',
-  'packages/react-dom-bindings/src/events/SyntheticEvent.js',
-  'packages/react-dom-bindings/src/events/getListener.js',
-  'packages/react-dom-bindings/src/events/plugins/BeforeInputEventPlugin.js',
-  'packages/react-dom-bindings/src/events/plugins/ChangeEventPlugin.js',
-  'packages/react-dom-bindings/src/server/ReactDOMFlightServerHostDispatcher.js',
-  'packages/react-dom-bindings/src/server/ReactDOMLegacyServerStreamConfig.js',
-  'packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js',
-  'packages/react-dom-bindings/src/server/ReactFizzConfigDOMLegacy.js',
-  'packages/react-dom-bindings/src/server/ReactFlightServerConfigDOM.js',
-  'packages/react-dom-bindings/src/server/escapeTextForBrowser.js',
-  'packages/react-dom-bindings/src/shared/ReactDOMResourceValidation.js',
-  'packages/react-dom-bindings/src/shared/crossOriginStrings.js',
-  'packages/react-dom-bindings/src/shared/getAttributeAlias.js',
-  'packages/react-dom-bindings/src/shared/isCustomElement.js',
-  'packages/react-dom-bindings/src/shared/isUnitlessNumber.js',
-  'packages/react-reconciler/src/ReactEventPriorities.js',
-  'packages/react-reconciler/src/ReactFiber.js',
-  'packages/react-reconciler/src/ReactFiberApplyGesture.js',
-  'packages/react-reconciler/src/ReactFiberCommitWork.js',
-  'packages/react-reconciler/src/ReactFiberHooks.js',
-  'packages/react-reconciler/src/ReactFiberHydrationDiffs.js',
-  'packages/react-reconciler/src/ReactFiberLane.js',
-  'packages/react-reconciler/src/ReactFiberShellHydration.js',
-  'packages/react-reconciler/src/ReactFiberStack.js',
-  'packages/react-reconciler/src/ReactFiberSuspenseContext.js',
-  'packages/react-reconciler/src/ReactFiberThenable.js',
-  'packages/react-reconciler/src/ReactFiberTreeContext.js',
-  'packages/react-reconciler/src/ReactFiberTreeReflection.js',
-  'packages/react-reconciler/src/getComponentNameFromFiber.js',
-  'packages/react-refresh/src/ReactFreshRuntime.js',
-  'packages/react-server/src/ReactFizzComponentStack.js',
-  'packages/react-server/src/ReactFizzHooks.js',
-  'packages/react-server/src/ReactFizzServer.js',
-  'packages/react-server/src/ReactFizzThenable.js',
-  'packages/react-server/src/ReactFizzTreeContext.js',
-  'packages/react-server/src/ReactFlightReplyServer.js',
-  'packages/react-server/src/ReactFlightServer.js',
-  'packages/react-server/src/ReactServerStreamConfigBrowser.js',
-  'packages/react-server/src/ReactServerStreamConfigBun.js',
-  'packages/react-server/src/ReactServerStreamConfigEdge.js',
-  'packages/react-server/src/ReactServerStreamConfigFB.js',
-  'packages/react-server/src/ReactServerStreamConfigNode.js',
-  'packages/scheduler/src/SchedulerMinHeap.js',
-  'packages/shared/CheckStringCoercion.js',
-  'packages/shared/DefaultPrepareStackTraceV8.js',
-  'packages/shared/ReactSuspenseThrottle.js',
-  'packages/shared/getComponentNameFromType.js',
-  'packages/shared/normalizeConsoleFormat.js',
-  'packages/shared/objectIs.js',
-];
-
-const stripped = copied.map(file => {
-  const output = 'verifyscript-' + file.split('/').slice(-2).join('-').replace(/\.[jt]s$/, '.js');
-  writeFileSync(output, stripTypeScriptTypes(readFileSync(file, 'utf8')));
-  return output;
-});
-// The copies are checked alone. A check of a class that writes its fields reads all loaded files, and the
-// JavaScript files import files with Flow syntax.
-process.exitCode = 0;
-for (const files of [javascript, stripped]) {
-  const {status} = spawnSync(
-    'npx',
-    ['--yes', 'verifyscript@0.0.22', 'check', '--isolated', ...process.argv.slice(2), ...files],
-    {stdio: 'inherit'}
-  );
-  process.exitCode ||= status ?? 1;
+const directory = mkdtempSync('verifyscript-');
+try {
+  const stripped = copied.map(file => {
+    const name = file.split('/').slice(-2).join('-').replace(/\.[jt]s$/, '.js');
+    const output = directory + '/' + name;
+    writeFileSync(output, stripTypeScriptTypes(readFileSync(file, 'utf8')));
+    return output;
+  });
+  await runCli(['check', ...stripped]);
+} finally {
+  rmSync(directory, {recursive: true, force: true});
 }
