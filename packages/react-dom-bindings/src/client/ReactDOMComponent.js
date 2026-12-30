@@ -359,15 +359,9 @@ function normalizeMarkupForTextOrAttribute(markup: mixed): string {
     .replace(NORMALIZE_NULL_AND_REPLACEMENT_REGEX, '');
 }
 
-/**
- * @param {string} serverText
- * @param {string | number | bigint} clientText
- * @returns {boolean}
- * @ensures implies(serverText === clientText, result)
- */
 function checkForUnmatchedText(
-  serverText /*: string */,
-  clientText /*: string | number | bigint */,
+  serverText: string,
+  clientText: string | number | bigint,
 ) {
   const normalizedClientText = normalizeMarkupForTextOrAttribute(clientText);
   const normalizedServerText = normalizeMarkupForTextOrAttribute(serverText);
@@ -3379,19 +3373,11 @@ export function diffHydratedProperties(
   return serverDifferences;
 }
 
-/**
- * @param {{nodeValue: string}} textNode
- * @param {string} text
- * @param {{suppressHydrationWarning?: boolean} | null} parentProps
- * @returns {boolean}
- * @ensures implies(textNode.nodeValue === text, result)
- * @ensures implies(parentProps !== null && parentProps.suppressHydrationWarning === true, result)
- */
 export function hydrateText(
-  textNode /*: Text */,
-  text /*: string */,
-  parentProps /*: null | Object */,
-) /*: boolean */ {
+  textNode: Text,
+  text: string,
+  parentProps: null | Object,
+): boolean {
   const isDifferent = textNode.nodeValue !== text;
   if (
     isDifferent &&
@@ -3403,14 +3389,7 @@ export function hydrateText(
   return true;
 }
 
-/**
- * @param {{nodeValue: string}} textNode
- * @param {string} text
- * @returns {string | null}
- * @ensures implies(textNode.nodeValue === text, result === null)
- * @ensures result === null || result === textNode.nodeValue
- */
-export function diffHydratedText(textNode /*: Text */, text /*: string */) /*: null | string */ {
+export function diffHydratedText(textNode: Text, text: string): null | string {
   if (textNode.nodeValue === text) {
     return null;
   }

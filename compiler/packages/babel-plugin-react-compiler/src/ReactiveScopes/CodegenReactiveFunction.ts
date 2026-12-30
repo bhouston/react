@@ -408,10 +408,15 @@ function convertParameter(
 class Context {
   env: Environment;
   fnName: string;
+  /**
+   * @type {number}
+   */
   #nextCacheIndex: number = 0;
   /**
    * Tracks which named variables have been declared to dedupe declarations,
    * so this uses DeclarationId instead of IdentifierId
+   *
+   * @type {Set<number>}
    */
   #declarations: Set<DeclarationId> = new Set();
   temp: Temporaries;
@@ -438,16 +443,32 @@ class Context {
     this.env.recordError(error);
   }
 
+  /**
+   * @returns {number}
+   * @requires Number.isInteger(this.#nextCacheIndex) && this.#nextCacheIndex >= 0 && this.#nextCacheIndex < 1000000
+   * @ensures result === old(this.#nextCacheIndex)
+   * @ensures this.#nextCacheIndex === result + 1
+   */
   get nextCacheIndex(): number {
     const index = this.#nextCacheIndex;
     this.#nextCacheIndex = index + 1;
     return index;
   }
 
+  /**
+   * @param {{declarationId: number}} identifier
+   * @returns {void}
+   * @ensures this.#declarations.has(identifier.declarationId)
+   */
   declare(identifier: Identifier): void {
     this.#declarations.add(identifier.declarationId);
   }
 
+  /**
+   * @param {{declarationId: number}} identifier
+   * @returns {boolean}
+   * @ensures result === this.#declarations.has(identifier.declarationId)
+   */
   hasDeclared(identifier: Identifier): boolean {
     return this.#declarations.has(identifier.declarationId);
   }
@@ -1426,6 +1447,11 @@ function createCallExpression(
 
 type Temporaries = Map<DeclarationId, t.Expression | t.JSXText | null>;
 
+/**
+ * @param {int} id
+ * @returns {string}
+ * @ensures result.startsWith('bb') && result.length >= 3
+ */
 function codegenLabel(id: BlockId): string {
   return `bb${id}`;
 }

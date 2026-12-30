@@ -299,12 +299,23 @@ function updatedAncestorInfoDev(
 
 /**
  * Returns whether
+ *
+ * @param {string} tag
+ * @param {string | null | undefined} parentTag
+ * @param {boolean} implicitRootScope
+ * @returns {boolean}
+ * @requires tag !== 'caption' && tag !== 'col' && tag !== 'colgroup'
+ * @ensures ignoredByParser: implies(parentTag === 'div' && (tag === 'td' || tag === 'tr' || tag === 'tbody'), !result)
+ * @ensures implies(parentTag === 'tr', result === (tag === 'td' || tag === 'th' || tag === 'style' || tag === 'script' || tag === 'template'))
+ * @ensures implies(parentTag === 'table' && tag === 'tr', !result)
+ * @ensures implies(parentTag === 'h1' && tag === 'h2', !result)
+ * @ensures implies(parentTag === 'div' && (tag === 'span' || tag === 'div' || tag === 'input'), result)
  */
 function isTagValidWithParent(
-  tag: string,
-  parentTag: ?string,
-  implicitRootScope: boolean,
-): boolean {
+  tag /*: string */,
+  parentTag /*: ?string */,
+  implicitRootScope /*: boolean */,
+) /*: boolean */ {
   // First, let's check if we're in an unusual parsing mode...
   switch (parentTag) {
     // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-intd
@@ -453,11 +464,19 @@ function isTagValidWithParent(
 
 /**
  * Returns whether
+ *
+ * @param {string} tag
+ * @param {{pTagInButtonScope: string | null, formTag: string | null, listItemTagAutoclosing: string | null, dlItemTagAutoclosing: string | null, buttonTagInScope: string | null, aTagInScope: string | null, nobrTagInScope: string | null}} ancestorInfo
+ * @returns {string | null}
+ * @ensures implies(tag === 'div' || tag === 'p' || tag === 'h1', result === ancestorInfo.pTagInButtonScope)
+ * @ensures implies(tag === 'a', result === ancestorInfo.aTagInScope)
+ * @ensures implies(tag === 'span', result === null)
+ * @ensures implies(tag === 'form' && ancestorInfo.formTag !== null && ancestorInfo.formTag !== '', result === ancestorInfo.formTag)
  */
 function findInvalidAncestorForTag(
-  tag: string,
-  ancestorInfo: AncestorInfoDev,
-): ?Info {
+  tag /*: string */,
+  ancestorInfo /*: AncestorInfoDev */,
+) /*: ?Info */ {
   switch (tag) {
     case 'address':
     case 'article':

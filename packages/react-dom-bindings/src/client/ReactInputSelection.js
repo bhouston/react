@@ -19,11 +19,6 @@ function isInDocument(node) {
   );
 }
 
-/**
- * @param {{contentWindow: {location: {href: string}}}} iframe
- * @returns {boolean}
- * @ensures result
- */
 function isSameOriginFrame(iframe) {
   try {
     // Accessing the contentDocument of a HTMLIframeElement can cause the browser
