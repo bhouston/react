@@ -14,10 +14,15 @@
  * The Tab-key is considered non-printable and does not have a `charCode`,
  * presumably because it does not produce a tab-character in browsers.
  *
- * @param {object} nativeEvent Native browser event.
+ * @param {{charCode: int, keyCode: int}} nativeEvent Native browser event.
  * @return {number} Normalized `charCode` property.
+ * @ensures result === 0 || result === 13 || result >= 32
+ * @ensures nativeEvent.charCode < 32 || result === nativeEvent.charCode
+ * @ensures nativeEvent.charCode !== 10 || result === 13
+ * @ensures nativeEvent.charCode !== 13 || result === 13
+ * @ensures nativeEvent.charCode !== 0 || nativeEvent.keyCode !== 13 || result === 13
  */
-function getEventCharCode(nativeEvent: KeyboardEvent): number {
+function getEventCharCode(nativeEvent /*: KeyboardEvent */) /*: number */ {
   let charCode;
   const keyCode = nativeEvent.keyCode;
 

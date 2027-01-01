@@ -1,6 +1,8 @@
 module.exports = {
   isolated: true,
   files: [
+    'packages/react-dom/src/shared/ReactDOMFloat.js',
+    'packages/react-dom-bindings/src/events/getEventCharCode.js',
     'packages/react-client/src/ReactFlightPerformanceTrack.js',
     'packages/react-dom-bindings/src/client/CSSPropertyOperations.js',
     'packages/react-dom-bindings/src/client/ReactDOMComponent.js',

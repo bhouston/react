@@ -342,7 +342,15 @@ export function preinitModule(href: string, options?: ?PreinitModuleOptions) {
   // so we favor silent bailout over warning or erroring.
 }
 
-function getValueDescriptorExpectingObjectForWarning(thing: any): string {
+/**
+ * @param {string | null | undefined} thing
+ * @returns {string}
+ * @ensures thing !== null || result === '`null`'
+ * @ensures thing !== undefined || result === '`undefined`'
+ * @ensures thing !== '' || result === 'an empty string'
+ * @ensures result.length > 0
+ */
+function getValueDescriptorExpectingObjectForWarning(thing /*: any */) /*: string */ {
   return thing === null
     ? '`null`'
     : thing === undefined
@@ -352,7 +360,15 @@ function getValueDescriptorExpectingObjectForWarning(thing: any): string {
         : `something with type "${typeof thing}"`;
 }
 
-function getValueDescriptorExpectingEnumForWarning(thing: any): string {
+/**
+ * @param {string | null | undefined} thing
+ * @returns {string}
+ * @ensures thing !== null || result === '`null`'
+ * @ensures thing !== undefined || result === '`undefined`'
+ * @ensures thing !== '' || result === 'an empty string'
+ * @ensures result.length > 0
+ */
+function getValueDescriptorExpectingEnumForWarning(thing /*: any */) /*: string */ {
   return thing === null
     ? '`null`'
     : thing === undefined

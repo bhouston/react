@@ -70,9 +70,15 @@ function propNamesListJoin(
   }
 }
 
-export function getValueDescriptorExpectingObjectForWarning(
-  thing: any,
-): string {
+/**
+ * @param {string | null | undefined} thing
+ * @returns {string}
+ * @ensures thing !== null || result === '`null`'
+ * @ensures thing !== undefined || result === '`undefined`'
+ * @ensures thing !== '' || result === 'an empty string'
+ * @ensures result.length > 0
+ */
+export function getValueDescriptorExpectingObjectForWarning(thing /*: any */) /*: string */ {
   return thing === null
     ? '`null`'
     : thing === undefined
@@ -82,7 +88,15 @@ export function getValueDescriptorExpectingObjectForWarning(
         : `something with type "${typeof thing}"`;
 }
 
-export function getValueDescriptorExpectingEnumForWarning(thing: any): string {
+/**
+ * @param {string | null | undefined} thing
+ * @returns {string}
+ * @ensures thing !== null || result === '`null`'
+ * @ensures thing !== undefined || result === '`undefined`'
+ * @ensures thing !== '' || result === 'an empty string'
+ * @ensures result.length > 0
+ */
+export function getValueDescriptorExpectingEnumForWarning(thing /*: any */) /*: string */ {
   return thing === null
     ? '`null`'
     : thing === undefined
