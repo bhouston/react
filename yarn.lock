@@ -5048,18 +5048,18 @@
   resolved "https://registry.yarnpkg.com/@unrs/resolver-binding-win32-x64-msvc/-/resolver-binding-win32-x64-msvc-1.12.2.tgz#72da0da48d72b1e87831b9c0308931d3f4669027"
   integrity sha512-nAB74NfSNKknqQ1RrYj6uz8FcXEomu/MATJZxh/x+BArzN2U3JbOYC0APYzUIGhVY3m5hRxA8VPNdPBoG8txlA==
 
-"@verifyscript/core@0.0.25":
-  version "0.0.25"
-  resolved "https://registry.yarnpkg.com/@verifyscript/core/-/core-0.0.25.tgz#3c529a7ad74d7774856534d8ca0bdb5e8ad9dd89"
-  integrity sha512-/uxJ0BZP7/a8DlFgxuAB1wpJrOseKPxQ83ulJF5TYlF3O8P65B5RSm69cMXYgmU6HPsFQ38RGqalPdLpK6PSHg==
+"@verifyscript/core@0.0.26":
+  version "0.0.26"
+  resolved "https://registry.yarnpkg.com/@verifyscript/core/-/core-0.0.26.tgz#7d103a58eceae45f8185784cea744b1a04e11df8"
+  integrity sha512-QyqQPvZCMvg88Dt+GqTt7N9KnADrf0AToK5wH3BINzBNdQsQ4VFAc8Js6T12jF3JEaesYEzPFJyfpdISd0bX2w==
   dependencies:
-    "@verifyscript/ir" "0.0.25"
+    "@verifyscript/ir" "0.0.26"
     typescript "~6.0.3"
 
-"@verifyscript/ir@0.0.25":
-  version "0.0.25"
-  resolved "https://registry.yarnpkg.com/@verifyscript/ir/-/ir-0.0.25.tgz#011d0c11ed56d4806406771df054754cc248ffdd"
-  integrity sha512-cUpzkBFHVDoE7cGYNa/E4JI32mwE4Gmcye7eNsxp4VCfaRCySEoav5UA+kCqulirkJeio47u/Q7Bt4t49q/xEA==
+"@verifyscript/ir@0.0.26":
+  version "0.0.26"
+  resolved "https://registry.yarnpkg.com/@verifyscript/ir/-/ir-0.0.26.tgz#1c20173bca565a3e77ee075de7755d7ffcabc298"
+  integrity sha512-MKqZDtR13olvFf+jA9xSHMgNrBhsDCiEscncjJZ7ITdOiMk4EpGVp3o9y2wDrptTfZtCJq2+ZDjqlqL3VDI33g==
   dependencies:
     "@eslint-community/regexpp" "^4.12.4"
     refa "^0.12.1"
@@ -14776,14 +14776,14 @@ vary@~1.1.2:
   resolved "https://registry.yarnpkg.com/vary/-/vary-1.1.2.tgz#2299f02c6ded30d4a5961b0b9f74524a18f634fc"
   integrity sha1-IpnwLG3tMNSllhsLn3RSShj2NPw=
 
-verifyscript@0.0.25:
-  version "0.0.25"
-  resolved "https://registry.yarnpkg.com/verifyscript/-/verifyscript-0.0.25.tgz#1f12d9bc004b6ac869021da57fa6c5b511b42156"
-  integrity sha512-eBpmH/TIoDmE74ppfssgo1C6Ya6Mfjz1ZjGFmkFwbDWi9+KLhIgoTvrmR7G07Dj4EysQjV73jyX1SK9lquyUGg==
+verifyscript@0.0.26:
+  version "0.0.26"
+  resolved "https://registry.yarnpkg.com/verifyscript/-/verifyscript-0.0.26.tgz#04c8dfeb6b437a5ee627e4f04428e58259aa4128"
+  integrity sha512-6ncra1sBShF3pU86+gakRc4+8Htd50JZhhL023CSVjwm9CZ079oGP1Eh337ACllKAhFF4XVgNXehpiNk7C10+A==
   dependencies:
     "@clidoc/core" "^1.1.3"
     "@clidoc/yargs" "^1.1.3"
-    "@verifyscript/core" "0.0.25"
+    "@verifyscript/core" "0.0.26"
     jiti "^2.7.0"
     typescript "~6.0.3"
     yargs "^18.0.0"

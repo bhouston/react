@@ -3,13 +3,13 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {parse} from '@babel/parser';
+import {parse} from 'hermes-parser';
 import {transformFromAstSync} from '@babel/core';
 import {findCounterexample} from '@verifyscript/core';
 
 async function helper(file, name) {
   const source = readFileSync('packages/' + file + '.js', 'utf8');
-  const ast = parse(source, {sourceType: 'module', plugins: ['flow']});
+  const ast = parse(source, {babel: true, flow: 'all'});
   const declaration = ast.program.body
     .map(node => node.declaration || node)
     .find(node => node.type === 'FunctionDeclaration' && node.id.name === name);
@@ -85,3 +85,51 @@ for (const file of [
     });
   }
 }
+
+const flight = 'react-server/src/ReactFlightServer';
+
+for (const [name, tag] of [
+  ['serializeByValueID', '$'],
+  ['serializeLazyID', '$L'],
+  ['serializePromiseID', '$@'],
+  ['serializeWeakPromiseID', '$w'],
+  ['serializeServerReferenceID', '$h'],
+  ['serializeServerObjectReferenceID', '$H'],
+]) {
+  test(name + ' preserves the Flight ID after the tag', async () => {
+    const encode = await helper(flight, name);
+    const decode = await helper(flight, 'fromHex');
+    assert.equal(
+      findCounterexample(
+        int => [0, 16, int(0, 0xffffff)][int(0, 2)],
+        id => {
+          const result = encode(id);
+          return (
+            result.startsWith(tag) &&
+            result.length > tag.length &&
+            (id !== 0 || result === tag + '0') &&
+            (id !== 16 || result === tag + '10') &&
+            decode(result.slice(tag.length)) === id
+          );
+        },
+        {numRuns: 5000}
+      ),
+      undefined
+    );
+  });
+}
+
+test('Flight parses row IDs in hex regardless of letter case', async () => {
+  const decode = await helper(flight, 'fromHex');
+  assert.equal(
+    findCounterexample(
+      int => [16, 255, int(0, 0xffffff)][int(0, 2)],
+      id => {
+        const input = id.toString(16);
+        return decode(input) === id && decode(input.toUpperCase()) === id;
+      },
+      {numRuns: 5000}
+    ),
+    undefined
+  );
+});

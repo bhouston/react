@@ -4033,27 +4033,63 @@ function writeToDedupeMap(
   return entry;
 }
 
-function serializeByValueID(id: number): string {
+/**
+ * @param {number} id
+ * @returns {string}
+ * @ensures result.startsWith('$') && result.length > 1 && (id !== 0 || result === '$0') &&
+ *   (id !== 16 || result === '$10')
+ */
+function serializeByValueID(id /*: number */) /*: string */ {
   return '$' + id.toString(16);
 }
 
-function serializeLazyID(id: number): string {
+/**
+ * @param {number} id
+ * @returns {string}
+ * @ensures result.startsWith('$L') && result.length > 2 && (id !== 0 || result === '$L0') &&
+ *   (id !== 16 || result === '$L10')
+ */
+function serializeLazyID(id /*: number */) /*: string */ {
   return '$L' + id.toString(16);
 }
 
-function serializePromiseID(id: number): string {
+/**
+ * @param {number} id
+ * @returns {string}
+ * @ensures result.startsWith('$@') && result.length > 2 && (id !== 0 || result === '$@0') &&
+ *   (id !== 16 || result === '$@10')
+ */
+function serializePromiseID(id /*: number */) /*: string */ {
   return '$@' + id.toString(16);
 }
 
-function serializeWeakPromiseID(id: number): string {
+/**
+ * @param {number} id
+ * @returns {string}
+ * @ensures result.startsWith('$w') && result.length > 2 && (id !== 0 || result === '$w0') &&
+ *   (id !== 16 || result === '$w10')
+ */
+function serializeWeakPromiseID(id /*: number */) /*: string */ {
   return '$w' + id.toString(16);
 }
 
-function serializeServerReferenceID(id: number): string {
+/**
+ * @param {number} id
+ * @returns {string}
+ * @ensures result.startsWith('$h') && result.length > 2 && (id !== 0 || result === '$h0') &&
+ *   (id !== 16 || result === '$h10')
+ */
+function serializeServerReferenceID(id /*: number */) /*: string */ {
   return '$h' + id.toString(16);
 }
 
-function serializeServerObjectReferenceID(id: number): string {
+/**
+ * @param {number} id
+ * @returns {string}
+ * @ensures result.startsWith('$H') && result.length > 2 && (id !== 0 || result === '$H0') &&
+ *   (id !== 16 || result === '$H10')
+ */
+function serializeServerObjectReferenceID(id /*: number */) /*: string */ {
   return '$H' + id.toString(16);
 }
 
@@ -8656,7 +8692,12 @@ export function abort(request: Request, reason: mixed): void {
   }
 }
 
-function fromHex(str: string): number {
+/**
+ * @param {string} str
+ * @returns {number}
+ * @ensures (str !== 'ff' || result === 255) && (str !== 'FF' || result === 255) && (str !== '10' || result === 16)
+ */
+function fromHex(str /*: string */) /*: number */ {
   return parseInt(str, 16);
 }
 
